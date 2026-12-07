@@ -1,0 +1,51 @@
+# =====================================================================================================
+# Team 39 · Underwater drones · client: Fincantieri
+# Parameters of Step 2 (competitive landscape). Same names as the constants of notebook 11 §1
+# (tutorial_1/11_competitive_landscape.ipynb); the sector, the years and the truncation come from sector.yaml,
+# so that Steps 0, 1 and 2 count the same families.
+# =====================================================================================================
+
+# ---------------------------------------------------------------- applicant names (notebook 11 §2)
+name_method: cleanco            # "psn" (PATSTAT names as they are), "dictionary" (method A) or "cleanco" (method B).
+                                # cleanco also removes abbreviated legal forms with dots (S.p.A., N.V.): see cell 2.2
+aliases_file: config/applicant_aliases.csv   # [OURS] manual merges after reading the top of the list
+gold_standard_file: ../innovation-management-datascience26/tutorial_1/PATSTAT_500_label_datav4.csv
+                                # course gold standard (notebook 11 §2.4): path relative to the repository folder;
+                                # the cell is skipped if the file is not there
+
+# ---------------------------------------------------------------- incumbents and entrants (notebook 11 §5.2)
+split_year: 2015                # incumbents: first family in the sector before 2015; entrants: from 2015 on.
+                                # 2015 = start of the growth of the sector seen in Step 0 (families per year)
+young_firm_year: 2010           # [OURS] start-up proxy: a firm whose first patent ever (any field) is from 2010 on
+top_n: 20                       # rows of the top-applicants table
+
+# ---------------------------------------------------------------- concentration over time (notebook 11 §5.1)
+window: 3                       # years per window
+
+# ---------------------------------------------------------------- subfields (notebook 11 §5.3)
+period_years: 5                 # RECENT = last 5 complete years, PAST = the 5 years before
+subfield_min_recent: 40         # [OURS] main groups with fewer families in RECENT are left out of the growth map
+vehicle_type_codes:             # [OURS] indexing codes of B63G 8/001 (the "vehicle type" view of the subfields)
+  B63G2008/002: unmanned
+  B63G2008/004: autonomously operating
+  B63G2008/005: remotely controlled
+  B63G2008/007: remotely controlled by physical link (tether, umbilical)
+  B63G2008/008: docking stations for unmanned underwater vessels
+
+# ---------------------------------------------------------------- the client and the players of its story
+# [OURS] regular expressions searched in the consolidated names: where are Fincantieri, the businesses it bought
+# (WASS from Leonardo in Jan 2025; NextGeo, WSense, Graal Tech, Defcomm announced Jul 2026) and its peers?
+watch_list:
+  Fincantieri (and WASS): "FINCANTIERI|WASS SUBMARINE|WHITEHEAD"
+  Leonardo: "^LEONARDO|FINMECCANICA|SELEX"
+  Fincantieri targets 2026: "NEXT GEOSOLUTIONS|WSENSE|GRAAL TECH|DEFCOMM"
+  Saab: "^SAAB"
+  Kongsberg: "KONGSBERG"
+  Naval Group / Thales: "NAVAL GROUP|^DCNS|^THALES"
+  thyssenkrupp / Atlas: "THYSSENKRUPP|ATLAS ELEKTRONIK"
+  ECA / Exail: "^ECA |^EXAIL|IXBLUE"
+  US primes: "LOCKHEED|BOEING|GENERAL DYNAMICS|NORTHROP|L3HARRIS|HUNTINGTON INGALLS|RAYTHEON"
+  Anduril: "ANDURIL"
+  Oceaneering: "OCEANEERING"
+  Saipem: "SAIPEM"
+  Teledyne: "TELEDYNE"
