@@ -1,0 +1,146 @@
+# =====================================================================================================
+# Team 39 · Underwater drones · client: Fincantieri
+# Sector definition and parameters of Step 0 (data collection).
+#
+# Kick-off, "The code": "Config, not hard-coding". Every choice of the search strategy is here, with the
+# reason in a comment; the code in src/ reads this file and contains no sector-specific constant.
+# The evidence behind each choice is in notebooks/00_step0_data_collection.ipynb (cell named in brackets)
+# and in docs/appendix_step0.md.
+#
+# Strategy (same structure as the AI example of the course, notebook 01 §5: AI = Keywords ∪ IPC ∪ CPC):
+#     UD = (keywords ∪ keywords in context ∪ IPC ∪ CPC) \ exclusions
+# =====================================================================================================
+
+sector: Underwater drones
+client: Fincantieri
+
+scope:
+  in: >-
+    Unmanned underwater vehicles (UUVs) and the equipment designed specifically for them: AUVs
+    (autonomous, including underwater gliders and bio-inspired robots), ROVs (remotely operated,
+    tethered), hybrid and resident vehicles, and their dedicated equipment (docking, launch and
+    recovery, tether management, navigation and control).
+  out: >-
+    Manned submarines and submersibles, torpedoes (CPC F42B 19), divers' equipment, swimming-pool
+    cleaning robots, surface drones (another sector of the PW pool).
+
+# -----------------------------------------------------------------------------------------------------
+# PATSTAT and counting rules: same names and values as notebook 02 §1, so that Step 0 and Step 1
+# count the same families (kick-off, Step 0 "Clean": family, earliest priority year, truncation)
+# -----------------------------------------------------------------------------------------------------
+patstat_env: PROD                       # notebook 01 §1: develop on TEST, final numbers on PROD
+years: [1990, 2025]                     # YEAR_MIN, YEAR_MAX: window of the analysis
+family_time_column: earliest_filing_year   # family year = earliest priority year (PW rule)
+truncated_years:                        # last incomplete years (18-month publication lag): flagged, not read as a decline
+  appln_filing_year: 3
+  earliest_filing_year: 3
+  earliest_publn_year: 1
+ipr_type: PI                            # patents of invention only: utility models (UM) and designs (DP) excluded
+
+# -----------------------------------------------------------------------------------------------------
+# 1) Keywords: searched (case-insensitive, LIKE '%term%') in titles and abstracts, notebook 01 §5.2.
+#    Specific enough to be used alone.
+# -----------------------------------------------------------------------------------------------------
+keywords:
+  # unmanned / autonomous vehicles
+  - unmanned underwater vehicle
+  - unmanned undersea vehicle
+  - underwater unmanned vehicle
+  - unmanned submersible
+  - autonomous underwater vehicle
+  - autonomous undersea vehicle
+  - autonomous submersible
+  - autonomous underwater robot
+  # remotely operated vehicles
+  - remotely operated underwater vehicle
+  - remotely operated subsea vehicle
+  - remote operated underwater vehicle
+  # drones, robots, gliders
+  - underwater drone
+  - subsea drone
+  - underwater robot              # the largest term, mostly CN filings without B63G 2008 codes (cell 4.3 d-e)
+  - subsea robot
+  - undersea robot
+  - underwater glider
+  - robotic fish
+  - robot fish
+  # added after the recall check (cell 7.3): phrases used by pool families that the query missed
+  - underwater cleaning robot     # hull-cleaning robots: "underwater robot" needs the two words adjacent
+  - underwater working robot
+  - underwater operated vehicle   # as in "remote underwater operated vehicle" (an ROV)
+  # removed: "uuv" as a stand-alone keyword. It matched Finnish words: 3 of the 6 false positives of the first
+  # hand-labelled sample were Finnish patents found only by "uuv". It is now a keyword in context (below).
+
+# -----------------------------------------------------------------------------------------------------
+# 2) Keywords in context [OURS]: an ambiguous term counts only if title + abstract ALSO contain one of its
+#    context words. These terms are too frequent in drone patents to drop and too ambiguous to use alone.
+# -----------------------------------------------------------------------------------------------------
+context_rules:
+  # could be a manned submarine: accepted only with an "unmanned" word
+  underwater vehicle: [unmanned, autonomous, remotely, remote control, remote-control, robot, drone, tether, umbilical, docking]
+  subsea vehicle: [unmanned, autonomous, remotely, remote control, remote-control, robot, drone, tether, umbilical, docking]
+  undersea vehicle: [unmanned, autonomous, remotely, remote control, remote-control, robot, drone, tether, umbilical, docking]
+  submersible vehicle: [unmanned, autonomous, remotely, remote control, remote-control, robot, drone, tether, umbilical, docking]
+  # could be a land or space robot: accepted only with a "marine" word
+  remotely operated vehicle: [underwater, subsea, undersea, seabed, sea floor, seafloor, offshore, marine, ocean]
+  # "auv" as a substring matched other words (Beauveria, mauvaises, sauvegarde): the acronym must start a word.
+  # " auv" also matches "AUVs", "AUV-based" (the text starts with a blank, src/extract.py); "(auv" as in "(AUV)";
+  # "-auv" as in "multi-AUV"
+  " auv": [underwater, subsea, undersea, seabed, sea floor, seafloor, offshore, marine, ocean]
+  "(auv": [underwater, subsea, undersea, seabed, sea floor, seafloor, offshore, marine, ocean]
+  "-auv": [underwater, subsea, undersea, seabed, sea floor, seafloor, offshore, marine, ocean]
+  # moved here from the keywords (Finnish words)
+  uuv: [underwater, subsea, undersea, seabed, sea floor, seafloor, offshore, marine, ocean]
+
+# -----------------------------------------------------------------------------------------------------
+# 3) Classification codes: prefixes, blanks removed (notebook 01 §5.2 symbol_prefix_condition).
+#    Checked against the CPC scheme: https://www.cooperativepatentclassification.org
+# -----------------------------------------------------------------------------------------------------
+ipc_codes:
+  - B63C11/42      # diving chambers with mechanical link to a base, self-propelled or direction-controlled (tethered ROVs)
+  # removed: B63G8/001. IPC has no indexing codes for "unmanned", so alone it selects mostly manned
+  # special-purpose vessels (cell 4.3 b)
+
+cpc_codes:
+  - B63G2008/00    # indexing under B63G 8/001: /002 unmanned, /004 autonomously operating, /005 remotely controlled,
+                   # /007 by physical link (cable, umbilical), /008 docking stations for UUVs
+  - B63C11/42      # self-propelled or direction-controlled diving chambers linked to a base (tethered ROVs)
+  - G05D1/0692     # depth control specially adapted for underwater vehicles (old G05D scheme, still in PATSTAT)
+  - G05D2109/38    # control of vehicles, indexing: underwater vehicles (new G05D scheme)
+  # removed as a stand-alone code: B63G8/001 ("special purposes, e.g. unmanned"). Used alone it adds
+  # 1,717 applications, only 26% (strict) / 32% (broad) of them drones (cell 4.3 b); its unmanned
+  # families carry the indexing codes B63G 2008/00x, kept above.
+  # not added: broader codes screened by specificity (cell 4.3 j), all less specific than B63G8/001.
+
+# -----------------------------------------------------------------------------------------------------
+# 4) Exclusions [OURS]: applications with one of these CPC prefixes are removed from the final set
+# -----------------------------------------------------------------------------------------------------
+exclude_cpc_codes:
+  - E04H4/16       # swimming-pool cleaning devices: many are "underwater robots", often in G05D 2109/38
+
+# -----------------------------------------------------------------------------------------------------
+# Parameters of the validation (notebook sections 6-7)
+# -----------------------------------------------------------------------------------------------------
+validation:
+  random_state: 42           # reproducible samples (the course uses fixed seeds too, e.g. 01 §6.1)
+  n_label: 100               # kick-off: "hand-label about 100 random families"
+  n_label_code_check: 50     # sample of the applications a candidate code would add alone (cell 4.3 b)
+  chunk: 5000                # ids per query, as in notebook 11 (cell "first patent ever", chunks of 5000)
+
+semantic:
+  model: graziasveva93/sbert-adapt-ub   # Patent SBERT-adapt-ub (Ascione & Sterzi, 2024), notebook 01 §6.1
+  max_families: 6000                    # cap for CPU time, as notebook 21 caps PER_YEAR
+  top_n_display: 15
+  description: >-
+    Unmanned underwater vehicle operating below the sea surface without a crew on board,
+    such as an autonomous underwater vehicle (AUV), a remotely operated vehicle (ROV) connected
+    to a surface vessel by a tether or umbilical cable, an underwater glider or an underwater drone.
+    The vehicle has thrusters or buoyancy control, navigation, depth and attitude control, sensors such
+    as sonar and cameras, and acoustic or optical communication. It is used for subsea inspection,
+    seabed survey, pipeline and offshore structure maintenance, ocean monitoring, mine countermeasures
+    and defence. Related systems include docking stations, launch and recovery systems and charging
+    of the underwater vehicle.
+  pool:                                 # notebook 21 §9.1: pool of neighbouring patents, year by year
+    cpc: [B63C11, B63G8, B63B27, B63B22, B63B59, B63H]
+    first_year: 2010                    # up to the last complete year
+    per_year: 300

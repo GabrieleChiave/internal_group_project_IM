@@ -1,0 +1,15 @@
+# Kick-off: "do not commit bulk PATSTAT extracts; commit the queries"
+data/
+
+# working folders of the draft notebook (superseded by data/ and config/)
+notebooks/outputs/
+notebooks/config/
+
+# Jupyter and Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# credentials (never commit tokens or keys)
+.env
+*.token

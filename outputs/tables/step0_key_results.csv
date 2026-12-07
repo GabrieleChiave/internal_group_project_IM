@@ -1,0 +1,22 @@
+section,result,value
+3.2,applications in the final set,21993
+3.2,"DOCDB families (all IPR types, all years)",17640
+3.2,utility-model applications (removed),3467
+4.3 b,B63G8/001 alone: applications it would add,1717
+4.3 b,"B63G8/001 alone: share of drones, strict / broad",26% / 32%
+4.3 d,share of CN among keywords-only patents,80%
+4.3 h,share of CN patents with English text,100.0%
+4.3 h2,families with no English application among those found,"115 of 14,164 (0.8%)"
+4.3 j,most specific CPC code outside the query,B63G8/001 (share 0.749)
+5,"families of patents of invention, 1990-2025",13513
+5,families found by: keywords only,9546
+5,families found by: classes only,2133
+5,families found by: classes and keywords,1834
+6.2,"precision of the query, strict (label 2)",74% (±9%)
+6.2,"precision of the query, broad (label 1 or 2)",88% (±6%)
+6.2,"recall in the sample of the text (keywords or context) block, strict",85%
+6.2,"recall in the sample of the classes (IPC or CPC) block, strict",31%
+7.1,families encoded (English abstract),5928
+7.2,pool families / of which in our query,"3,900 / 325"
+7.2,agreement semantic query vs our query (precision = recall = F1),0.474
+7.2,pool families found only by the semantic query,171
