@@ -48,7 +48,7 @@ The modules are named `extract.py` and `clean.py` instead of `01_extract.py` and
 
 > UD = (keywords ∪ keywords in context ∪ IPC ∪ CPC) \ exclusions
 
-Same structure as the AI example of the course (notebook 01 §5). The lists are in `config/sector.yaml`; the evidence behind each choice is in `docs/appendix_step0.md`. Main numbers (PATSTAT PROD, November 2026): **21,993 applications**, **13,513 DOCDB families** of patents of invention with earliest priority 1990–2025; precision on 100 hand-labelled families **77%** (core) / **90%** (broad).
+Same structure as the AI example of the course (notebook 01 §5). The lists are in `config/sector.yaml`; the evidence behind each choice is in `docs/appendix_step0.md`. Main numbers (PATSTAT PROD, November 2026): **21,993 applications**, **13,513 DOCDB families** of patents of invention with earliest priority 1990–2025; precision on 100 hand-labelled families **74%** (core) / **88%** (broad).
 
 ## How to run on TIP
 
