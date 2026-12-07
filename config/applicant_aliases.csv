@@ -1,0 +1,5 @@
+# [OURS] manual merges of applicant names (notebook 11 §2.2: "look at the top of your list by hand").
+# name = consolidated name as it comes out of the automatic cleaning; applicant = the name to merge it into.
+# Fill after running cell 2.3 of notebooks/02_step2_competitive_landscape.ipynb on PROD: the notebook prints
+# the candidate pairs among the top applicants. Add one row per merge and write the reason in `note`.
+name,applicant,note

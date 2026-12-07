@@ -1,0 +1,20 @@
+section,result,value
+2,"families of the sector, 1990-2025 (from Step 0)",13513
+2,families without any applicant in PATSTAT,26
+3,"rows (family, applicant) with the country from the filing office (%)",33.8
+3,"rows (family, applicant) without a country (%)",0.5
+3,applicants after name consolidation,5081
+3,PATSTAT names merged by the rules,322
+4.1,"HHI (x10,000), all applicants, complete years",88
+4.1,"CR4 (%), all applicants",16.1
+4.1,"Gini, all applicants",0.591
+4.2,HHI first window 1990-1992 -> last window 2020-2022,373 -> 117
+4.2,trend,"de-concentrating (more applicants, smaller shares)"
+5.1,top 20: universities / institutes,14
+5.1,top 20: Chinese applicants,16
+5.2,families of the client (Fincantieri with WASS) in the sector,1
+5.3,"entrants' share of families, mean 2018-2022 (%)",34.8
+5.3,"applicants new to patenting, 2018-2022",599
+5.5,players on the shortlist for Step 3,40
+6,subfields gaining most share,"B63C11, G06N3, G05D1, B63B3, G06F30"
+6,subfields losing most share,"B63B59, B25J11, B25J9, B63B27, B63B35"

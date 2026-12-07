@@ -1,0 +1,129 @@
+# =====================================================================================================
+# Team 39 · Underwater drones · client: Fincantieri
+# Parameters of Step 2 (competitive landscape). Same names as the constants of notebook 11 §1
+# (tutorial_1/11_competitive_landscape.ipynb); the sector, the years and the truncation come from sector.yaml,
+# so that Steps 0, 1 and 2 count the same families.
+# =====================================================================================================
+
+# ---------------------------------------------------------------- applicant names (notebook 11 §2)
+name_method: cleanco            # "psn" (PATSTAT names as they are), "dictionary" (method A) or "cleanco" (method B).
+                                # cleanco also removes abbreviated legal forms with dots (S.p.A., N.V.): see cell 2.2
+aliases_file: config/applicant_aliases.csv   # [OURS] manual merges after reading the top of the list
+name_level: group               # [OURS] "entity": spellings of the same organisation merged (rules with level: entity);
+                                # "group": also its subsidiaries / institutes merged into the controlling organisation.
+                                # We use "group": the course gold standard (notebook 11 §2.4) also puts subsidiaries with
+                                # their parent, and concentration is about who CONTROLS the inventions. Ownership is the
+                                # one of today (e.g. WASS, bought from Leonardo in January 2025, is in Fincantieri).
+
+# [OURS] rules applied to the cleaned names (after cleanco), in order; the first matching rule of each level wins.
+# Written after reading the 250 largest applicants (cell 3.3) and checked against the names they match (cell 3.4).
+# `name` may use \1 for the first group of the pattern.
+name_rules:
+  # ---------------- entity: spellings and divisions of the same organisation
+  - {level: entity, pattern: 'YICHANG (TEST|TESTING) TECHNOLOGY RESEARCH INSTITUTE|YICHANG INSTITUTE OF TESTING TECHNOLOGY', name: CSSC 710 INSTITUTE,
+     note: "Yichang Testing Technology Research Institute is the 710th institute of CSSC (former CSIC)"}
+  - {level: entity, pattern: 'CHINA SHIP SCIEN(TIFIC|CE) RESEARCH CENTER', name: CSSC 702 INSTITUTE,
+     note: "China Ship Scientific Research Center (CSSRC) is the 702nd institute"}
+  - {level: entity, pattern: 'CHINA SHIP DEVELOPMENT AND DESIGN CENTER', name: CSSC 701 INSTITUTE,
+     note: "China Ship Development and Design Center is the 701st institute"}
+  - {level: entity, pattern: '^(?:THE )?(?:JIUJIANG DIVISION OF )?(?:NO )?(7\d\d)(?:TH)? (?:RESEARCH )?INSTITUTE.*(?:SHIPBUILDING|CSIC|CSSC)', name: 'CSSC \1 INSTITUTE',
+     note: "numbered institutes of China State Shipbuilding / China Shipbuilding Industry Corp. (merged in 2019): NO 710, 710TH, ..."}
+  - {level: entity, pattern: '(?:SHIPBUILDING|CSIC|CSSC).*\bNO (7\d\d)\b', name: 'CSSC \1 INSTITUTE',
+     note: "same, with the number at the end (e.g. '... CORPORATION NO 726 RESEARCH INSTITUTE')"}
+  - {level: entity, pattern: '^(7\d\d) RESEARCH INSTITUTE OF CSIC', name: 'CSSC \1 INSTITUTE', note: "same, '760 RESEARCH INSTITUTE OF CSIC'"}
+  - {level: entity, pattern: 'DEEP(IN)?FAR OCEAN TECHNOLOGY', name: DEEPINFAR OCEAN TECHNOLOGY, note: "Beijing Deepinfar, two spellings"}
+  - {level: entity, pattern: '(SEC|SECRETARY|DEPARTMENT) OF THE NAVY', name: US NAVY, note: "US government as represented by the Navy, five spellings"}
+  - {level: entity, pattern: '^OCEANE\w*RING', name: OCEANEERING INTERNATIONAL, note: "typos in PATSTAT (OCEANEEREING, INTERATIONAL)"}
+  - {level: entity, pattern: '^DALIAN MARITIME UNIV', name: DALIAN MARITIME UNIVERSITY, note: "abbreviation"}
+  - {level: entity, pattern: '^KAWASAKI (HEAVY IND|JUKOGYO)', name: KAWASAKI HEAVY INDUSTRIES, note: "Kawasaki Jukogyo = Kawasaki Heavy Industries"}
+  - {level: entity, pattern: '^GUANGDONG INTELLIGENT UNMANNED SYSTEM RESEARCH INSTITUTE', name: GUANGDONG INTELLIGENT UNMANNED SYSTEM RESEARCH INSTITUTE, note: "with and without the district (Nansha)"}
+  - {level: entity, pattern: '^(SOCIETE |SOC |SOCIUTU )?ECA( S A)?( BOULOGNE BILLANCOURT| ASNIERES HAUTS DE SEINE)?$', name: ECA, note: "ECA SA with the city of the address"}
+  - {level: entity, pattern: '^STN ATLAS ELEKTRONIK|^TKMS ATLAS ELEKTRONIK', name: ATLAS ELEKTRONIK, note: "former and current names of Atlas Elektronik"}
+  - {level: entity, pattern: '^C?THALES UNDERWATER SYSTEMS', name: THALES UNDERWATER SYSTEMS, note: "with the city of the address"}
+  - {level: entity, pattern: '^(SAMSUNG THALES|HANWHA THALES|HANWHA SYSTEMS)$', name: HANWHA SYSTEMS,
+     note: "the same company renamed: Samsung Thales (to 2015), Hanwha Thales (to 2018), Hanwha Systems"}
+  - {level: entity, pattern: '^(DCNS|NAVAL|NAVAL GROUP)$', name: NAVAL GROUP, note: "DCNS renamed Naval Group in 2017 (cleanco drops GROUP)"}
+  # ---------------- group: the organisation that controls the patents (today)
+  - {level: group, pattern: '^(?!.*UNIVERSITY)(?:CSSC|.*CHINA STATE SHIPBUILDING|.*CHINA SHIPBUILDING|.*SHIPBUILDING INDUSTRY CORP|.*\bCSIC\b|KUNMING SHIP(?:BUILDING)? EQUIPMENT|CHINA SHIP RESEARCH AND DEVELOPMENT ACADEMY)',
+     name: CSSC (CHINA STATE SHIPBUILDING CORP),
+     note: "state-owned group: its research institutes and subsidiaries (CSIC merged into CSSC in 2019)"}
+  - {level: group, pattern: 'CHINESE ACADEMY OF SCIENCES|SHENYANG INSTITUTE OF AUTOMATION|^CHINESE ACADEMY OF SHENYANG', name: CHINESE ACADEMY OF SCIENCES,
+     note: "PATSTAT's standardised name already merges most CAS institutes (Shenyang Institute of Automation) into CAS"}
+  - {level: group, pattern: 'HARBIN ENGINEERING UNIVERSITY', name: HARBIN ENGINEERING UNIVERSITY, note: "with its Qingdao, Sanya, Yantai institutes"}
+  - {level: group, pattern: 'NORTHWESTERN POLYTECHNICAL UNIVERSITY', name: NORTHWESTERN POLYTECHNICAL UNIVERSITY, note: "with its Ningbo, Shenzhen, Qingdao, Taicang institutes"}
+  - {level: group, pattern: 'ZHEJIANG UNIVERSITY(?! OF| CITY COLLEGE)', name: ZHEJIANG UNIVERSITY, note: "with its Hainan institutes; not Zhejiang University of Technology / of Science and Technology"}
+  - {level: group, pattern: 'TIANJIN UNIVERSITY(?! OF)', name: TIANJIN UNIVERSITY, note: "with its Qingdao institute; not Tianjin University of Technology / of Science and Technology"}
+  - {level: group, pattern: 'JIANGSU UNIVERSITY OF SCIENCE AND TECHNOLOGY', name: JIANGSU UNIVERSITY OF SCIENCE AND TECHNOLOGY, note: "with its Marine Equipment and Technology Institute (METI)"}
+  - {level: group, pattern: 'HOHAI UNIVERSITY', name: HOHAI UNIVERSITY, note: "with its Suzhou institute"}
+  - {level: group, pattern: 'OCEAN UNIVERSITY OF CHINA', name: OCEAN UNIVERSITY OF CHINA, note: "with its Sanya campus"}
+  - {level: group, pattern: 'SHANGHAI JIAO TONG UNIVERSITY', name: SHANGHAI JIAO TONG UNIVERSITY, note: "with its Underwater Engineering Institute"}
+  - {level: group, pattern: 'CNOOC|CHINA NATIONAL OFFSHORE OIL|^(SHENZHEN )?OFFSHORE OIL ENGINEERING', name: CNOOC (CHINA NATIONAL OFFSHORE OIL CORP),
+     note: "state-owned group with its branches and Offshore Oil Engineering Co (listed subsidiary)"}
+  - {level: group, pattern: 'ATLAS ELEKTRONIK|ATLAS MARIDAN|THYSSEN ?KRUPP|^TKMS', name: THYSSENKRUPP (TKMS ATLAS ELEKTRONIK),
+     note: "Atlas Elektronik is part of thyssenkrupp Marine Systems (TKMS); Atlas Maridan was its AUV subsidiary"}
+  - {level: group, pattern: '^KONGSBERG (MARITIME|DISCOVERY|OFFSHORE|DEFENCE|GRUPPEN|GEOACOUSTICS|SIMRAD)|^KONGSBERG$', name: KONGSBERG,
+     note: "Kongsberg Gruppen and its business units (Kongsberg Ferrotech left out: ownership to check)"}
+  - {level: group, pattern: '^SAAB( SEAEYE| DYNAMICS| KOCKUMS| UNDERWATER SYSTEMS)?$|^SEAEYE MARINE', name: SAAB, note: "Saab with Saab Seaeye (ROVs) and Saab Dynamics"}
+  - {level: group, pattern: '^ECA$|^ECA ROBOTICS|^EXAIL|^IXBLUE', name: EXAIL (ECA IXBLUE), note: "ECA Group and iXblue merged into Exail in 2022"}
+  - {level: group, pattern: '^C?THALES(?! ALENIA)', name: THALES, note: "Thales with Thales Underwater Systems (not the Hanwha / Samsung joint ventures)"}
+  - {level: group, pattern: '^SAIPEM', name: SAIPEM, note: "with Saipem America and Saipem do Brasil"}
+  - {level: group, pattern: 'FINCANTIERI|WHITEHEAD|WASS SUBMARINE', name: FINCANTIERI (WITH WASS), note: "the client, with WASS (Whitehead), bought from Leonardo in January 2025"}
+  - {level: group, pattern: '^BAE SYSTEMS', name: BAE SYSTEMS, note: "BAE Systems with BAE Systems Information and Electronic Systems Integration"}
+  - {level: group, pattern: '^SAUDI ARABIAN OIL|^ARAMCO', name: SAUDI ARAMCO, note: "Saudi Arabian Oil Co with Aramco Services (its US subsidiary)"}
+  - {level: group, pattern: '^FNV IP|^FUGRO', name: FUGRO, note: "FNV IP is the IP-holding company of Fugro"}
+  - {level: group, pattern: '^BOEING|^LIQUID ROBOTICS', name: BOEING, note: "Liquid Robotics (wave gliders) bought by Boeing in 2016"}
+
+gold_standard_file: ../innovation-management-datascience26/tutorial_1/PATSTAT_500_label_datav4.csv
+                                # course gold standard (notebook 11 §2.4): path relative to the repository folder;
+                                # the cell is skipped if the file is not there
+
+# ---------------------------------------------------------------- incumbents and entrants (notebook 11 §5.2)
+split_year: 2015                # incumbents: first family in the sector before 2015; entrants: from 2015 on.
+                                # 2015 = start of the growth of the sector seen in Step 0 (families per year)
+young_firm_year: 2010           # [OURS] start-up proxy: a firm whose first patent ever (any field) is from 2010 on
+top_n: 20                       # rows of the top-applicants table
+
+# ---------------------------------------------------------------- concentration over time (notebook 11 §5.1)
+window: 3                       # years per window
+
+# ---------------------------------------------------------------- subfields (notebook 11 §5.3)
+period_years: 5                 # RECENT = last 5 complete years, PAST = the 5 years before
+subfield_min_recent: 40         # [OURS] main groups with fewer families in RECENT are left out of the growth map
+sector_defining_groups: [B63G8]  # [OURS] CPC main groups that define the sector (B63G 8: underwater vessels): their share
+                                # falls mechanically when the keywords find more families without them, so they are left
+                                # out of the answer on the fastest / fading subfields (they stay in the table)
+vehicle_type_codes:             # [OURS] indexing codes of B63G 8/001 (the "vehicle type" view of the subfields)
+  B63G2008/002: unmanned
+  B63G2008/004: autonomously operating
+  B63G2008/005: remotely controlled
+  B63G2008/007: remotely controlled by physical link (tether, umbilical)
+  B63G2008/008: docking stations for unmanned underwater vessels
+
+# ---------------------------------------------------------------- screening of the players for Step 3
+# [OURS] kick-off, Step 2: "screen the players worth scoring". The client is an Italian (state-controlled) naval group
+# looking for targets or partners: the shortlist keeps organisations that can be bought or partnered with.
+screen:
+  types: [firm, young firm (start-up proxy)]   # universities, public institutes and individuals are not targets
+  exclude_countries: [CN]       # PEST (docs/step2_pest.md): export controls and state ownership put Chinese
+                                # organisations out of reach of an Italian defence group. They stay in every other table.
+  min_families: 5               # enough families to compute the Step 3 indicators
+  min_families_since_split: 2   # still active in the sector after split_year
+  top: 40
+
+# ---------------------------------------------------------------- the client and the players of its story
+# [OURS] regular expressions searched in the consolidated names: where are Fincantieri, the businesses it bought
+# (WASS from Leonardo in Jan 2025; NextGeo, WSense, Graal Tech, Defcomm announced Jul 2026) and its peers?
+watch_list:
+  Fincantieri (and WASS): "FINCANTIERI|WASS SUBMARINE|WHITEHEAD"
+  Leonardo: "^LEONARDO|FINMECCANICA|SELEX"
+  Fincantieri targets 2026: "NEXT GEOSOLUTIONS|WSENSE|GRAAL TECH|DEFCOMM"
+  Saab: "^SAAB"
+  Kongsberg: "KONGSBERG"
+  Naval Group / Thales: "NAVAL GROUP|^DCNS|^THALES"
+  thyssenkrupp / Atlas: "THYSSENKRUPP|ATLAS ELEKTRONIK"
+  ECA / Exail: "^ECA |^EXAIL|IXBLUE"
+  US primes: "LOCKHEED|BOEING|GENERAL DYNAMICS|NORTHROP|L3HARRIS|HUNTINGTON INGALLS|RAYTHEON"
+  Anduril: "ANDURIL"
+  Oceaneering: "OCEANEERING"
+  Saipem: "SAIPEM"
+  Teledyne: "TELEDYNE"

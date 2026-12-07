@@ -17,7 +17,7 @@ The project follows the steps of the Project Work kick-off: data collection (Ste
 |---|---|---|---|
 | 0 | Data collection: sector query, cleaning, validation | `notebooks/00_step0_data_collection.ipynb` | done |
 | 1 | General description of the sector | – | to do |
-| 2 | Competitive landscape and PEST | – | to do |
+| 2 | Competitive landscape and PEST | `notebooks/02_step2_competitive_landscape.ipynb`, `docs/step2_pest.md` | run on PROD; PEST to review |
 | 3–6 | Firm valuation, Magic Quadrant, recommendation | – | to do |
 
 ## Repository structure
