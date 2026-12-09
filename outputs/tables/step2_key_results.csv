@@ -37,3 +37,8 @@ section,result,value
 6.2,subfields gaining most share,"G05D1, G06N3, B63B3, G06F30, G06T7"
 6.2,subfields losing most share,"B63B59, B25J11, B25J9, B63B27, B63B21"
 6.1,vehicle type gaining most share among coded families,B63G2008/002
+6.3,"relative recency of the sector vs all patents, 2003-2022",1.26
+6.3,subfields: current hot topic (most recent first),"G06N3, G06F30, G06T7, G01D21, H04B13, G05B13"
+6.3,subfields: emerging interest (most recent first),"G06T5, G06V10, G06F18, B60L53, G06V20, H04W4"
+6.3,subfields: mature (most recent first),"B63C7, B25J9, B25J11, B64U10, B25J19, B63B27"
+6.3,subfields: modest development (most recent first),"B63B1, B62D57, B64U50, B63H25, B08B1, B25J13"
