@@ -18,5 +18,5 @@ section,result,value
 6.2,"recall in the sample of the classes (IPC or CPC) block, strict",31%
 7.1,families encoded (English abstract),5928
 7.2,pool families / of which in our query,"3,900 / 325"
-7.2,agreement semantic query vs our query (precision = recall = F1),0.474
-7.2,pool families found only by the semantic query,171
+7.2,agreement semantic query vs our query (precision = recall = F1),0.468
+7.2,pool families found only by the semantic query,173

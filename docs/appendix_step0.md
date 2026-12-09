@@ -2,7 +2,7 @@
 
 Team 39 · Underwater drones · client: Fincantieri.
 Source of every number: `notebooks/00_step0_data_collection.ipynb`, final run on PATSTAT **PROD** (cell in brackets).
-All numbers are from the run of 27 November 2026 on PROD; the last cell of the notebook checks that a new run reproduces them.
+All numbers are from the run of 9 December 2026 on PROD (the reference run after the reproducibility fixes: fixed order of the rows, fixed seeds, deterministic pool); the last cell of the notebook checks that a new run reproduces them.
 
 ---
 
@@ -22,7 +22,7 @@ All numbers are from the run of 27 November 2026 on PROD; the last cell of the n
 | CPC | B63G 2008/00x, B63C 11/42, G05D 1/0692, G05D 2109/38 | 01 §5.2 `query_by_cpc` | indexing codes for unmanned underwater vessels; ROVs; depth / vehicle control of underwater vehicles |
 | Exclusions | CPC E04H 4/16 | ours; `NOT IN` as in 02 §6.1 `_restrict` | swimming-pool cleaners described as "underwater robots" |
 
-All the choices are in `config/sector.yaml` (kick-off: *"Config, not hard-coding"*).
+All the choices are in `config/step0.yaml` (kick-off: *"Config, not hard-coding"*).
 
 **Counting rules** (kick-off, Step 0 "Clean"; same names as notebook 02 §1): unit = DOCDB family; year = earliest priority year; window 1990–2025; patents of invention only (`ipr_type = 'PI'`); last 3 years (2023–2025) flagged as incomplete (18-month publication lag), not read as a decline.
 
@@ -120,7 +120,7 @@ PATSTAT stores one title and one abstract per application, in English when avail
 
 ## E. Validation A · hand-labelled sample (notebook Section 6)
 
-**Design.** 100 families drawn at random from the query (seed 42), read on title and abstract (English abstract when available; families without abstract labelled from the title and, when needed, from the full text on Espacenet). Three levels (ours; the course uses a binary truth, notebook 21 §9): **2** core (an unmanned underwater vehicle or a component specifically designed for one), **1** uses a UUV (a system in which a UUV plays a substantial role), **0** not relevant. Binary truths: strict = label 2, broad = label ≥ 1. Evaluated with `evaluate_query` of notebook 21 §9.4. Because the sample is drawn from the query, only the **precision** of the query is measured here; its recall is checked in Section F.
+**Design.** 100 families drawn at random from the query (seed 42), labelled by four team members (about 25 each), read on title and abstract (English abstract when available; families without abstract labelled from the title and, when needed, from the full text on Espacenet). Three levels (ours; the course uses a binary truth, notebook 21 §9): **2** core (an unmanned underwater vehicle or a component specifically designed for one), **1** uses a UUV (a system in which a UUV plays a substantial role), **0** not relevant. Binary truths: strict = label 2, broad = label ≥ 1. Evaluated with `evaluate_query` of notebook 21 §9.4. Because the sample is drawn from the query, only the **precision** of the query is measured here; its recall is checked in Section F.
 
 **Results**: labels 74 × 2, 14 × 1, 12 × 0.
 
@@ -130,7 +130,7 @@ PATSTAT stores one title and one abstract per application, in English when avail
 | Text blocks (keywords or in context) | 74% | 91% | 85% |
 | Classes (IPC or CPC) | 82% | 86% | 31% |
 
-(±: 95% margin, normal approximation, n = 100.) Reading: the keywords carry most of the recall (they find 85% of the core families of the sample; the classes alone 31%); both blocks have similar precision, so neither degrades the query. The 12 "not relevant" families are manned vehicles or torpedoes, connectors and pipeline equipment, antifouling materials and detection platforms for underwater vehicles; no single pattern large enough for a further exclusion.
+(±: 95% margin, normal approximation, n = 100.) Reading: the keywords carry most of the recall (they find 85% of the core families of the sample; the classes alone 31%); both blocks have similar precision, so neither degrades the query. The 12 "not relevant" families are manned vehicles or torpedoes, connectors, beacons and pipeline equipment, antifouling materials, a generic monitoring apparatus and a platform to detect underwater vehicles (the drone is the target, not part of the invention); no single pattern large enough for a further exclusion.
 
 **Second labelled sample.** 50 applications added by B63G 8/001 alone: 26% / 32% drones (Section C, cell b).
 
@@ -141,11 +141,11 @@ Model: Patent SBERT-adapt-ub (Ascione & Sterzi, 2024), as in notebooks 01 §6 an
 | Check | Method (course reference) | Result |
 |---|---|---|
 | 7.1 False positives | 5,928 families of the set (sample of 6,000, English abstract) ranked by cosine similarity to a textual description of the sector (01 §6) | mean similarity ordered as the precision of the blocks; the bottom of the ranking showed the "auv"-inside-other-words errors, fixed in the configuration |
-| 7.1 Similarity by hand label | histograms by label (21 §9.3) | core families more similar than not relevant ones, with overlap: the similarity underrates patents on materials and components, so it is used as a check, not as a filter |
-| 7.2 Missed patents | pool of 3,900 English-abstract families of neighbouring marine CPC groups (B63C 11, B63G 8, B63B 22/27/59, B63H; 300 per year 2010–2022), scored by the highest similarity to the 74 core families of the sample (21 §9.1–9.4) | 325 pool families are in our query; the semantic query of the same size agrees with ours at 0.474 (precision = recall = F1); 171 families found only by similarity |
+| 7.1 Similarity by hand label | histograms by label (21 §9.3) | mean similarity 0.78 for core (2), 0.74 for uses-a-UUV (1), 0.64 for not relevant (0), with overlap: the similarity underrates patents on materials and components, so it is used as a check, not as a filter |
+| 7.2 Missed patents | pool of 3,900 English-abstract families of neighbouring marine CPC groups (B63C 11, B63G 8, B63B 22/27/59, B63H; 300 per year 2010–2022, drawn with the fixed seed from all the families of each year), scored by the highest similarity to the 73 core families of the sample with an abstract (21 §9.1–9.4) | 325 pool families are in our query; the semantic query of the same size agrees with ours at 0.468 (precision = recall = F1); 173 families found only by similarity |
 | 7.3 Recall gap | phrases of the pool families outside the query | *underwater cleaning robot*, *underwater working robot*, *underwater operated vehicle* → added as keywords; the remaining misses use heterogeneous phrasing |
 
-The pool is saved and re-read (`data/step0/pool_marine.csv`): its extraction uses a `LIMIT` without ordering, so a new extraction would give a different pool.
+**Reproducibility.** The course builds the pool from the first rows of an unordered query (`LIMIT`), which change from run to run; a first version of our notebook did the same, and the 7.2 numbers moved slightly between runs (0.474 / 171 on 7 Dec, 0.480 / 169 on 9 Dec). The notebook now reads all the ids of each year, sorts them and draws the sample with the fixed seed; it also picks the abstract of each family in a fixed way (English, lowest `appln_id`) and sorts every downloaded table. A new extraction, even in a new workspace, gives the same pool and the same numbers (saved in `data/step0/semantic_pool.csv`). The check of Section 8 keeps a tolerance of ±0.005 and ±2 on the two 7.2 numbers only, for floating-point differences of the language model between machines. The conclusion (about half agreement) does not change.
 
 ## G. Limitations
 
@@ -158,4 +158,4 @@ The pool is saved and re-read (`data/step0/pool_marine.csv`): its extraction use
 
 ## H. Use of generative AI
 
-A generative-AI assistant (Claude, Anthropic) was used to draft code adapted from the course notebooks, to propose the first labels of the hand-labelled samples, and to draft this appendix. Every label was reviewed and corrected by the team; every number comes from the code run on TIP.
+A generative-AI assistant (Claude, Anthropic) was used to draft code adapted from the course notebooks, to propose the first labels of the hand-labelled samples, and to draft this appendix. Four team members reviewed about 25 proposed labels each and changed 5 of the 100 (families 46727414, 50704799, 64273644, 75995298, 80874034); every number comes from the code run on TIP.

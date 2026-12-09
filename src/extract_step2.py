@@ -1,16 +1,18 @@
 """
-Team 39 · Underwater drones · Step 2 · PATSTAT queries (run on TIP).
+Team 39 · Underwater drones · Step 2 · extraction: the applicants, the CPC codes and the first patent ever
+of the applicants of the sector families.
 
-The queries of notebook 11 §5.0 (tutorial_1/11_competitive_landscape.ipynb), applied to the families of Step 0.
-The course builds the sector inside each query (`families` subquery); we already have the sector's families
-from Step 0 (data/step0/ud_families.csv, or src.extract.sector_query), so we pass their ids in chunks of 5000
-with src.extract.df_in_chunks, as the course does for the "first patent ever" query.
+Notebook 11 §5.0 builds the sector families inside the query (a subquery `families` with CPC codes or keywords) and
+then joins them to the persons and to the CPC codes. We already have the families from Step 0, so every query here
+takes a **list of family ids** and is run in chunks of 5,000 ids with `src.extract.df_in_chunks` (the loop of 11 §5.0,
+cell "first patent ever"). The year of each family (earliest priority year) is added in pandas from Step 0.
 
-Kept separate from src/extract.py so that Step 1 and Step 2 can be developed in parallel without conflicts.
-
-How to read the comments: [COURSE nb §x] identical, [COURSE nb §x, adapted] changed as explained, [OURS] ours.
+How to read the comments
+    [COURSE nb §x]           code taken from the course notebook nb, section x (identical unless stated)
+    [COURSE nb §x, adapted]  course code with a change, explained in the comment
+    [OURS]                   code written by us: the comment says why
 """
-from sqlalchemy import func
+from sqlalchemy import func, or_
 
 from epo.tipdata.patstat.database.models import (
     TLS201_APPLN,               # applications
@@ -21,32 +23,37 @@ from epo.tipdata.patstat.database.models import (
 
 
 def applicants_query(db, family_ids):
-    """[COURSE 11 §5.0 cell 2, adapted: the families are a list of ids instead of a subquery]
-    The applicants of every family (one row per family and person), from ALL the applications of the family.
-    [OURS] han_id / han_name (OECD HAN, notebook 11 §2.1) are added when the PATSTAT version has them."""
-    columns = [
-        TLS201_APPLN.docdb_family_id.label("unit_id"),
-        TLS206_PERSON.psn_id, TLS206_PERSON.psn_name, TLS206_PERSON.psn_sector,
-        func.trim(TLS206_PERSON.person_ctry_code).label("ctry"),
-    ]
-    for col in ("han_id", "han_name"):
-        if hasattr(TLS206_PERSON, col):
-            columns.append(getattr(TLS206_PERSON, col))
+    """[COURSE 11 §5.0 cell "2. the applicants of every family", adapted]: one row per family and person.
+    Same joins and same filter (applicants only: applt_seq_nr > 0), with two changes:
+      - the families are a list of ids (Step 0) instead of the subquery `families`;
+      - [OURS] two more columns: han_name (OECD HAN, 10 §7.1, to compare the harmonisations) and appln_auth
+        (the office of the application, for the country of applicants that PATSTAT leaves without one, 10 §7.2)."""
     return (
-        db.query(*columns)
+        db.query(
+            TLS201_APPLN.docdb_family_id.label("unit_id"),
+            TLS206_PERSON.psn_id,
+            TLS206_PERSON.psn_name,
+            TLS206_PERSON.psn_sector,
+            func.trim(TLS206_PERSON.person_ctry_code).label("ctry"),   # [COURSE 11]: missing = two blanks -> ""
+            TLS206_PERSON.han_name,                                     # [OURS]
+            TLS201_APPLN.appln_auth,                                    # [OURS]
+        )
         .join(TLS207_PERS_APPLN, TLS207_PERS_APPLN.appln_id == TLS201_APPLN.appln_id)
         .join(TLS206_PERSON, TLS206_PERSON.person_id == TLS207_PERS_APPLN.person_id)
-        .filter(TLS201_APPLN.docdb_family_id.in_(family_ids),
-                TLS207_PERS_APPLN.applt_seq_nr > 0)               # applicants only
+        .filter(TLS201_APPLN.docdb_family_id.in_(family_ids))
+        .filter(TLS207_PERS_APPLN.applt_seq_nr > 0)                    # [COURSE 11] applicants only
         .distinct()
     )
 
 
 def family_cpc_query(db, family_ids):
-    """[COURSE 11 §5.0 cell 3, adapted: list of ids] the CPC codes of every family, blanks removed."""
+    """[COURSE 11 §5.0 cell "3. the CPC codes of every family", adapted: list of family ids]: one row per family and
+    CPC symbol of any of its applications, blanks removed (as in 01 §5.2 symbol_prefix_condition)."""
     return (
-        db.query(TLS201_APPLN.docdb_family_id.label("unit_id"),
-                 func.replace(TLS224_APPLN_CPC.cpc_class_symbol, " ", "").label("cpc"))
+        db.query(
+            TLS201_APPLN.docdb_family_id.label("unit_id"),
+            func.replace(TLS224_APPLN_CPC.cpc_class_symbol, " ", "").label("cpc"),
+        )
         .join(TLS224_APPLN_CPC, TLS224_APPLN_CPC.appln_id == TLS201_APPLN.appln_id)
         .filter(TLS201_APPLN.docdb_family_id.in_(family_ids))
         .distinct()
@@ -54,14 +61,35 @@ def family_cpc_query(db, family_ids):
 
 
 def first_patent_query(db, psn_ids, year_max):
-    """[COURSE 11 §5.0 cell 4] identical, as a function of a chunk of psn_ids: the first patent ever (any field)
-    of each PATSTAT standardised name, to identify newcomers to patenting."""
+    """[COURSE 11 §5.0 cell "4. the first patent ever"] identical query (the course runs it in a loop over chunks of
+    5,000 psn_ids; here the loop is src.extract.df_in_chunks): the earliest priority year of any patent, in any field,
+    on which each PATSTAT name is an applicant. The filter 1900-year_max drops the 9999 placeholders."""
     return (
         db.query(TLS206_PERSON.psn_id, func.min(TLS201_APPLN.earliest_filing_year).label("first_patent_year"))
         .join(TLS207_PERS_APPLN, TLS207_PERS_APPLN.person_id == TLS206_PERSON.person_id)
         .join(TLS201_APPLN, TLS201_APPLN.appln_id == TLS207_PERS_APPLN.appln_id)
         .filter(TLS206_PERSON.psn_id.in_(psn_ids),
                 TLS207_PERS_APPLN.applt_seq_nr > 0,
-                TLS201_APPLN.earliest_filing_year.between(1900, year_max))   # drops the 9999 placeholders
+                TLS201_APPLN.earliest_filing_year.between(1900, year_max))
         .group_by(TLS206_PERSON.psn_id)
+    )
+
+
+def applicant_families_query(db, like_patterns, year_min, year_max, ipr="PI"):
+    """[OURS] the families, in all of PATSTAT, of the applicants whose standardised name matches one of the SQL LIKE
+    patterns: patents of invention (ipr_type `ipr`, from config/step0.yaml) with earliest priority year in [year_min, year_max], as in Step 0.
+    Used for the client and its targets (5.2b): are they absent from the sector or from patenting?"""
+    return (
+        db.query(
+            TLS206_PERSON.psn_name,
+            TLS201_APPLN.docdb_family_id.label("unit_id"),
+            TLS201_APPLN.earliest_filing_year.label("year"),
+        )
+        .join(TLS207_PERS_APPLN, TLS207_PERS_APPLN.person_id == TLS206_PERSON.person_id)
+        .join(TLS201_APPLN, TLS201_APPLN.appln_id == TLS207_PERS_APPLN.appln_id)
+        .filter(or_(*[TLS206_PERSON.psn_name.like(p) for p in like_patterns]),
+                TLS207_PERS_APPLN.applt_seq_nr > 0,
+                TLS201_APPLN.ipr_type == ipr,
+                TLS201_APPLN.earliest_filing_year.between(year_min, year_max))
+        .distinct()
     )

@@ -1,0 +1,62 @@
+# =====================================================================================================
+# Team 39 · Underwater drones · client: Fincantieri
+# config/step1.yaml · parameters of Step 1, general description of the sector
+# (notebooks/01_step1_general_description.ipynb, src/landscape_step1.py).
+# Same names and values as the configuration cell of course notebook 02 §1, plus our additions [OURS].
+# The window, the family year, the truncation and the IPR type are those of Step 0 (config/step0.yaml),
+# so that Step 0 and Step 1 count the same families.
+# =====================================================================================================
+appln_time_column: appln_filing_year   # 02 §1 APPLN_TIME_COLUMN: application level, the application's own filing year
+ip5_offices: [EP, US, CN, JP, KR]      # 02 §1 IP5_OFFICES
+top_n: 8                               # 02 §1 TOP_N: categories shown in tables and figures; the rest is "Other"
+# [OURS] first year of the growth comparison (02 §7.2 uses YEAR_MIN). Our window starts in 1990 with 16 families:
+# a growth rate on such a small base is not informative, so the deck reports growth from 2010 (121 families).
+# Growth from YEAR_MIN is also computed and kept in the appendix table.
+growth_start_years: [1990, 2000, 2010]
+# [OURS] materialise the sector family ids once (one run of the Step 0 query) and pass them as a list, instead of
+# re-running the Step 0 UNION of keyword LIKEs inside every Step 1 query (02 §6.1 _restrict accepts both).
+materialise_sector_ids: true
+# [OURS] 02 §1 table "Is the field patent-heavy, or does it rely on secrecy? Compare, for instance, with a
+# similar field". Benchmarks selected with CPC codes only (02 §2.1 sector_family_ids without keywords).
+# Codes to be checked against the CPC scheme before the final run.
+benchmarks:
+  Flying drones:                       # neighbouring drone sector of the PW pool
+    - B64U                             # unmanned aerial vehicles (new subclass, 2023)
+    - B64C2201                         # old UAV indexing scheme, still present on older documents
+  Surface drones:                      # neighbouring sector of the PW pool (client STX France)
+    - B63B2035/006                     # unmanned surface vessels, e.g. remotely controlled
+    - B63B2035/007                     # unmanned surface vessels, autonomously operating
+    - B63B2035/008                     # docking stations for unmanned surface vessels
+  Ships and marine technology:         # the industry of the client (all of CPC class B63)
+    - B63
+# [OURS] official titles of the CPC subclasses expected in the top of the mix (deck table "top CPC subclasses,
+# with their official definitions"). Source: CPC scheme, https://www.cooperativepatentclassification.org.
+# Subclasses not listed here are shown with an empty definition, to be filled in by hand.
+cpc_subclass_titles:
+  B63G: "Offensive or defensive arrangements on vessels; mine-laying; mine-sweeping; submarines; aircraft carriers"
+  B63C: "Launching, hauling-out or dry-docking of vessels; life-saving in water; equipment for dwelling or working under water; means for salvaging or searching for underwater objects"
+  B63B: "Ships or other waterborne vessels; equipment for shipping"
+  B63H: "Marine propulsion or steering"
+  B63J: "Auxiliaries on vessels"
+  G05D: "Systems for controlling or regulating non-electric variables (incl. control of position or course of vehicles)"
+  G05B: "Control or regulating systems in general"
+  G01S: "Radio direction-finding; radio navigation; locating by reflection of radio or other waves (incl. sonar)"
+  G01C: "Measuring distances, levels or bearings; surveying; navigation; gyroscopic instruments; photogrammetry"
+  G01V: "Geophysics; detecting masses or objects"
+  G01N: "Investigating or analysing materials by determining their chemical or physical properties"
+  G01M: "Testing static or dynamic balance of machines or structures"
+  H04B: "Transmission (incl. underwater acoustic and optical communication)"
+  H04N: "Pictorial communication, e.g. television"
+  B25J: "Manipulators; chambers provided with manipulation devices"
+  B08B: "Cleaning in general; prevention of fouling in general"
+  G06T: "Image data processing or generation, in general"
+  G06V: "Image or video recognition or understanding"
+  G06N: "Computing arrangements based on specific computational models (incl. machine learning)"
+  G06F: "Electric digital data processing"
+  H02J: "Circuit arrangements or systems for supplying or distributing electric power; systems for storing electric energy"
+  B60L: "Propulsion of electrically-propelled vehicles; supplying electric power for auxiliary equipment of electrically-propelled vehicles"
+  H01M: "Processes or means for the direct conversion of chemical energy into electrical energy, e.g. batteries"
+  F16L: "Pipes; joints or fittings for pipes; supports for pipes, cables or protective tubing"
+  E02F: "Dredging; soil shifting"
+  A01K: "Animal husbandry; care of birds, fishes, insects; fishing"
+  Y02A: "Technologies for adaptation to climate change"

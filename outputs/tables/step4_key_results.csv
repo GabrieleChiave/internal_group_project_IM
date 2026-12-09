@@ -1,0 +1,21 @@
+section,result,value
+3,families 2008-2022 filed only in China (%),72.2
+4,base rate (share highly cited): train / test,16.7% / 18.3%
+5.1,recipe (weights learned on the train families),"backward_npl 0.19, n_inventors 0.17, backward_pat 0.17, n_applicants 0.16, pct_pub 0.10, originality 0.10, family_size_pub 0.08, n_subclasses 0.02, n_groups 0.02"
+5.2,test 2016-2019: lift of the recipe (AP / base rate),1.32
+5.2,lift of the recipe with all families compared together / logistic regression / family size,1.18 / 1.23 / 0.98
+6.1,firms in the check at T = 2015,9
+6.1,Spearman with the outcome: recipe with all families compared together (top3),0.35
+6.1,Spearman with the outcome: recipe (top3; range of the 4 aggregations) / families / past impact,0.42 (0.30 to 0.51) / -0.37 / 0.41
+6.2,firms of the shortlist with at least 3 newest families,25 of 40
+6.3,Spearman between the two firm rankings (firms with ≥ 3 newest families),0.78
+6.2,rank 1,"CRRC (WITH SMD) (CN, future score 700, 31 newest families)"
+6.2,rank 2,"QINGDAO PENGPAI OCEAN EXPLORATION TECHNOLOGY (CN, future score 170, 9 newest families)"
+6.2,rank 3,"CSSC (CHINA STATE SHIPBUILDING CORP) (CN, future score 152, 155 newest families)"
+6.2,rank 4,"SAUDI ARAMCO (SA, future score 148, 3 newest families)"
+6.2,rank 5,"SAIPEM (IT, future score 148, 6 newest families)"
+6.2,rank 6,"STATE GRID CORPORATION OF CHINA (CN, future score 147, 21 newest families)"
+6.2,rank 7,"KAWASAKI HEAVY INDUSTRIES (JP, future score 146, 6 newest families)"
+6.2,rank 8,"DEEPINFAR OCEAN TECHNOLOGY (CN, future score 146, 21 newest families)"
+6.2,rank 9,"BAE SYSTEMS (GB, future score 142, 18 newest families)"
+6.2,rank 10,"THYSSENKRUPP (TKMS ATLAS ELEKTRONIK) (DE, future score 133, 11 newest families)"
