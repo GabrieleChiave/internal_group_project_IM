@@ -251,3 +251,51 @@ def test_maturity_matrix():
     # equal sizes: neither is above the median, so the recent one is "emerging", the old one "modest development"
     assert table.loc["B63G8", "quadrant"] == "emerging interest"
     assert table.loc["A01B1", "quadrant"] == "modest development"
+
+
+# --- Step 6: VRIO, ambidexterity, overlap, freedom to operate ---
+
+def _step6_toy():
+    codes = pd.DataFrame({"unit_id": [1, 1, 2, 3, 4, 5], "code": ["B63G", "F16L", "B63G", "F16L", "B63G", "H04B"]})
+    fam_firm = pd.DataFrame({"docdb_family_id": [1, 2, 3, 4, 5], "firm": ["PICK", "A", "A", "B", "PICK"]})
+    family_year = pd.Series({1: 2015, 2: 2021, 3: 2022, 4: 2021, 5: 2021})
+    return codes, fam_firm, family_year
+
+
+def test_firms_active_in():
+    codes, fam_firm, family_year = _step6_toy()
+    # in 2020-2022: B63G by A (2) and B (4); F16L by A (3): the combination only by A; the pick excluded
+    assert R.firms_active_in(codes, fam_firm, family_year, ["B63G"], (2020, 2022), exclude=["PICK"]) == ["A", "B"]
+    assert R.firms_active_in(codes, fam_firm, family_year, ["B63G", "F16L"], (2020, 2022), exclude=["PICK"]) == ["A"]
+    assert R.firms_active_in(codes, fam_firm, family_year, ["F16L"], (2010, 2016), exclude=["PICK"]) == []
+
+
+def test_exploration_share():
+    codes, _, family_year = _step6_toy()
+    # the pick: family 1 (2015: B63G, F16L) before the window, family 5 (2021: H04B, new) in it -> 1.0
+    assert R.exploration_share(codes, [1, 5], family_year, (2020, 2022)) == pytest.approx(1.0)
+    # firm A: families 2 (B63G) and 3 (F16L), both in the window, nothing before: all new -> 1.0
+    assert R.exploration_share(codes, [2, 3], family_year, (2020, 2022)) == pytest.approx(1.0)
+    # a family in the window that only repeats a known code -> 0
+    codes2 = pd.concat([codes, pd.DataFrame({"unit_id": [6], "code": ["B63G"]})])
+    fy2 = pd.concat([family_year, pd.Series({6: 2021})])
+    assert R.exploration_share(codes2, [1, 6], fy2, (2020, 2022)) == pytest.approx(0.0)
+    assert np.isnan(R.exploration_share(codes, [1], family_year, (2020, 2022)))
+
+
+def test_overlap():
+    target, acquirer = {"B63G8", "F16L1", "B63C11", "B63B27"}, {"B63G8", "F42B19"}
+    assert R.overlap(target, acquirer) == pytest.approx(0.25)   # the acquirer files in 1 of the target's 4 groups
+    assert R.overlap(acquirer, target) == pytest.approx(0.5)    # the target files in 1 of the acquirer's 2 groups
+    assert np.isnan(R.overlap(set(), acquirer))
+    assert len(R.OVERLAP_READING) == 4
+
+
+def test_fto_holders():
+    groups = pd.DataFrame({"unit_id": [1, 2, 3, 4, 5], "code": ["B63G8", "B63G8", "B63G8", "F16L1", "B63G8"]})
+    members = pd.DataFrame({"docdb_family_id": [1, 2, 3, 4, 5], "appln_auth": ["EP", "CN", "US", "EP", "EP"]})
+    fam_firm = pd.DataFrame({"docdb_family_id": [1, 2, 3, 4, 5], "firm": ["PICK", "A", "B", "C", "B"]})
+    family_year = pd.Series({1: 2020, 2: 2020, 3: 2020, 4: 2020, 5: 1990})
+    n, holders = R.fto_holders(groups, members, fam_firm, family_year, ["B63G8"], ["PICK"], ["EP", "US"], 2003)
+    # family 1 is the pick's, 2 is CN only, 4 is another group, 5 is too old: only family 3 (firm B)
+    assert n == 1 and holders.to_dict() == {"B": 1}

@@ -69,3 +69,61 @@ def citing_firms(fcit, fam_firm, families, firm_names):
     cites = fcit[fcit["cited_family"].isin(families)]
     citing = fam_firm[fam_firm["docdb_family_id"].isin(cites["citing_family"])]
     return int(citing.loc[~citing["firm"].isin(firm_names), "firm"].nunique())
+
+
+# --- Step 6 tools of the lecture "Matching the client's needs" (7 Dec 2026): VRIO, AS-IS -> TO-BE, overlap, risks ---
+
+def firms_active_in(codes, fam_firm, family_year, code_list, years, exclude=()):
+    """[OURS, VRIO "imitability"] Firms with at least one family in `years` in EACH of the codes of `code_list` (not
+    necessarily the same family): how many firms already work on the same technologies, or on the same combination."""
+    in_years = family_year[family_year.between(*years)].index
+    firms = None
+    for code in code_list:
+        fams = codes.loc[(codes["code"] == code) & codes["unit_id"].isin(in_years), "unit_id"]
+        these = set(fam_firm.loc[fam_firm["docdb_family_id"].isin(fams), "firm"])
+        firms = these if firms is None else firms & these
+    return sorted((firms or set()) - set(exclude))
+
+
+def exploration_share(codes, families, family_year, window):
+    """[OURS, ambidexterity] Share of the portfolio's families in `window` with at least one code never used in the
+    portfolio's earlier families (priority year before the window): exploring new technologies vs exploiting known ones.
+    NaN if the portfolio has no family in the window."""
+    years = family_year.reindex(pd.Index(families)).dropna()
+    recent = years[years.between(*window)].index
+    if len(recent) == 0:
+        return np.nan
+    known = set(codes.loc[codes["unit_id"].isin(years[years < window[0]].index), "code"])
+    rc = codes[codes["unit_id"].isin(recent)]
+    new = rc.groupby("unit_id")["code"].apply(lambda c: bool(set(c) - known))
+    return float(new.reindex(recent, fill_value=False).mean())
+
+
+def overlap(a, b):
+    """[OURS, overlap of Sears & Hoetker (2014), as suggested in the lecture] Share of the codes of `a` where `b` also
+    files (0-1). overlap(target, acquirer): the acquirer knows what the target knows; overlap(acquirer, target): the
+    target knows what the acquirer knows. NaN if `a` is empty."""
+    a, b = set(a), set(b)
+    return len(a & b) / len(a) if a else np.nan
+
+
+OVERLAP_READING = {  # (acquirer knows much of the target's, target knows much of the acquirer's) -> lecture's reading
+    (False, False): "low absorptive capacity, high diversity, room for innovation, low conflict (Nvidia-Mellanox)",
+    (False, True): "low absorptive capacity, high diversity, opportunity to learn, high conflict (Lenovo-IBM PC)",
+    (True, False): "high absorptive capacity, low diversity, opportunity to specialise, low conflict (Cisco-Linksys)",
+    (True, True): "high absorptive capacity, low diversity, opportunity to innovate, high conflict (HP-Compaq)",
+}
+
+
+def fto_holders(groups, members, fam_firm, family_year, target_groups, exclude_firms, offices, since):
+    """[OURS, freedom-to-operate screen] Families of the sector in `target_groups`, with priority year >= `since` (still
+    within a 20-year patent term) and at least one member filed at one of `offices`, not filed by `exclude_firms`.
+    Returns (number of such families, families per firm). A screen of who could block a product, not a legal opinion."""
+    fams = set(groups.loc[groups["code"].isin(target_groups), "unit_id"])
+    fams &= set(family_year[family_year >= since].index)
+    fams &= set(members.loc[members["appln_auth"].isin(offices), "docdb_family_id"])
+    own = set(fam_firm.loc[fam_firm["firm"].isin(exclude_firms), "docdb_family_id"])
+    fams -= own
+    holders = (fam_firm[fam_firm["docdb_family_id"].isin(fams)].groupby("firm")["docdb_family_id"].nunique()
+               .sort_values(ascending=False, kind="mergesort"))
+    return len(fams), holders
