@@ -1,0 +1,18 @@
+,maturity (relative recency),stage in the sector (Step 2),client families,SAIPEM families,"client RTA, AS-IS","client RTA, TO-BE (with SAIPEM)",AS-IS,TO-BE
+H04L,1.09,emerging interest,4,0,3.52,3.19,differentiating,differentiating
+H04W,1.09,emerging interest,2,0,1.21,1.09,differentiating,differentiating
+G06Q,1.08,emerging interest,2,0,1.99,1.8,differentiating,differentiating
+H02K,1.07,emerging interest,2,0,1.85,1.67,differentiating,differentiating
+G05D,1.06,current hot topic,2,0,0.14,0.12,basic,basic
+H04B,1.05,current hot topic,2,0,0.78,0.71,basic,basic
+B63C,1.05,current hot topic,2,4,0.07,0.2,basic,basic
+G01C,1.04,current hot topic,2,0,0.37,0.33,basic,basic
+G01S,1.03,current hot topic,9,0,1.16,1.05,differentiating,differentiating
+B63H,1.02,current hot topic,16,0,1.56,1.42,differentiating,differentiating
+B63G,1.01,current hot topic,13,11,0.34,0.57,basic,basic
+B63B,1.0,mature,49,5,3.06,3.06,differentiating,differentiating
+H01M,0.98,modest development,10,0,13.93,12.63,differentiating,differentiating
+B25J,0.97,mature,2,0,0.28,0.25,basic,basic
+F16L,0.89,modest development,0,3,0.0,1.59,basic,differentiating
+E21B,0.81,mature,6,0,1.93,1.75,differentiating,differentiating
+F42B,0.78,modest development,15,0,15.74,14.27,differentiating,differentiating
