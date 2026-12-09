@@ -1,21 +1,21 @@
 section,result,value
 2,"candidates (feasible, future > median 66, ≥ 3 newest families)","SAUDI ARAMCO, SAIPEM, KAWASAKI HEAVY INDUSTRIES, BAE SYSTEMS, THYSSENKRUPP (TKMS ATLAS ELEKTRONIK), EXAIL (ECA IXBLUE), OCEANEERING INTERNATIONAL, EQUINOR ENERGY"
-2,"SAIPEM7: newest families / future score (union, top3) / present (Subsea 7)",7 / 148 / 80.2
-2,SAIPEM7: quadrant,Leaders
-3.1,SAIPEM7: offices per family (rank among 8 candidates),4.93 (1)
-3.1,SAIPEM7: highly cited (%) (rank among 8 candidates),14.0 (2)
-3.1,SAIPEM7: other sector firms citing it (rank among 8 candidates),88.0 (1)
-3.1,SAIPEM7: persistence (rank among 8 candidates),0.88 (2)
-3.2,SAIPEM7: subclasses with RTA > 1 (≥ 3 families),"F16L (7.1), H04B (4.7), E21B (3.9), B63G (2.6), B63C (2.0), B63B (2.0)"
-3.3,SAIPEM7: main CPC groups,"B63G8 (24), B63C11 (13), B63B27 (5), F16L1 (3), B63B23 (2)"
+2,SAIPEM: newest families / future score (rank of 40) / present,6 / 148 (6) / not scored (below the gate of Step 3)
+2,SAIPEM: quadrant / reading of Step 5,Visionaries / partner?
+3.1,SAIPEM: offices per family (rank among 8 candidates),3.45 (3)
+3.1,SAIPEM: highly cited (%) (rank among 8 candidates),0.0 (6)
+3.1,SAIPEM: other sector firms citing it (rank among 8 candidates),15.0 (7)
+3.1,SAIPEM: persistence (rank among 8 candidates),0.6 (5)
+3.2,SAIPEM: subclasses with RTA > 1 (≥ 3 families),"F16L (17.1), B63B (3.0), B63G (2.8), B63C (1.4)"
+3.3,SAIPEM: main CPC groups,"B63G8 (11), F16L1 (3), B63C11 (3), B63B27 (3), B63B21 (2)"
 4,"client portfolio (Fincantieri, WASS and the July 2026 acquisitions): families / main subclasses","117 / B63B (49), B63H (16), F42B (15), B63G (13), H01M (10)"
-4,SAIPEM7: closeness / new to the client (%),0.46 / 26
-5,SAIPEM7: main groups among the segments losing / gaining share (Step 2),"B63B27, B63B21 / G05D1"
-5,argument 1,"Position. On the quadrant, Saipem7 joins Subsea 7's present (score 80.2, cut 72.0) and Saipem's newest filings (future 148 on 7 newest families, cut 66): it falls among the Leaders, with Saudi Aramco, Kawasaki Heavy Industries, Thyssenkrupp (Tkms Atlas Elektronik); unlike them, it is Italian and already linked to the client by a memorandum on subsea drones (2024)."
-5,argument 2,"Competences. Its families are filed at 4.93 offices on average (sector 1.31; rank 1 of 8), 88 other firms of the sector build on them (rank 1), and 14% became highly cited (not above the sector's 17%: their value is in breadth and use by others more than in a few famous patents); it is specialised (RTA > 1) in F16L, H04B, E21B, B63G."
-5,argument 3,"Fit. 26% of its technologies are new to Fincantieri's portfolio, with a closeness of 0.46: it adds what the client lacks, and the client brings the complementary assets (shipyards, naval customers, the underwater hub) that turn them into products for defence (Teece, 1986). The two firms already signed a memorandum on subsea drones in 2024."
-5,risk 1,"Dependency and governance. A partner keeps control of its technology: if Saipem7 decides to serve the defence market alone, or with another shipbuilder, the client is left without it. Mitigation: a joint venture with shared ownership of the results and exclusivity in the naval market."
-5,risk 2,"A thin and young patent base, and a merger in progress. The future score rests on 7 newest families, and the merger (antitrust approvals, integration of two groups) will absorb Saipem7's management in 2027: the partnership may start slowly. Part of the portfolio is in segments losing share in the sector (B63B27: 5 families, B63B21: 2 families). Mitigation: start from the existing memorandum, with a first joint project before the merger closes, and bring the autonomy from the client's side (WASS, Graal Tech)."
+4,SAIPEM: closeness / new to the client (%),0.51 / 29
+5,SAIPEM: main groups among the segments losing / gaining share (Step 2),"B63B27, B63B21 / none"
+5,argument 1,"Position. On the quadrant, Saipem is a Visionary: future score 148 on 6 newest families (6 of 40; cut 66), and a portfolio too small in 2010-2018 to pass the gate of Step 3: a firm that is building the technologies of tomorrow more than living on past patents. The course reading is 'partner?', as for Bae Systems, Oceaneering International, Equinor Energy; unlike them, it is Italian and already linked to the client by a memorandum on subsea drones (2024)."
+5,argument 2,"Competences. Its 12 families are filed at 3.45 offices on average (sector 1.31; rank 3 of 8): it protects its inventions in several markets. It is specialised (RTA > 1) in F16L, B63B, B63G, B63C. Its past impact is still small (0% of its families highly cited against the sector's 17%; 15 other firms of the sector cite it, rank 7 of 8): as for a Visionary, its value is in the newest filings (argument 1), not yet in citations."
+5,argument 3,"Fit. 29% of its technologies are new to Fincantieri's portfolio, with a closeness of 0.51: it adds what the client lacks, and the client brings the complementary assets (shipyards, naval customers, the underwater hub) that turn them into products for defence (Teece, 1986). The two firms already signed a memorandum on subsea drones in 2024."
+5,risk 1,"Dependency and governance. A partner keeps control of its technology: if Saipem decides to serve the defence market alone, or with another shipbuilder, the client is left without it. Mitigation: a joint venture with shared ownership of the results and exclusivity in the naval market."
+5,risk 2,"A thin and young patent base, and a merger in progress. The future score rests on 6 newest families, and the merger with Subsea 7 (antitrust approvals, integration of two groups) will absorb its management in 2027: the partnership may start slowly. Part of the portfolio is in segments losing share in the sector (B63B27: 3 families, B63B21: 2 families). It has no family in the segments gaining most share (G05D1, G06N3, B63B3, G06F30, G06T7). Mitigation: start from the existing memorandum, with a first joint project before the merger closes, and bring the autonomy from the client's side (WASS, Graal Tech)."
 6,1. How is the sector doing overall?,"Growing: 122 families in 2010, 1,244 in 2022, +21% a year against +6% for all patents (Step 1). Concentration: unconcentrated and fragmented (HHI 88 out of 10,000, CR4 15.9%); consolidating since about 2000 by the course rule, stable in the last decade (Step 2)."
 6,"2. Which segments are growing, and which are fading?","Gaining share: G05D1, G06N3, B63B3, G06F30, G06T7; losing share: B63B59, B25J11, B25J9, B63B27, B63B21 (CPC main groups, Step 2, Section 6)."
-6,3. Who are the emerging players to buy or partner with?,"Partner with Saipem7 (Leaders once merged; Sections 2-5). Exail, the only acquisition target with a solid future score, is being bought by Thales. Other partners worth watching: Saudi Aramco, Kawasaki Heavy Industries, Bae Systems, Thyssenkrupp (Tkms Atlas Elektronik), Oceaneering International, Equinor Energy."
+6,3. Who are the emerging players to buy or partner with?,"Partner with Saipem (Visionary on the quadrant, merging with Subsea 7 into Saipem7; Sections 2-5). Exail, the only acquisition target with a solid future score, is being bought by Thales. Other partners worth watching: Saudi Aramco, Kawasaki Heavy Industries, Bae Systems, Thyssenkrupp (Tkms Atlas Elektronik), Oceaneering International, Equinor Energy."
