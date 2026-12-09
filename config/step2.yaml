@@ -34,6 +34,9 @@ young_firm_year: 2012     # (5.1) PATSTAT has no start-up flag: a firm whose fir
                           # i.e. at most ~10 years before the last complete year, is marked "young firm (start-up proxy)"
 
 subfield_min_recent: 30   # (6.2) CPC main groups with fewer recent families are not ranked: their growth is noise
+maturity_window: 20       # (6.3) Innovation Maturity Matrix (lecture "Patent intelligence", WIPO 2024): the last 20 complete
+                          # years, as the WIPO report reads 2000-2023; recency inside the window
+maturity_min_families: 50 # (6.3) CPC main groups with fewer families in the window are not shown: their recency is noise
 sector_defining_groups: [B63G8, B63C11]
                           # (6.2) groups that define the sector itself (underwater vessels; ROVs and underwater work):
                           # shown in the table, left out of the answer "which subfields grow fastest"

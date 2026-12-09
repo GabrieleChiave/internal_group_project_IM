@@ -226,3 +226,28 @@ def test_new_to_client():
 def test_persistence():
     assert R.persistence([2010, 2012, 2012], last_year=2012) == pytest.approx(2 / 3)
     assert np.isnan(R.persistence([2024], last_year=2022))
+
+
+# =====================================================================================================
+# Step 2 · trajectories: Innovation Maturity Matrix (WIPO 2024, lecture "Patent intelligence")
+# =====================================================================================================
+def test_recency():
+    # 3 years; all filings in year 3: R = 3 / 3 = 1; all in year 1: 1/3; spread evenly: (1+2+3) / (3*3) = 2/3
+    assert L.recency({2020: 5}, (2018, 2020)) == pytest.approx(1.0)
+    assert L.recency({2018: 5}, (2018, 2020)) == pytest.approx(1 / 3)
+    assert L.recency({2018: 1, 2019: 1, 2020: 1}, (2018, 2020)) == pytest.approx(2 / 3)
+    assert np.isnan(L.recency({2010: 4}, (2018, 2020)))      # nothing in the window
+
+
+def test_maturity_matrix():
+    # group A: 4 families, all old; group B: 4 families, all recent; group C: 1 family (below min_families)
+    family_year = pd.Series({1: 2018, 2: 2018, 3: 2018, 4: 2018, 5: 2020, 6: 2020, 7: 2020, 8: 2020, 9: 2019})
+    family_cpc = pd.DataFrame({"unit_id": [1, 2, 3, 4, 5, 6, 7, 8, 9, 5],
+                               "cpc": ["A01B1/00"] * 4 + ["B63G8/00"] * 4 + ["G01S15/00", "Y02A90/30"]})
+    table, r_sector = L.maturity_matrix(family_cpc, family_year, (2018, 2020), min_families=2)
+    assert r_sector == pytest.approx((4 * 1 + 1 * 2 + 4 * 3) / (3 * 9))
+    assert list(table.index) == ["B63G8", "A01B1"]           # G01S15 left out, Y tagging code ignored
+    assert table.loc["B63G8", "relative recency"] > 1 > table.loc["A01B1", "relative recency"]
+    # equal sizes: neither is above the median, so the recent one is "emerging", the old one "modest development"
+    assert table.loc["B63G8", "quadrant"] == "emerging interest"
+    assert table.loc["A01B1", "quadrant"] == "modest development"
