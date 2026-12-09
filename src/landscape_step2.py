@@ -465,3 +465,47 @@ def subfield_growth(family_cpc, family_year, past, recent, level="main group", p
     out["change of share (pp)"] = out["share recent (%)"] - out["share past (%)"]
     out = out[out.iloc[:, 1] >= min_recent]
     return out.sort_values(out.columns[1], ascending=False)
+
+
+# =====================================================================================================
+# 4. Trajectories: the Innovation Maturity Matrix                     [lecture "Patent intelligence", WIPO 2024]
+# =====================================================================================================
+MATURITY_QUADRANTS = {(True, True): "current hot topic", (False, True): "emerging interest",
+                      (True, False): "mature", (False, False): "modest development"}
+
+
+def recency(counts_by_year, years):
+    """[OURS, from the lecture "Patent intelligence": WIPO (2024), Appendix A.4] R = sum_i(w_i * i) / (n * sum_i w_i), with
+    i = 1 for the first year of `years` and n the number of years; w_i = families of year i. R is the mean position of the
+    filings in the window, divided by n: higher = more of the filings are recent."""
+    first, last = years
+    n = last - first + 1
+    w = pd.Series(counts_by_year, dtype=float).reindex(range(first, last + 1), fill_value=0)
+    i = np.arange(1, n + 1)
+    return float((w.values * i).sum() / (n * w.sum())) if w.sum() > 0 else np.nan
+
+
+def maturity_matrix(family_cpc, family_year, years, min_families, level="main group"):
+    """[OURS, WIPO (2024) Innovation Maturity Matrix applied to the subfields of the sector] For each CPC main group:
+    families in `years` (innovation intensity) and relative recency = R of the group / R of all the sector's families
+    (1 = as recent as the sector). Quadrants: intensity above the median of the groups shown, recency above 1.
+    Groups with fewer than `min_families` families in the window are left out (their recency is noise)."""
+    in_window = family_year[family_year.between(*years)]
+    df = family_cpc[["unit_id", "cpc"]].copy()
+    if level == "main group":
+        df = df[~df["cpc"].map(is_tagging_or_indexing)]
+        df["subfield"] = df["cpc"].map(main_group)
+    else:
+        df["subfield"] = df["cpc"].str[:4]
+    df = df[df["unit_id"].isin(in_window.index)].drop_duplicates(["unit_id", "subfield"])
+    df["year"] = df["unit_id"].map(in_window)
+    r_sector = recency(in_window.value_counts(), years)
+    per_year = df.groupby(["subfield", "year"]).size()
+    out = pd.DataFrame({"families": df.groupby("subfield")["unit_id"].nunique()})
+    out = out[out["families"] >= min_families]
+    out["recency R"] = [recency(per_year.loc[g], years) for g in out.index]
+    out["relative recency"] = out["recency R"] / r_sector
+    many = out["families"] > out["families"].median()
+    recent = out["relative recency"] > 1
+    out["quadrant"] = [MATURITY_QUADRANTS[(m, r)] for m, r in zip(many, recent)]
+    return out.sort_values("relative recency", ascending=False), r_sector
