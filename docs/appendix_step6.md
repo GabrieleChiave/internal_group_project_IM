@@ -51,7 +51,7 @@ Saipem7's families are the most international of the candidates and the most cit
 
 **The client's three questions (6).**
 
-1. *How is the sector doing overall?* Growing: 122 families in 2010, 1,244 in 2022, +21% a year against +6% for all patents (Step 1); concentration: consolidating (Step 2).
+1. *How is the sector doing overall?* Growing: 122 families in 2010, 1,244 in 2022, +21% a year against +6% for all patents (Step 1); concentration: unconcentrated and fragmented (HHI 88 out of 10,000, CR4 15.9%); consolidating since about 2000 by the course rule, stable in the last decade (Step 2).
 2. *Which segments are growing, and which are fading?* Gaining share: G05D1, G06N3, B63B3, G06F30, G06T7; losing: B63B59, B25J11, B25J9, B63B27, B63B21 (CPC main groups, Step 2, Section 6).
 3. *Who are the emerging players to buy or partner with?* Partner with Saipem7 (a Leader once merged). Exail, the only acquisition target with a solid future score, is being bought by Thales. Other partners worth watching: Saudi Aramco, Kawasaki HI, BAE Systems, TKMS, Oceaneering, Equinor.
 
