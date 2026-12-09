@@ -24,13 +24,11 @@ PROD runs of 9 December 2026, 16:16, 16:21 and 16:25 (same numbers; the later on
 
 **Saipem (2).** The Step 4 future score is reproduced exactly from the family scores. Saipem: 6 newest families, future score 148 (6th of the 40 firms; cut 66), no present score (below the gate of Step 3): **Visionary**, reading *partner?* (large group), with BAE Systems, Oceaneering and Equinor; unlike them, Italian and linked to the client by the 2024 memorandum.
 
-*The numbers of Sections 3.1–5 below are those of the run with Saipem7 (union of Saipem and Subsea 7) and are to be updated after the TIP run with Saipem alone.*
-
 **Core competences (3.1).**
 
 | | families | newest | CPC subclasses | main groups | offices per family | at 2+ offices (%) | highly cited (%) | sector firms citing it |
 |---|---|---|---|---|---|---|---|---|
-| Saipem7 | 29 | 7 | 29 | 61 | **4.93** (1st) | 93 | 14 | **88** (1st) |
+| **Saipem** | 12 | 6 | 9 | 21 | 3.45 (3rd) | 92 | 0 | 15 (7th) |
 | Saudi Aramco | 17 | 3 | 26 | 50 | 4.57 | 71 | 24 | 34 |
 | Kawasaki HI | 23 | 6 | 11 | 25 | 3.43 | 78 | 4 | 40 |
 | BAE Systems | 31 | 18 | 23 | 36 | 1.62 | 23 | 0 | 19 |
@@ -40,15 +38,15 @@ PROD runs of 9 December 2026, 16:16, 16:21 and 16:25 (same numbers; the later on
 | Equinor | 14 | 8 | 13 | 29 | 2.43 | 21 | 7 | 3 |
 | sector | | | | | 1.31 | 11 | 17 | |
 
-Saipem7's families are the most international of the candidates and the most cited by other firms of the sector; its persistence is 0.88 (2nd: it filed in 88% of the years since entry); the share of highly cited families (14%) is close to, but not above, the sector's 17%: the value is in breadth and use by others more than in a few famous patents.
+Saipem's families are among the most international of the candidates (3.45 offices per family, 3rd; 92% filed at two or more offices), but its past impact is still small: none of its labelled families became highly cited (sector 17%), 15 other firms of the sector cite it (7th of 8) and its persistence is 0.60 (5th). This is the profile of a Visionary: the value is in the newest filings (6 newest families, future score 148), not yet in citations.
 
-**RTA (3.2).** Saipem7 is specialised in F16L (pipes: 7.1), H04B (transmission: 4.7), E21B (wells: 3.9), B63G (2.6), B63C (2.0), B63B (2.0): the underwater vehicle subclasses of the sector plus the offshore energy ones that the other defence candidates lack.
+**RTA (3.2).** Saipem is specialised in F16L (pipes, laying and repair under water: 17.1), B63B (vessels and their equipment: 3.0), B63G (underwater vessels: 2.8) and B63C (underwater work: 1.4): the underwater vehicle subclasses of the sector plus subsea construction, which the defence candidates lack.
 
-**Main CPC groups (3.3).** B63G8 (24 families), B63C11 (13), B63B27 (5), F16L1 (3), B63B23, B63C7, B66C13, E21B33, B63B21, H02J7 (2 each); product links in `product_features`.
+**Main CPC groups (3.3).** B63G8 (11 families), F16L1 (3), B63C11 (3), B63B27 (3), B63B21 (2), then B63B23, B63B22, B60L53, B60L50, B63B79 (1 each); product links in `product_features`.
 
-**Fit (4).** Client portfolio (Fincantieri, WASS and the July 2026 acquisitions): 117 families, mainly B63B (49), B63H (16), F42B (15), B63G (13), H01M (10). Saipem7: closeness 0.46, 26% of its technologies new to the client; Exail and Equinor are closer (0.70, 0.74) but add less (12%, 22%); Saudi Aramco adds the most (51%) but is the farthest (0.35).
+**Fit (4).** Client portfolio (Fincantieri, WASS and the July 2026 acquisitions): 117 families, mainly B63B (49), B63H (16), F42B (15), B63G (13), H01M (10). Saipem: closeness 0.51, 29% of its technologies new to the client; Exail and Equinor are closer (0.70, 0.74) but add less (12%, 22%); Saudi Aramco adds the most (51%) but is the farthest (0.35).
 
-**Recommendation (5).** Partner with Saipem7 (joint programme on resident underwater drones and critical underwater infrastructure). Arguments: position (Leader once merged), competences (international, cited by 88 firms, specialised in subsea energy technologies), fit (26% new, close enough to integrate; MoU 2024). Risks: dependency and governance; thin, young patent base and a merger in progress. The second risk also checks where Saipem7's main CPC groups stand among the segments of Step 2: B63B27 (launch and recovery, 5 families) and B63B21 (towing and mooring, 2) are among the groups losing share, while among the groups gaining most share (G05D1 autonomous control, G06N3 neural networks, B63B3, G06F30, G06T7) it is present only in G05D1, with fewer than 3 families (no RTA shown in 3.2). Mitigation: the autonomy comes from the client's side (WASS, Graal Tech).
+**Recommendation (5).** Partner with Saipem (Saipem7 after the merger; joint programme on resident underwater drones and critical underwater infrastructure). Arguments: position (a Visionary: future score 148, 6th of 40; too few families in 2010–2018 for a present score; reading *partner?* as a large group; Italian, MoU 2024), competences (international filing, specialised in subsea construction and underwater vehicles; past impact still small, as expected for a Visionary), fit (29% new to the client, closeness 0.51). Risks: dependency and governance; a thin and young patent base and the merger with Subsea 7 in progress. The second risk also checks where Saipem's main CPC groups stand among the segments of Step 2: B63B27 (3 families) and B63B21 (2) are among the groups losing share, and none of its families is in the groups gaining most share.
 
 **The client's three questions (6).**
 
