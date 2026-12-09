@@ -1,0 +1,228 @@
+"""
+Team 39 · Underwater drones · unit tests of the indicators (kick-off, "The code": "tests/ unit tests for indicators").
+
+Each test builds a tiny table whose result can be computed by hand and checks that the function of src/ returns it.
+They need no PATSTAT connection (the modules that import epo.tipdata are not tested here), so they run anywhere:
+
+    pip install -r requirements.txt
+    python -m pytest tests/
+"""
+import numpy as np
+import pandas as pd
+import pytest
+
+from src import clean
+from src import future as F
+from src import landscape_step2 as L
+from src import quadrant as Q
+from src import recommend as R
+from src import score as S
+
+
+# =====================================================================================================
+# Step 0 · families and truncation (src/clean.py)
+# =====================================================================================================
+CFG = {"years": [1990, 2025], "truncated_years": {"earliest_filing_year": 3}, "family_time_column": "earliest_filing_year",
+       "ipr_type": "PI"}
+
+
+def test_last_complete_year():
+    # 02 §1: LAST_COMPLETE_YEAR = YEAR_MAX - TRUNCATED_YEARS = 2025 - 3
+    assert clean.last_complete_year(CFG) == 2022
+
+
+def test_families_from_applications():
+    apps = pd.DataFrame({
+        "appln_id": [1, 2, 3, 4],
+        "docdb_family_id": [10, 10, 20, 30],
+        "ipr_type": ["PI", "PI", "UM", "PI"],                  # family 20 is a utility model: dropped
+        "earliest_filing_year": [2015, 2013, 2016, 1985],       # family 30 is before the window: dropped
+        "appln_auth": ["US", "EP", "CN", "JP"],
+        "appln_title": ["a", "b", "c", "d"],
+        "by_keywords": [True, False, True, False], "by_context_keywords": [False] * 4,
+        "by_ipc": [False] * 4, "by_cpc": [False, True, False, True],
+    })
+    fam = clean.families_from_applications(apps, CFG)
+    assert fam["docdb_family_id"].tolist() == [10]
+    row = fam.iloc[0]
+    assert row["year"] == 2013                                  # family year = earliest priority year
+    assert row["n_applications"] == 2
+    assert row["offices"] == "EP US"
+    assert row["source"] == "classes and keywords"             # one application by keywords, one by CPC
+
+
+# =====================================================================================================
+# Step 2 · concentration (src/landscape_step2.py, course notebook 11 §3)
+# =====================================================================================================
+def test_herfindahl():
+    assert L.herfindahl([50, 50]) == pytest.approx(0.5)
+    assert L.herfindahl([1, 1, 1, 1]) == pytest.approx(0.25)
+    assert L.herfindahl([7]) == pytest.approx(1.0)              # monopoly
+
+
+def test_concentration_ratio():
+    # sorted 5, 5, 4, 3, 2, 1: the four largest hold 17 of 20
+    assert L.concentration_ratio([5, 4, 3, 2, 1, 5], 4) == pytest.approx(85.0)
+
+
+def test_gini():
+    assert L.gini([3, 3, 3, 3]) == pytest.approx(0.0)           # perfect equality
+    # Lorenz curve 0, 0, 0, 0, 1: area below it 0.125, Gini = (0.5 - 0.125) / 0.5
+    assert L.gini([0, 0, 0, 10]) == pytest.approx(0.75)
+
+
+def test_concentration_trend():
+    over_time = pd.DataFrame({"families": [50, 200, 400], "HH": [0.30, 0.01, 0.02], "CR4 (%)": [60, 10, 20]},
+                             index=["w1", "w2", "w3"])
+    start, _, _, trend = L.concentration_trend(over_time, min_families=100)
+    assert start == "w2"                                        # the small first window is skipped
+    assert trend == "consolidating"
+    over_time.loc["w3", "CR4 (%)"] = 5
+    assert L.concentration_trend(over_time, 100)[3].startswith("mixed")
+
+
+def test_precision_recall_f1():
+    # gold: {a, b} {c}; prediction puts all three together: 1 true pair of 3 predicted pairs
+    out = L.precision_recall_f1(["g1", "g1", "g2"], ["p", "p", "p"])
+    assert out["precision"] == pytest.approx(1 / 3)
+    assert out["recall"] == pytest.approx(1.0)
+
+
+def test_is_tagging_or_indexing():
+    assert L.is_tagging_or_indexing("Y02A90/30")
+    assert L.is_tagging_or_indexing("B63G2008/002")
+    assert not L.is_tagging_or_indexing("B63G8/001")
+
+
+# =====================================================================================================
+# Step 3 · present score (src/score.py, course notebook 40)
+# =====================================================================================================
+def test_normalise_by_cohort():
+    values = pd.Series([1.0, 3.0, 2.0, 2.0, np.nan, 0.0, 0.0])
+    cohort = pd.Series(["a", "a", "b", "b", "b", "c", "c"])
+    out = S.normalise_by_cohort(values, cohort)
+    assert out.iloc[:4].tolist() == pytest.approx([0.5, 1.5, 1.0, 1.0])
+    assert np.isnan(out.iloc[4])                                # missing stays missing
+    assert out.iloc[5:].tolist() == [0.0, 0.0]                  # cohort with mean 0: 0, not a division by zero
+
+
+def test_cohort_keys_fall_back_to_year():
+    families = pd.DataFrame({"cpc4": ["B63G"] * 3 + ["G01S"], "priority_year": [2015] * 4})
+    keys = S.cohort_keys(families, min_cohort=3)
+    assert keys.tolist() == ["B63G 2015"] * 3 + ["all 2015"]
+
+
+def test_forward_citations_window():
+    families = pd.DataFrame({"docdb_family_id": [1, 2], "first_publn_year": [2015, 2023]})
+    fcit = pd.DataFrame({"cited_family": [1, 1, 1], "citing_family": [7, 8, 9], "lag": [1, 5, 6]})
+    fwd = S.forward_citations(fcit, families, w=5, last_year=2025)
+    assert fwd.iloc[0] == 2                                     # the citation 6 years later is outside the window
+    assert np.isnan(fwd.iloc[1])                                # 2023 + 5 > 2025: window not complete
+
+
+def test_success_and_globalization():
+    members = pd.DataFrame({"docdb_family_id": [1, 1, 1, 1], "appln_auth": ["US", "EP", "WO", "DE"],
+                            "appln_kind": ["A", "A", "W", "T"], "granted": ["Y", "N", "N", "Y"]})
+    national = S.national_applications(members)                 # WO and kind T removed
+    assert sorted(national.appln_auth) == ["EP", "US"]
+    assert S.family_success(national).loc[1] == pytest.approx(0.5)
+    assert S.offices_per_family(national).loc[1] == 2
+
+
+def test_combine_and_rank():
+    table = pd.DataFrame({"a": [3.0, 2.0, 1.0], "b": [30.0, 20.0, 10.0]}, index=["X", "Y", "Z"])
+    w = {"a": 1, "b": 1}
+    rrf = S.combine(table, w, "rrf", rrf_c=60)
+    assert rrf["X"] == pytest.approx(100.0)                     # first on every indicator = 100
+    assert S.final_rank(rrf).tolist() == [1, 2, 3]
+    mean = S.combine(pd.DataFrame({"a": [1.0, 1.0], "b": [2.0, 2.0]}), w, "mean", rrf_c=60)
+    assert mean.tolist() == pytest.approx([100.0, 100.0])       # every firm at the mean = 100
+    with pytest.raises(ValueError):
+        S.combine(table, w, "median", rrf_c=60)
+
+
+def test_change_of_share():
+    share = pd.DataFrame({"X": [0.10, 0.10, 0.20, 0.20]}, index=[2010, 2011, 2012, 2013])
+    # mean 2012-2013 minus mean 2010-2011, in percentage points
+    assert S.change_of_share(share, (2010, 2013), 2011)["X"] == pytest.approx(10.0)
+
+
+# =====================================================================================================
+# Step 4 · future score (src/future.py, course notebook 50)
+# =====================================================================================================
+def test_originality():
+    bw_pat = pd.DataFrame({"docdb_family_id": [1, 1, 2, 2, 3], "cited_pat_publn_id": [11, 12, 11, 13, 11]})
+    cited_cpc = pd.DataFrame({"cited_pat_publn_id": [11, 12, 13], "cpc": ["B63G8/00", "B63G9/00", "G01S15/00"]})
+    o = F.originality(bw_pat, cited_cpc)
+    assert o.loc[1] == pytest.approx(0.0)                       # both cited patents in B63G
+    assert o.loc[2] == pytest.approx(0.5)                       # 1 - (0.5² + 0.5²)
+    assert np.isnan(o.loc[3])                                   # fewer than 2 cited patents
+
+
+def test_recombination():
+    tech = pd.DataFrame({"docdb_family_id": [1, 1, 2, 2, 3, 3],
+                         "group": ["B63G8", "G01S15", "B63G8", "G01S15", "B63G8", "B63C11"],
+                         "section": ["B", "G", "B", "G", "B", "B"]})
+    year = pd.Series({1: 2010, 2: 2012, 3: 2012})
+    _, new_pair, new_far = F.recombination(tech, year)
+    assert new_pair.to_dict() == {1: 1, 2: 0, 3: 1}             # family 2 repeats a pair first seen in 2010
+    assert new_far.to_dict() == {1: 1, 2: 0, 3: 0}              # family 3's new pair is inside section B
+
+
+def test_target():
+    year = pd.Series({1: 2015, 2: 2015, 3: 2015, 4: 2015, 5: 2024})
+    fcit = pd.DataFrame({"cited_family": [1, 1, 1, 2], "citing_family": [7, 8, 9, 7], "citing_year": [2016, 2017, 2017, 2016]})
+    fwd, y, _ = F.target(fcit, year, h=3, last_year=2025, top_share=0.25)
+    assert fwd.loc[1] == 3 and fwd.loc[3] == 0
+    assert y.loc[1] == 1 and y.loc[2] == 0 and y.loc[3] == 0
+    assert np.isnan(y.loc[5])                                   # 2024 + 3 > 2025: target unknown
+
+
+def test_ratio_to_mean():
+    t = pd.DataFrame({"a": [1.0, 3.0], "b": [2.0, 2.0]})
+    assert F.ratio_to_mean(t, {"a": 1, "b": 1}).tolist() == pytest.approx([75.0, 125.0])
+
+
+# =====================================================================================================
+# Step 5 · quadrant (src/quadrant.py)
+# =====================================================================================================
+@pytest.mark.parametrize("x, y, expected", [(2, 2, "Leaders"), (0, 2, "Challengers"),
+                                            (2, 0, "Visionaries"), (0, 0, "Niche players"),
+                                            (1, 1, "Niche players")])   # on the median = not above it
+def test_quadrant(x, y, expected):
+    assert Q.quadrant(x, y, xm=1, ym=1) == expected
+
+
+def test_reading():
+    assert Q.reading("Visionaries", large=False, feasible="yes") == "acquisition target?"
+    assert Q.reading("Visionaries", large=True, feasible="yes") == "partner?"
+    assert Q.reading("Challengers", large=False, feasible="yes") == "partner?"
+    assert Q.reading("Leaders", large=False, feasible="no") == "not feasible for the client"
+
+
+# =====================================================================================================
+# Step 6 · core competences and fit (src/recommend.py)
+# =====================================================================================================
+def test_rta():
+    firm = pd.Series({"B63G": 5, "G01S": 5})
+    sector = pd.Series({"B63G": 10, "G01S": 50})
+    out = R.rta(firm, 10, sector, 100)
+    assert out["B63G"] == pytest.approx(5.0)                    # 50% of the firm vs 10% of the sector
+    assert out["G01S"] == pytest.approx(1.0)
+
+
+def test_cosine():
+    a = pd.Series({"B63G": 2, "G01S": 1})
+    assert R.cosine(a, a * 3) == pytest.approx(1.0)
+    assert R.cosine(pd.Series({"B63G": 1}), pd.Series({"H04B": 1})) == pytest.approx(0.0)
+
+
+def test_new_to_client():
+    firm = pd.Series({"B63G": 3, "H04B": 1})
+    client = pd.Series({"B63G": 10, "H04B": 1})                 # H04B below min_client_families: new to the client
+    assert R.new_to_client(firm, client, min_client_families=2) == pytest.approx(0.25)
+
+
+def test_persistence():
+    assert R.persistence([2010, 2012, 2012], last_year=2012) == pytest.approx(2 / 3)
+    assert np.isnan(R.persistence([2024], last_year=2022))
