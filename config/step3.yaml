@@ -1,0 +1,47 @@
+# =====================================================================================================
+# Team 39 · Underwater drones · Step 3 · present score of the top firms
+# Parameters of notebooks/03_step3_present_score.ipynb. Kick-off: "Config, not hard-coding".
+# Course reference: tutorial_4/40_present_value_score.ipynb (the names follow the course).
+# Sector, years and PATSTAT environment are in config/step0.yaml; applicant names in config/step2.yaml.
+# =====================================================================================================
+
+# The time window (40 §2.1): priority years scored. Two indicators need time: grants (the offices decide in
+# 2-5 years) and 5-year forward citations (LAST_YEAR - 5 = last first-publication year with a complete window).
+window: [2010, 2018]        # the course window: 2019 families have no complete 5-year citation window yet
+mid_year: 2014              # 40 §4.2: change of share = mean share 2015-2018 minus mean share 2010-2014
+last_citation_year: 2025    # 40 §5.1 LAST_YEAR: citations covered by the PATSTAT edition (Spring 2026)
+
+# Which firms are scored (40 §3.2)
+shortlist_file: outputs/tables/step2_shortlist_for_step3.csv   # the players worth scoring (Step 2, 5.5)
+min_families: 10            # 40 MIN_FAMILIES: families in the window, the volume gate of Clarivate scaled to one sector
+
+# Influence (40 §5)
+citation_windows: [3, 5, 7] # 40 §5.1-5.2: 5 years = basic indicator; 3 and 7 = refinement
+min_cohort: 20              # [OURS] families of a CPC subclass x priority year cohort below which the cohort falls back
+                            # to the priority year only (a cohort of 3 families gives a noisy mean)
+citing_offices: [EP]        # 40 §5.3: citations by applicants vs examiners, on citing EP publications
+top_share: 0.10             # 40 §5.4: blocking families = top 10% of their cohort by X/I citations
+
+# Globalization (40 §7)
+quad: [CN, EP, JP, US]      # 40 §7.3: quadrilateral families
+
+# From four indicators to one ranking (40 §8). Team choices of 9 Dec 2026, to be defended in the deck:
+indicators: [volume, influence, success, globalization]
+weights:                    # 40 §8.4: "each sector needs its own"
+  influence: 0.30           # impact on later inventions: the core of value
+  globalization: 0.30       # protection in several markets: the client sells abroad, and domestic-only filings
+                            # (most Chinese families) inflate counts without protecting a market
+  success: 0.20             # examiners' judgement
+  volume: 0.20              # size counts less: in defence and dual-use many firms keep inventions secret
+method: rrf                 # 40 §8.3: volume is very skewed (CSSC hundreds of families, most firms tens): with the
+                            # mean it would decide the ranking alone; RRF keeps the order, not the size of the gaps
+robustness_schemes:         # 40 §9: other weights to test (plus "equal" and "without <indicator>", built in the notebook)
+  course example (impact first): {influence: 0.40, globalization: 0.25, success: 0.20, volume: 0.15}
+  size first: {influence: 0.15, globalization: 0.25, success: 0.20, volume: 0.40}
+
+# [OURS] The PATSTAT applicant is the owner at filing: some scored portfolios have changed hands since. Checked on
+# 9 Dec 2026 (sources in docs/appendix_step3.md); shown in the present-score table for Steps 5-6.
+current_owner:
+  SEABED GEOSOLUTIONS: 'PXGEO (bought the business, technology and IP from Fugro, June 2021)'
+  FAIRFIELD INDUSTRIES: 'TGS (seismic technologies sold to Magseis, 2019 = Magseis Fairfield; acquired by TGS, Jan 2023)'
+  CGG SERVICES: 'Viridien (CGG renamed, May 2024)'

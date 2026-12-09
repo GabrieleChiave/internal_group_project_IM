@@ -1,0 +1,41 @@
+firm,type,country,families,deal feasible for the client,present,future,"future, all families together",newest families,current owner (if changed),large group,quadrant,reading,same quadrant (share of 16 variants),stable,scored in Step 3,fewer than 3 newest families
+SUBSEA 7,firm,GB,17,yes,80.18382352941175,59.1,55.9,1,,True,Challengers,partner?,0.875,yes,yes,yes
+IHI ISHIKAWAJIMA HARIMA HEAVY INDUSTRIES,firm,JP,19,yes,73.2801657926797,22.2,22.2,3,,True,Challengers,partner?,0.625,no,yes,
+CGG SERVICES,firm,FR,27,yes,76.87484084542908,0.0,0.0,0,"Viridien (CGG renamed, May 2024)",False,Challengers,partner?,0.875,yes,yes,yes
+LOCKHEED MARTIN,firm,US,23,yes,75.29874340219168,0.0,0.0,0,,True,Challengers,partner?,0.75,yes,yes,yes
+SEABED GEOSOLUTIONS,firm,NL,19,yes,78.46850861556744,0.0,0.0,0,"PXGEO (bought the business, technology and IP from Fugro, June 2021)",False,Challengers,partner?,1.0,yes,yes,yes
+FAIRFIELD INDUSTRIES,firm,US,15,yes,74.87501653584972,0.0,0.0,0,"TGS (seismic technologies sold to Magseis, 2019 = Magseis Fairfield; acquired by TGS, Jan 2023)",False,Challengers,partner?,0.625,no,yes,yes
+RAYTHEON,firm,US,28,yes,77.00892857142858,220.0,298.4,2,,True,Leaders,,1.0,yes,yes,yes
+CSSC (CHINA STATE SHIPBUILDING CORP),firm,CN,613,no,73.41173054587688,151.9,118.6,155,,True,Leaders,not feasible for the client,0.875,yes,yes,
+SAUDI ARAMCO,firm,SA,20,yes,81.90568475452196,148.1,200.5,3,,True,Leaders,,0.875,yes,yes,
+KAWASAKI HEAVY INDUSTRIES,firm,JP,26,yes,77.26992624779571,146.4,222.5,6,,True,Leaders,,0.875,yes,yes,
+THYSSENKRUPP (TKMS ATLAS ELEKTRONIK),firm,DE,104,yes,72.11586094355566,133.3,215.7,11,,True,Leaders,,0.625,no,yes,
+BOEING,firm,US,26,yes,82.8042328042328,90.2,87.3,2,,True,Leaders,,1.0,yes,yes,yes
+NAVAL GROUP,firm,FR,18,yes,66.48367620751341,58.3,141.4,3,,True,Niche players,,0.375,no,yes,
+LIG NEX1,firm,KR,28,yes,67.09703075291623,52.4,50.5,6,,True,Niche players,,0.75,yes,yes,
+HANWHA,firm,KR,88,yes,65.2195932258326,48.6,46.0,32,,True,Niche players,,1.0,yes,yes,
+SAMSUNG HEAVY INDUSTRIES,firm,KR,79,yes,68.0330340391316,0.0,0.0,0,,True,Niche players,,0.625,no,yes,yes
+MITSUBISHI HEAVY INDUSTRIES,firm,JP,40,yes,,0.0,0.0,0,,True,Niche players,,,,no,yes
+HANGZHOU CHANGDONG INTELLIGENT TECHNOLOGY,young firm (start-up proxy),CN,23,no,66.77753141167774,0.0,0.0,0,,False,Niche players,not feasible for the client,0.75,yes,yes,yes
+MITSUI ENGINEERING SHIPBUILDING,firm,JP,20,yes,,0.0,0.0,0,,True,Niche players,,,,no,yes
+DONGGUAN QIQU ROBOT TECHNOLOGY,young firm (start-up proxy),CN,17,no,62.67873166070409,0.0,0.0,0,,False,Niche players,not feasible for the client,1.0,yes,yes,yes
+CRRC (WITH SMD),young firm (start-up proxy),CN,55,no,,700.5,242.0,31,,True,Visionaries,not feasible for the client,,,no,
+QINGDAO PENGPAI OCEAN EXPLORATION TECHNOLOGY,young firm (start-up proxy),CN,16,no,,170.2,132.6,9,,False,Visionaries,not feasible for the client,,,no,
+SAIPEM,firm,IT,15,yes,,147.6,226.4,6,,True,Visionaries,partner?,,,no,
+STATE GRID CORPORATION OF CHINA,firm,CN,77,no,70.27713464532354,146.9,114.5,21,,True,Visionaries,not feasible for the client,0.75,yes,yes,
+DEEPINFAR OCEAN TECHNOLOGY,young firm (start-up proxy),CN,77,no,64.53634085213032,146.3,121.2,21,,False,Visionaries,not feasible for the client,1.0,yes,yes,
+BAE SYSTEMS,firm,GB,46,yes,,141.5,218.8,18,,True,Visionaries,partner?,,,no,
+EXAIL (ECA IXBLUE),firm,FR,22,yes,,132.9,215.3,7,,False,Visionaries,acquisition target?,,,no,
+CNOOC (CHINA NATIONAL OFFSHORE OIL CORP),firm,CN,86,no,65.73741151947074,126.4,98.9,27,,True,Visionaries,not feasible for the client,0.875,yes,yes,
+THALES,firm,FR,23,yes,71.97923257705867,123.7,206.5,1,,True,Visionaries,partner?,0.75,yes,yes,yes
+XIAN THERMAL POWER RESEARCH INSTITUTE,firm,CN,32,no,,122.8,95.2,10,,False,Visionaries,not feasible for the client,,,no,
+SHENGDONG RUDONG OFFSHORE WIND POWER GENERATION,young firm (start-up proxy),CN,18,no,,118.8,92.2,6,,False,Visionaries,not feasible for the client,,,no,
+OCEANEERING INTERNATIONAL,firm,US,53,yes,70.02772002772004,113.2,191.2,6,,True,Visionaries,partner?,0.75,yes,yes,
+CHINA THREE GORGES CORP,firm,CN,44,no,,103.7,81.7,9,,True,Visionaries,not feasible for the client,,,no,
+KUNMING HAIWEI ELECTROMECHANICAL TECHNOLOGY RESEARCH INSTITUTE,young firm (start-up proxy),CN,19,no,,92.4,72.4,8,,False,Visionaries,not feasible for the client,,,no,
+EQUINOR ENERGY,firm,NO,15,yes,,90.4,112.6,8,,True,Visionaries,partner?,,,no,
+TIANJIN HANHAI LANFAN MARINE TECHNOLOGY,young firm (start-up proxy),CN,19,no,,85.2,66.7,6,,False,Visionaries,not feasible for the client,,,no,
+GUANGDONG POWER GRID,firm,CN,23,no,,81.9,64.2,2,,True,Visionaries,not feasible for the client,,,no,yes
+SHENZHEN CHASING INNOVATION TECHNOLOGY,young firm (start-up proxy),CN,16,no,,81.5,63.9,4,,False,Visionaries,not feasible for the client,,,no,
+ARTIFICIAL INTELLIGENCE ROBOT,young firm (start-up proxy),KR,28,yes,60.29179640200657,72.7,69.4,2,,False,Visionaries,acquisition target?,0.5,no,yes,yes
+ROBOSEA BEIJING ROBOT SCIENCE AND TECHNOLOGY,young firm (start-up proxy),CN,36,no,,71.0,55.3,20,,False,Visionaries,not feasible for the client,,,no,

@@ -1,0 +1,21 @@
+section,result,value
+2,"families of patents of invention, 1990-2025",13513
+3.1,families in 2022 (last complete year),1244
+3.1,CAGR of families 2010-2022,+21.3%
+3.3,"growth of families, all patents, 1990-2022",+268% (CAGR +4.2%)
+3.3,"growth of families, all patents, 2000-2022",+161% (CAGR +4.5%)
+3.3,"growth of families, all patents, 2010-2022",+107% (CAGR +6.2%)
+3.3,"growth of families, Underwater drones, 1990-2022",+7675% (CAGR +14.6%)
+3.3,"growth of families, Underwater drones, 2000-2022",+2204% (CAGR +15.3%)
+3.3,"growth of families, Underwater drones, 2010-2022",+920% (CAGR +21.3%)
+4.1,top 3 CPC subclasses (share of families),"B63G 18%, B63C 12%, G05D 9%"
+5.1,share of the sector's applications filed at the IP5,73.1%
+5.1,share of the sector's applications filed at CNIPA (CN),47.0%
+5.2,families with a known applicant country (complete years),"2,970 of 8,961 (33%)"
+5.2,families with a known inventor country (complete years),"2,698 of 8,961 (30%)"
+5.2,"share of families, applicants from CN",9.1%
+6,via PCT (%): sector / all patents,11.9 / 11.5
+6,family size > 1 (%): sector / all patents,15.8 / 19.6
+6,mean family size: sector / all patents,1.5 / 1.7
+6,"granted, decided cohorts (%): sector / all patents",67.5 / 48.3
+6,families filed outside CN: via PCT (%),34.2

@@ -12,7 +12,7 @@ How to read the comments
     [COURSE nb §x, adapted]  course code with a change, explained in the comment
     [OURS]                   code written by us: the comment says why
 """
-from sqlalchemy import func
+from sqlalchemy import func, or_
 
 from epo.tipdata.patstat.database.models import (
     TLS201_APPLN,               # applications
@@ -72,4 +72,24 @@ def first_patent_query(db, psn_ids, year_max):
                 TLS207_PERS_APPLN.applt_seq_nr > 0,
                 TLS201_APPLN.earliest_filing_year.between(1900, year_max))
         .group_by(TLS206_PERSON.psn_id)
+    )
+
+
+def applicant_families_query(db, like_patterns, year_min, year_max, ipr="PI"):
+    """[OURS] the families, in all of PATSTAT, of the applicants whose standardised name matches one of the SQL LIKE
+    patterns: patents of invention (ipr_type `ipr`, from config/step0.yaml) with earliest priority year in [year_min, year_max], as in Step 0.
+    Used for the client and its targets (5.2b): are they absent from the sector or from patenting?"""
+    return (
+        db.query(
+            TLS206_PERSON.psn_name,
+            TLS201_APPLN.docdb_family_id.label("unit_id"),
+            TLS201_APPLN.earliest_filing_year.label("year"),
+        )
+        .join(TLS207_PERS_APPLN, TLS207_PERS_APPLN.person_id == TLS206_PERSON.person_id)
+        .join(TLS201_APPLN, TLS201_APPLN.appln_id == TLS207_PERS_APPLN.appln_id)
+        .filter(or_(*[TLS206_PERSON.psn_name.like(p) for p in like_patterns]),
+                TLS207_PERS_APPLN.applt_seq_nr > 0,
+                TLS201_APPLN.ipr_type == ipr,
+                TLS201_APPLN.earliest_filing_year.between(year_min, year_max))
+        .distinct()
     )

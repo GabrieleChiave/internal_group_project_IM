@@ -6,7 +6,7 @@ The search strategy follows the AI example of the course (notebook 01 §5: AI = 
 
     UD = (keywords ∪ keywords in context ∪ IPC ∪ CPC) \\ exclusions
 
-All the sector-specific choices are read from config/sector.yaml (kick-off: "Config, not hard-coding").
+All the sector-specific choices are read from config/step0.yaml (kick-off: "Config, not hard-coding").
 
 How to read the comments
     [COURSE nb §x]           code taken from the course notebook nb, section x (identical unless stated)
@@ -47,8 +47,8 @@ def project_root():
 
 def load_config(path=None):
     """[OURS, kick-off "Config, not hard-coding"] the constants of notebook 01 §5.1 and 02 §1, read from
-    config/sector.yaml. Lists become tuples, as in the course (AI_KEYWORDS, AI_CPC_CODES are tuples)."""
-    path = Path(path) if path else project_root() / "config" / "sector.yaml"
+    config/step0.yaml. Lists become tuples, as in the course (AI_KEYWORDS, AI_CPC_CODES are tuples)."""
+    path = Path(path) if path else project_root() / "config" / "step0.yaml"
     with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     for key in ("keywords", "ipc_codes", "cpc_codes", "exclude_cpc_codes"):
@@ -247,9 +247,9 @@ def cpc_query(db, ids):
 
 
 def abstract_query(db, family_ids):
-    """[OURS] the abstracts (with their language) of all the applications of a list of families."""
+    """[OURS] the abstracts (with their language and appln_id) of all the applications of a list of families."""
     return (
-        db.query(TLS201_APPLN.docdb_family_id, TLS203_APPLN_ABSTR.appln_abstract,
+        db.query(TLS201_APPLN.docdb_family_id, TLS201_APPLN.appln_id, TLS203_APPLN_ABSTR.appln_abstract,
                  TLS203_APPLN_ABSTR.appln_abstract_lg)
         .join(TLS203_APPLN_ABSTR, TLS201_APPLN.appln_id == TLS203_APPLN_ABSTR.appln_id)
         .filter(TLS201_APPLN.docdb_family_id.in_(family_ids))
@@ -262,6 +262,8 @@ def one_abstract_per_family(patstat, db, family_ids, chunk=5000):
     if abstracts.empty:
         return pd.DataFrame(columns=["docdb_family_id", "appln_abstract", "appln_abstract_lg"])
     abstracts["is_en"] = abstracts["appln_abstract_lg"].eq("en")
-    return (abstracts.sort_values("is_en", ascending=False)
+    # [OURS] the English one first, then the lowest appln_id: a fixed choice, whatever the order of the SQL rows
+    abstracts = abstracts.sort_values(["docdb_family_id", "appln_id"])
+    return (abstracts.sort_values("is_en", ascending=False, kind="mergesort")
                      .drop_duplicates("docdb_family_id")
-                     .drop(columns="is_en"))
+                     .drop(columns=["is_en", "appln_id"]))

@@ -1,6 +1,7 @@
 # =====================================================================================================
 # Team 39 · Underwater drones · client: Fincantieri
-# Sector definition and parameters of Step 0 (data collection).
+# config/step0.yaml · sector definition and parameters of Step 0 (data collection). Read by every step:
+# the window, the family year, the truncation and the patent type defined here are those of Steps 1-4.
 #
 # Kick-off, "The code": "Config, not hard-coding". Every choice of the search strategy is here, with the
 # reason in a comment; the code in src/ reads this file and contains no sector-specific constant.
@@ -26,7 +27,7 @@ scope:
 
 # -----------------------------------------------------------------------------------------------------
 # PATSTAT and counting rules: same names and values as notebook 02 §1, so that Step 0 and Step 1
-# count the same families (kick-off, Step 0 "Clean": family, earliest priority year, truncation)
+# (config/step1.yaml) count the same families (kick-off, Step 0 "Clean": family, earliest priority year, truncation)
 # -----------------------------------------------------------------------------------------------------
 patstat_env: PROD                       # notebook 01 §1: develop on TEST, final numbers on PROD
 years: [1990, 2025]                     # YEAR_MIN, YEAR_MAX: window of the analysis

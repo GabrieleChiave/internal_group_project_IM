@@ -1,0 +1,48 @@
+# Step 5 · Magic Quadrant (notebook 05). Reads only the tables of Steps 2-4: no PATSTAT query.
+
+present_file: outputs/tables/step3_present_score.csv       # y-axis: ability to execute (Step 3, column "score")
+future_file: outputs/tables/step4_future_score.csv         # x-axis: completeness of vision (Step 4, column "future score")
+shortlist_file: outputs/tables/step2_shortlist_for_step3.csv   # the 40 firms of Step 2, with type, country, families
+robustness_file: outputs/tables/step3_robustness.csv       # ranks of the present score under other weights (Step 3)
+
+# Where the axes are cut (50 §8.1): the medians of the firms scored on both axes
+split: median
+
+# [OURS] The x-axis is cut here for readability: a firm above is drawn at the edge, with its real value written
+# next to it (Step 4: CRRC has 700, all the others are below 230). Nothing is recomputed.
+x_cap: 300
+
+# 50 §8.1 LARGE: "large groups: a partner, not a target". A group too large, or too strategic for its state, for
+# Fincantieri (revenue EUR 9.2bn in 2025; EUR 500m capital increase in 2026 for acquisitions) to buy. Team decision,
+# to be confirmed in Step 6. Left out on purpose: Exail (revenue EUR 0.5bn; French foreign-investment screening is a
+# risk for Step 6), CGG/Viridien (revenue USD 1.1bn), and the young firms.
+large_groups:
+  - BOEING
+  - LOCKHEED MARTIN
+  - RAYTHEON
+  - BAE SYSTEMS
+  - THALES
+  - SAUDI ARAMCO
+  - EQUINOR ENERGY
+  - SAIPEM
+  - SUBSEA 7
+  - OCEANEERING INTERNATIONAL               # revenue USD 2.8bn (2025), market value several times the EUR 500m raised in 2026
+  - KAWASAKI HEAVY INDUSTRIES
+  - MITSUBISHI HEAVY INDUSTRIES
+  - MITSUI ENGINEERING SHIPBUILDING
+  - IHI ISHIKAWAJIMA HARIMA HEAVY INDUSTRIES
+  - SAMSUNG HEAVY INDUSTRIES
+  - HANWHA
+  - LIG NEX1
+  - NAVAL GROUP                              # state-owned (France)
+  - THYSSENKRUPP (TKMS ATLAS ELEKTRONIK)     # strategic for Germany; majority still held by thyssenkrupp
+  - CSSC (CHINA STATE SHIPBUILDING CORP)
+  - CNOOC (CHINA NATIONAL OFFSHORE OIL CORP)
+  - STATE GRID CORPORATION OF CHINA
+  - GUANGDONG POWER GRID
+  - CHINA THREE GORGES CORP
+  - CRRC (WITH SMD)
+
+# Robustness (50 §8.1 "the two axes may not be correlated"; 40 §9): a firm's quadrant is "stable" if it stays the
+# same in at least this share of the variants (Step 3 weighting schemes x Step 4 versions of the future score)
+stable_share: 0.75

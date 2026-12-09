@@ -1,0 +1,65 @@
+# Step 6 · Strategic analysis and recommendation (notebook 06). Reads the tables of Steps 1-5 and the cached extracts
+# of Steps 2 and 4 (data/): no new PATSTAT query.
+
+quadrant_file: outputs/tables/step5_quadrant.csv
+growth_start_year: 2010                                    # as in Step 1 (G0): growth from 2010 to the last complete year
+step1_volume_file: outputs/tables/step1_volume_per_year.csv
+step2_key_results_file: outputs/tables/step2_key_results.csv
+family_scores_file: data/step4/family_scores.csv           # written by notebook 04 (family level, not committed)
+
+# Candidates (kick-off: "justify the pick from its position on the quadrant"): the firms a deal is feasible with,
+# above the median future score of Step 5, with at least min_newest_families newest families (Step 4).
+# The pick is chosen among them in the notebook; the comparison uses all of them.
+min_newest_families: 3
+
+# The pick: Saipem and Subsea 7 are merging into Saipem7 (completion targeted early 2027), so the recommendation is
+# made for the merged firm; its families are the union of the two portfolios.
+pick:
+  name: SAIPEM7
+  members: [SAIPEM, SUBSEA 7]
+
+# What has happened to the candidates and to the client since the PATSTAT edition (checked on 9 Dec 2026; sources in
+# docs/appendix_step6.md). Shown next to the quadrant: a firm that is being bought by someone else is no longer a target.
+deal_status:
+  SAIPEM: "merging with Subsea 7 into Saipem7 (binding agreement Jul 2025; completion targeted early 2027); MoU with Fincantieri on subsea drones (Mar 2024)"
+  SUBSEA 7: "merging with Saipem into Saipem7 (completion targeted early 2027)"
+  EXAIL (ECA IXBLUE): "Thales: binding agreement for the Gorgé family stake (6 Jul 2026), then a tender offer for 100% (EV EUR 3.9bn; closing 2027-28)"
+  THALES: "buying Exail (6 Jul 2026)"
+
+# Candidates that are no longer available to the client (left out of the "other partners worth watching")
+unavailable: [EXAIL (ECA IXBLUE)]
+
+# The client's portfolio (Teece, 1986: fit and complementary assets): the families of the names checked in Step 2
+# (5.2b, all of PATSTAT), i.e. Fincantieri with WASS and the four firms it agreed to buy in July 2026.
+client_portfolio_players: [Fincantieri (with WASS), Next Geosolutions, WSense, Graal Tech, Defcomm]
+
+# Core competences (kick-off, Step 6)
+cpc_level: subclass                 # breadth, RTA and fit are measured on CPC subclasses (e.g. B63G)
+rta_min_families: 3                 # an RTA is shown only where the firm has at least this many families
+top_subclasses: 12                  # subclasses shown in the RTA table: the largest of the candidates together
+min_client_families: 2              # a subclass is "known to the client" if its portfolio has at least this many families
+
+# Customer value (kick-off: "link patented technologies to product features and segments"): the main CPC groups of
+# the pick, linked by the team to its products (after the PROD run of 9 Dec 2026; sources in docs/appendix_step6.md).
+# title: the CPC main group; link: the team's reading, not a fact from the patents.
+product_features:
+  B63G8: {title: "Underwater vessels, e.g. submarines; equipment specially adapted therefor",
+          link: "underwater drones: Hydrone resident drones (Saipem), AUVs for inspection"}
+  B63C11: {title: "Equipment for dwelling or working underwater; means for searching for underwater objects",
+           link: "intervention tooling and work-class ROVs (Hydrone-W): inspection, maintenance, repair"}
+  B63B27: {title: "Arrangement of ship-based loading or unloading equipment for cargo or passengers",
+           link: "launch and recovery of subsea equipment from construction vessels"}
+  F16L1: {title: "Laying or reclaiming pipes; repairing or joining pipes on or under water",
+          link: "pipelay and subsea construction: the core business of both firms"}
+  B63B23: {title: "Equipment for handling lifeboats or other small craft on board ship",
+           link: "launch and recovery of drones and small craft"}
+  B63C7: {title: "Salvaging of disabled, stranded or sunken vessels or their parts",
+          link: "recovery of objects from the seabed"}
+  B66C13: {title: "Cranes: other constructional features or details",
+           link: "offshore cranes for lifting subsea equipment"}
+  E21B33: {title: "Sealing or packing boreholes or wells",
+           link: "subsea well equipment (offshore energy)"}
+  B63B21: {title: "Tying-up; shifting, towing or pushing equipment; anchoring",
+            link: "tethers, towing and mooring of subsea units"}
+  H02J7: {title: "Circuit arrangements for charging or depolarising batteries",
+          link: "subsea docking stations that recharge resident drones (Hydrone-R, up to 12 months under water)"}

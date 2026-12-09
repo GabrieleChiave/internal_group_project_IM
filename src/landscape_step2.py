@@ -1,6 +1,7 @@
 """
-Team 39 · Underwater drones · Step 2 · competitive landscape: applicant names, concentration, incumbents and
-entrants, subfields, shortlist for Step 3.
+Team 39 · Underwater drones · Step 2 · competitive landscape (src/landscape_step2.py): applicant names,
+concentration, incumbents and entrants, subfields, shortlist for Step 3; the names are also used by Steps 3-4.
+The "03_landscape.py" of the kick-off structure covers Steps 1-2: Step 1 is in src/landscape_step1.py.
 
 Most functions are those of notebook 11, moved here so that the notebook stays short and the code is tested once.
 
@@ -91,6 +92,9 @@ def consolidated_names(psn_names, method, rules=(), level="group", aliases=None)
         out = {n: clean_with_cleanco(n) for n in names}
     else:
         out = {n: n for n in names}                     # "psn": PATSTAT standardised names as they are
+    # [OURS] a name written only in Chinese, Japanese or Korean characters, or only of legal-form words, is cleaned to
+    # "": without this line all those names would become ONE applicant (in our sector: 46 families)
+    out = {n: c if c else str(n).strip().upper() for n, c in out.items()}
     out = {n: apply_name_rules(c, rules, level) for n, c in out.items()}           # [OURS]
     aliases = aliases or {}
     return {n: aliases.get(c, c) for n, c in out.items()}                           # [OURS]
@@ -109,7 +113,7 @@ NON_NATIONAL_OFFICES = {"WO", "EP", "EA", "AP", "OA", "GC"}      # PCT and regio
 
 
 def prepare_applicants(raw, method, rules=(), level="group", aliases=None, country_fallback=True):
-    """[COURSE 11 §2.3 prepare_applicants, adapted: naming as parameters]
+    """[COURSE 11 §2.3 prepare_applicants, adapted: naming as parameters; one type per applicant]
     From (unit_id, year, person) rows to one row per (unit_id, applicant) with type and country.
     [OURS] country_fallback: an applicant that has no country on any of its families (frequent at CN, JP, KR: 10 §7.2)
     gets the national office where it filed, if it filed at one national office only; `ctry_source` says which."""
@@ -120,6 +124,11 @@ def prepare_applicants(raw, method, rules=(), level="group", aliases=None, count
 
     # 2. the type of applicant
     df["type"] = df["psn_sector"].map(applicant_type)
+    # [OURS] one type per applicant: the most frequent known type among its PATSTAT names. With the rules, one applicant
+    # groups several names, and some of them (often Chinese institutes) have an empty psn_sector ("unknown")
+    known_type = df[df["type"] != "unknown"].drop_duplicates(["unit_id", "applicant", "type"])
+    main_type = known_type.groupby("applicant")["type"].agg(lambda t: t.value_counts().index[0])
+    df["type"] = df["applicant"].map(main_type).fillna("unknown")
 
     # 3. one country per applicant: the most frequent known one
     df["ctry"] = df["ctry"].replace("", np.nan)
@@ -182,7 +191,7 @@ def alias_candidates(names, min_similarity=0.8):
     """[OURS] pairs of names among the largest applicants that start with the same word, or are very similar
     (difflib ratio): candidates to read by hand for config/applicant_aliases.csv or a new rule."""
     from difflib import SequenceMatcher
-    names = list(names)
+    names = [n for n in names if n]                 # [OURS] an empty name is contained in every name
     rows = []
     for i, a in enumerate(names):
         for b in names[i + 1:]:
@@ -387,13 +396,16 @@ def watch_list_table(links, top_applicants, watch_list, split_year):
 
 
 def screen_players(top_applicants, links, family_offices, split_year, types, min_families, min_since_split,
-                   restricted_countries=()):
+                   restricted_countries=(), client=None, already_acquired=None):
     """[OURS] kick-off, Step 2: "screen the players worth scoring". Keeps the applicants of the given types with enough
     families, still active after split_year, and adds two first signals for Step 3: the share of recent families
     (momentum) and the share of families filed at two or more offices (international reach). Applicants of the
-    restricted countries are kept and marked "deal feasible for the client: no"."""
+    restricted countries are kept and marked "deal feasible for the client: no". The client (regex on the name) is
+    left out; the companies it has already acquired (regex) are kept and marked "already acquired by the client"."""
     since = f"families since {split_year}"
-    keep = top_applicants[top_applicants["type"].isin(types)
+    names = top_applicants.index.to_series()
+    is_client = names.str.contains(client) if client else False
+    keep = top_applicants[~is_client & top_applicants["type"].isin(types)
                           & (top_applicants["families"] >= min_families)
                           & (top_applicants[since] >= min_since_split)].copy()
     keep[f"share of families since {split_year} (%)"] = keep[since] / keep["families"] * 100
@@ -401,6 +413,9 @@ def screen_players(top_applicants, links, family_offices, split_year, types, min
     reach = links.assign(multi=links["unit_id"].map(multi)).groupby("applicant")["multi"].mean() * 100
     keep["families filed at 2+ offices (%)"] = keep.index.map(reach)
     keep["deal feasible for the client"] = np.where(keep["country"].isin(restricted_countries), "no", "yes")
+    if already_acquired:
+        acquired = keep.index.to_series().str.contains(already_acquired)
+        keep.loc[acquired, "deal feasible for the client"] = "already acquired by the client"
     return keep
 
 
