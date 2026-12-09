@@ -22,7 +22,7 @@ The kick-off asks three questions for the client. Every number below is in `outp
 
 ## Pipeline
 
-Each step is a notebook in `notebooks/` that reads its parameters from `config/stepN.yaml`, calls the functions in `src/` and writes figures and tables to `outputs/`. The technical appendix of each step is in `docs/`.
+Each step is a notebook in `notebooks/` that reads its parameters from `config/stepN.yaml`, calls the functions in `src/` and writes figures and tables to `outputs/`. The technical appendix of each step is in `docs/`; all the works cited are in `docs/references.md`.
 
 | Step | Content | Notebook | Config | Code in `src/` | Appendix |
 |---|---|---|---|---|---|
@@ -49,7 +49,7 @@ Each step is a notebook in `notebooks/` that reads its parameters from `config/s
 ├── src/                      SQL queries run on TIP and the indicators, as functions (see the table above)
 ├── notebooks/                one notebook per step, run on TIP with all outputs
 ├── tests/                    unit tests of the indicators (no PATSTAT connection needed)
-├── docs/                     technical appendix of each step, PEST analysis
+├── docs/                     technical appendix of each step, PEST analysis, references.md (all works cited)
 ├── outputs/
 │   ├── figures/              figures used in the deck
 │   └── tables/               result tables; stepN_key_results.csv = the numbers quoted in the deck
