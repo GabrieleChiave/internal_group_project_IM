@@ -7,7 +7,7 @@
 | **Sector** | Underwater drones: unmanned underwater vehicles (AUVs, ROVs, gliders, bio-inspired and resident vehicles) and the equipment designed for them |
 | **Client** | Fincantieri |
 | **Data** | PATSTAT Global on the EPO Technology Intelligence Platform (TIP), environment PROD (runs of 27 November – 9 December 2026) |
-| **Team** | *(names and student IDs)* |
+| **Team** | Chiaverina Gabriele (s360701) · Golkar Khouzani Negin (s359010) · Lanzoni Raiteri Maurizio (s353995) · Ulas Zeynep Sude (s364189) |
 | **Submitted version** | tag `v1.0-submission` (commit hash on the title slide of the deck) |
 
 ## The client's three questions and our answers
