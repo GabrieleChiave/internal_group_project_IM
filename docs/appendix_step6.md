@@ -8,9 +8,8 @@ Team 39 · Underwater drones · client: Fincantieri. Notebook `notebooks/06_step
 |---|---|---|---|
 | Candidates | feasible for the client, future score above the median of Step 5, ≥ 3 newest families | "justify the pick from its position on the quadrant, not from its fame" | firms building the technologies of tomorrow, on a future score that does not rest on one or two families |
 | Deal status | `deal_status` in the config, checked on 9 Dec 2026 (sources in C) | – | PATSTAT shows who filed, not who owns the firm today: a firm being bought by someone else is no longer a target |
-| Pick | **Saipem7** (Saipem + Subsea 7, merging), as a **partner** | "a Leader or Challenger may be a partner: argue your case" | team decision (9 Dec 2026), after Exail, the only solid acquisition target of Step 5, signed with Thales (6 Jul 2026) |
-| Saipem7 future score | Step 4 recipe on the union of the newest families of the two, `top3`, same average firm as Step 4 | – | the merged firm on the same scale as the others; the notebook first checks that the family scores reproduce Step 4 |
-| Saipem7 present score | Step 3 indicators on the union of the two portfolios, RRF ranking redone with Saipem7 in place of Saipem and Subsea 7 (notebook 03, Section 8.4); cut = median of that ranking; a **pro forma** score, added after the pick and reported as it is | "justify the pick from its position on the quadrant" | the merged firm scored with the same rules as every other firm; Saipem alone is below the gate of Step 3, and an RRF score depends on all the firms ranked, so the whole ranking is recomputed |
+| Pick | **Saipem**, a Visionary of the quadrant, as a **partner** | "a Visionary may be an acquisition target; a Leader or Challenger may be a partner: argue your case" | team decision (9 Dec 2026), after Exail, the only solid acquisition target of Step 5, signed with Thales (6 Jul 2026); Saipem is a large group, so the course reading for a large Visionary is *partner?* |
+| Position of the pick | exactly as in Step 5: future score of Step 4, no present score (5 families in 2010–2018, below the gate of 10 of Step 3) | "justify the pick from its position on the quadrant, not from its fame" | the pick scored with the same rules as every other firm; the merger with Subsea 7 (Saipem7, closing targeted 2027) is context and risk of the deal, not part of the scores, because the firms of Steps 2–5 are the organisations that control the patents today (Step 2). A pro forma score of Saipem7 was considered and dropped for this reason |
 | Access to many markets | CPC subclasses and main groups; offices per family and share at 2+ offices | breadth of CPC classes and application domains | breadth of technologies and of the markets where the firm protects them (globalization of notebook 40 §7.1) |
 | Hard to imitate | RTA by CPC subclass inside the sector; share of highly cited families (target of Step 4); other sector firms citing the portfolio; persistence (share of the years since entry with a family) | RTA (Patel & Pavitt, 1997), citation centrality, persistence over time | each measure named in the kick-off, in its simplest form |
 | Customer value | main CPC groups of the pick, linked by the team to products (`product_features`, filled after the PROD run) | "link patented technologies to product features and segments" | the link is a judgement: written in the config, with sources |
@@ -23,7 +22,9 @@ PROD runs of 9 December 2026, 16:16, 16:21 and 16:25 (same numbers; the later on
 
 **Candidates (2).** Feasible, future score above the median (66), at least 3 newest families: Saudi Aramco (148), Saipem (148), Kawasaki HI (146), BAE Systems (142), TKMS (133), Exail (133, being bought by Thales), Oceaneering (113), Equinor (90).
 
-**Saipem7 (2).** The Step 4 future score is reproduced exactly from the family scores. Union of the newest families: 7; future score 148; present (Subsea 7) 80.2; cuts 72.0 / 65.9: **Leader**, next to Saudi Aramco, Kawasaki HI and TKMS.
+**Saipem (2).** The Step 4 future score is reproduced exactly from the family scores. Saipem: 6 newest families, future score 148 (6th of the 40 firms; cut 66), no present score (below the gate of Step 3): **Visionary**, reading *partner?* (large group), with BAE Systems, Oceaneering and Equinor; unlike them, Italian and linked to the client by the 2024 memorandum.
+
+*The numbers of Sections 3.1–5 below are those of the run with Saipem7 (union of Saipem and Subsea 7) and are to be updated after the TIP run with Saipem alone.*
 
 **Core competences (3.1).**
 
@@ -53,7 +54,7 @@ Saipem7's families are the most international of the candidates and the most cit
 
 1. *How is the sector doing overall?* Growing: 122 families in 2010, 1,244 in 2022, +21% a year against +6% for all patents (Step 1); concentration: unconcentrated and fragmented (HHI 88 out of 10,000, CR4 15.9%); consolidating since about 2000 by the course rule, stable in the last decade (Step 2).
 2. *Which segments are growing, and which are fading?* Gaining share: G05D1, G06N3, B63B3, G06F30, G06T7; losing: B63B59, B25J11, B25J9, B63B27, B63B21 (CPC main groups, Step 2, Section 6).
-3. *Who are the emerging players to buy or partner with?* Partner with Saipem7 (a Leader once merged). Exail, the only acquisition target with a solid future score, is being bought by Thales. Other partners worth watching: Saudi Aramco, Kawasaki HI, BAE Systems, TKMS, Oceaneering, Equinor.
+3. *Who are the emerging players to buy or partner with?* Partner with Saipem (a Visionary on the quadrant, merging with Subsea 7 into Saipem7). Exail, the only acquisition target with a solid future score, is being bought by Thales. Other partners worth watching: Saudi Aramco, Kawasaki HI, BAE Systems, TKMS, Oceaneering, Equinor.
 
 ## C. Sources for the deal status and the recommendation (checked 9 Dec 2026)
 
@@ -71,10 +72,10 @@ Saipem7's families are the most international of the candidates and the most cit
 
 ## D. Limitations
 
-- Saipem7's position combines two portfolios with simple rules (union of the newest families; present of Subsea 7): it is an estimate, stated as such.
+- Saipem has no present score (too few families in 2010–2018): its position rests on the future score alone, as for every firm below the gate of Step 3. After the merger the client will deal with Saipem7, whose portfolio also includes Subsea 7's (a Challenger of the quadrant).
 - RTA, centrality and fit are measured inside the sector of Step 0 (and, for the client, in all of PATSTAT): a firm's competences outside underwater drones are not seen.
 - Deal status changes fast: the facts in C are as of 9 Dec 2026.
 
 ## E. Use of generative AI
 
-The code was written with an AI assistant and reviewed by the team; the web sources in C were collected with the assistant and checked by the team; the pick (Saipem7, partner) is a team decision.
+The code was written with an AI assistant and reviewed by the team; the web sources in C were collected with the assistant and checked by the team; the pick (Saipem, partner) is a team decision.

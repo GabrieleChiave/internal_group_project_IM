@@ -12,11 +12,12 @@ family_scores_file: data/step4/family_scores.csv           # written by notebook
 # The pick is chosen among them in the notebook; the comparison uses all of them.
 min_newest_families: 3
 
-# The pick: Saipem and Subsea 7 are merging into Saipem7 (completion targeted early 2027), so the recommendation is
-# made for the merged firm; its families are the union of the two portfolios.
+# The pick: Saipem, a Visionary of the Step 5 quadrant (team decision of 9 Dec 2026), scored like every other firm.
+# Saipem and Subsea 7 are merging into Saipem7 (completion targeted early 2027): context and risk of the deal, not part of
+# the scores (the firms of Steps 2-5 are the organisations that control the patents today). members = the Step 2 names.
 pick:
-  name: SAIPEM7
-  members: [SAIPEM, SUBSEA 7]
+  name: SAIPEM
+  members: [SAIPEM]
 
 # What has happened to the candidates and to the client since the PATSTAT edition (checked on 9 Dec 2026; sources in
 # docs/appendix_step6.md). Shown next to the quadrant: a firm that is being bought by someone else is no longer a target.
