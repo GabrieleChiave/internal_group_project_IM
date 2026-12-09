@@ -18,7 +18,7 @@ The kick-off asks three questions for the client. Every number below is in `outp
 |---|---|---|
 | 1. How is the sector doing overall? | Growing fast: 122 families in 2010, 1,244 in 2022 (+21% a year, against +6% for all patents). | Step 1, `step1_key_results.csv` |
 | 2. Which segments are growing, and which are fading? | Gaining share (CPC main groups): control of position or course of vehicles (G05D1), neural networks (G06N3), hull structure (B63B3), computer-aided design (G06F30), image analysis (G06T7). Losing share: hull protection and cleaning (B63B59), manipulators (B25J11, B25J9), loading and handling equipment (B63B27), towing and anchoring (B63B21). | Step 2, `step2_key_results.csv` |
-| 3. Who are the emerging players to buy or partner with? | Partner with Saipem7 (Saipem and Subsea 7, merging). The only acquisition target with a solid future score, Exail, is being bought by Thales. | Steps 5–6, `step6_key_results.csv` |
+| 3. Who are the emerging players to buy or partner with? | Ally with Saipem, a Visionary on the quadrant (merging with Subsea 7 into Saipem7): an alliance with co-development of a resident drone for critical underwater infrastructure. The only acquisition target with a solid future score, Exail, is being bought by Thales. | Steps 5–6, `step6_key_results.csv` |
 
 ## Pipeline
 
@@ -84,7 +84,7 @@ Each step is a notebook in `notebooks/` that reads its parameters from `config/s
 
 ## Tests
 
-The indicators of Steps 0 and 2–6 (families and truncation, HHI, CR4, Gini, cohort-normalised citations, success, globalization, RRF, originality, new CPC pairs, the target of Step 4, the quadrant, RTA, fit with the client) are tested on small tables whose result can be computed by hand. The tests need no PATSTAT connection and run on TIP or on any computer, from the repository folder:
+The indicators of Steps 0 and 2–6 (families and truncation, HHI, CR4, Gini, cohort-normalised citations, success, globalization, RRF, originality, new CPC pairs, the target of Step 4, the quadrant, RTA, fit with the client, VRIO counts, exploration, overlap, freedom-to-operate screen) are tested on small tables whose result can be computed by hand. The tests need no PATSTAT connection and run on TIP or on any computer, from the repository folder:
 
 ```bash
 pip install -r requirements.txt

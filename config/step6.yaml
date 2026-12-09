@@ -64,3 +64,23 @@ product_features:
             link: "tethers, towing and mooring of subsea units"}
   H02J7: {title: "Circuit arrangements for charging or depolarising batteries",
           link: "subsea docking stations that recharge resident drones (Hydrone-R, up to 12 months under water)"}
+
+# Tools of the lecture "Step 6 · Matching the client's needs" (7 Dec 2026) and of the theory slides (Part 2, Strategy)
+# VRIO (3.4): rarity = how many of the other firms of the quadrant are also specialised (RTA > 1) in the pick's subclasses;
+# imitability = how many firms of the sector filed, in the last vrio_recent_years complete years, in the same subclasses
+# and in the combination of the pick's largest specialised subclass with its most specialised one (highest RTA).
+# "A few" = at most vrio_few_firms firms.
+vrio_few_firms: 5
+vrio_recent_years: 5
+# Organization (O) is qualitative in the lecture: the team's reading, with sources in docs/appendix_step6.md (C)
+vrio_organization: >-
+  Saipem runs a subsea robotics unit (Sonsub, Marghera and Trieste) that designs, builds and operates the Hydrone drones;
+  Hydrone-R works under a ten-year contract with Equinor (2019), and Saipem already sells subsea services to the energy
+  majors: it can turn its patents into products and services
+# AS-IS -> TO-BE map (4.2): y axis = RTA of the client's portfolio, drawn up to this value (larger values on the edge)
+map_rta_cap: 4
+# Freedom to operate (5): families of other applicants in the pick's main groups, with a member at these offices and a
+# priority year in the last fto_years complete years (the 20-year patent term)
+fto_offices: [EP, US]
+fto_years: 20
+fto_top_groups: 3
