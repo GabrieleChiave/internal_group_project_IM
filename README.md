@@ -6,19 +6,35 @@
 |---|---|
 | **Sector** | Underwater drones: unmanned underwater vehicles (AUVs, ROVs, gliders, bio-inspired and resident vehicles) and the equipment designed for them |
 | **Client** | Fincantieri |
-| **Data** | PATSTAT Global on the EPO Technology Intelligence Platform (TIP), environment PROD |
+| **Data** | PATSTAT Global on the EPO Technology Intelligence Platform (TIP), environment PROD (runs of 27 November – 9 December 2026) |
 | **Team** | *(names and student IDs)* |
+| **Submitted version** | tag `v1.0-submission` (commit hash on the title slide of the deck) |
 
-The project follows the steps of the Project Work kick-off: data collection (Step 0), general description of the sector (Step 1), competitive landscape and PEST (Step 2), present and future value of the top firms (Steps 3–4), Magic Quadrant (Step 5) and recommendation to the client (Step 6).
+## The client's three questions and our answers
 
-## Status
+The kick-off asks three questions for the client. Every number below is in `outputs/tables/` and comes from the notebooks run on TIP.
 
-| Step | Content | Notebook | Status |
-|---|---|---|---|
-| 0 | Data collection: sector query, cleaning, validation | `notebooks/00_step0_data_collection.ipynb` | done |
-| 1 | General description of the sector | – | to do |
-| 2 | Competitive landscape and PEST | `notebooks/02_step2_competitive_landscape.ipynb`, `docs/step2_pest.md` | code ready, to run on TIP (PROD) |
-| 3–6 | Firm valuation, Magic Quadrant, recommendation | – | to do |
+| Question | Answer | Where |
+|---|---|---|
+| 1. How is the sector doing overall? | Growing fast: 122 families in 2010, 1,244 in 2022 (+21% a year, against +6% for all patents). | Step 1, `step1_key_results.csv` |
+| 2. Which segments are growing, and which are fading? | Gaining share (CPC main groups): control of position or course of vehicles (G05D1), neural networks (G06N3), hull structure (B63B3), computer-aided design (G06F30), image analysis (G06T7). Losing share: hull protection and cleaning (B63B59), manipulators (B25J11, B25J9), loading and handling equipment (B63B27), towing and anchoring (B63B21). | Step 2, `step2_key_results.csv` |
+| 3. Who are the emerging players to buy or partner with? | Partner with Saipem7 (Saipem and Subsea 7, merging). The only acquisition target with a solid future score, Exail, is being bought by Thales. | Steps 5–6, `step6_key_results.csv` |
+
+## Pipeline
+
+Each step is a notebook in `notebooks/` that reads its parameters from `config/stepN.yaml`, calls the functions in `src/` and writes figures and tables to `outputs/`. The technical appendix of each step is in `docs/`.
+
+| Step | Content | Notebook | Config | Code in `src/` | Appendix |
+|---|---|---|---|---|---|
+| 0 | Data collection: sector query, cleaning, validation | `00_step0_data_collection` | `step0.yaml` | `extract.py`, `clean.py` | `appendix_step0.md` |
+| 1 | General description of the sector | `01_step1_general_description` | `step1.yaml` | `landscape_step1.py` | `appendix_step1.md` |
+| 2 | Competitive landscape and PEST | `02_step2_competitive_landscape` | `step2.yaml` | `extract_step2.py`, `landscape_step2.py` | `appendix_step2.md`, `step2_pest.md` |
+| 3 | Present score of the top firms | `03_step3_present_score` | `step3.yaml` | `extract_step3.py`, `score.py` | `appendix_step3.md` |
+| 4 | Future score (our algorithm) and its backtest | `04_step4_future_score` | `step4.yaml` | `extract_step4.py`, `future.py` | `appendix_step4.md` |
+| 5 | Magic Quadrant | `05_step5_magic_quadrant` | `step5.yaml` | `quadrant.py` | `appendix_step5.md` |
+| 6 | Strategic analysis and recommendation | `06_step6_recommendation` | `step6.yaml` | `recommend.py` | `appendix_step6.md` |
+
+`config/step0.yaml` is the sector definition (the `config/sector.yaml` of the kick-off structure): the window, the family year, the truncation and the patent type set there are used by every step. The modules are named `extract.py` and `clean.py` instead of `01_extract.py` and `02_clean.py` because Python cannot import a module whose name starts with a digit.
 
 ## Repository structure
 
@@ -26,48 +42,58 @@ The project follows the steps of the Project Work kick-off: data collection (Ste
 ├── README.md
 ├── requirements.txt          Python packages used on TIP, with versions
 ├── config/
-│   ├── sector.yaml           the sector definition: every choice of the query, with its reason
-│   ├── validation_labels.csv           hand labels of 100 random families (ids + labels)
-│   └── b63g8001_alone_labels.csv       hand labels of 50 applications added by B63G 8/001 alone
-├── src/
-│   ├── extract.py            SQL queries run on TIP (the "01_extract.py" of the kick-off structure)
-│   └── clean.py              families, dates, truncation (the "02_clean.py" of the kick-off structure)
-├── notebooks/
-│   └── 00_step0_data_collection.ipynb  runs src/, diagnostics and validation of Step 0
-├── docs/
-│   └── appendix_step0.md     technical appendix of Step 0: choices, evidence, results, limitations
+│   ├── step0.yaml … step6.yaml         parameters of each step, every choice with its reason
+│   ├── validation_labels.csv           hand labels of 100 random families (Step 0)
+│   ├── b63g8001_alone_labels.csv       hand labels of 50 applications added by B63G 8/001 alone (Step 0)
+│   └── applicant_aliases.csv           hand-written applicant aliases (Step 2)
+├── src/                      SQL queries run on TIP and the indicators, as functions (see the table above)
+├── notebooks/                one notebook per step, run on TIP with all outputs
+├── tests/                    unit tests of the indicators (no PATSTAT connection needed)
+├── docs/                     technical appendix of each step, PEST analysis
 ├── outputs/
 │   ├── figures/              figures used in the deck
-│   └── tables/               small result tables (e.g. step0_key_results.csv)
-└── data/                     bulk PATSTAT extracts: NOT in the repository (see below)
+│   └── tables/               result tables; stepN_key_results.csv = the numbers quoted in the deck
+└── data/                     bulk PATSTAT extracts: NOT in the repository (see "Data policy")
 ```
-
-The modules are named `extract.py` and `clean.py` instead of `01_extract.py` and `02_clean.py` because Python cannot import a module whose name starts with a digit.
-
-## The sector definition in one line
-
-> UD = (keywords ∪ keywords in context ∪ IPC ∪ CPC) \ exclusions
-
-Same structure as the AI example of the course (notebook 01 §5). The lists are in `config/sector.yaml`; the evidence behind each choice is in `docs/appendix_step0.md`. Main numbers (PATSTAT PROD, November 2026): **21,993 applications**, **13,513 DOCDB families** of patents of invention with earliest priority 1990–2025; precision on 100 hand-labelled families **74%** (core) / **88%** (broad).
 
 ## How to run on TIP
 
-1. Clone the repository in your TIP workspace (*File → New → Terminal*):
+1. Open a terminal in your TIP workspace (*File → New → Terminal*) and clone this repository. To also run the check of the name-cleaning methods on the course gold standard (Step 2, cell 3.1), clone the course repository **next to it**, in the same folder:
    ```bash
    git clone https://github.com/GabrieleChiave/internal_group_project_IM.git
+   git clone https://github.com/graziasveva/innovation-management-datascience26.git   # optional, Step 2 cell 3.1
    ```
+   Without the course repository, that cell prints a message and the rest of Step 2 runs unchanged.
 2. Install the packages that are not pre-installed on TIP (from a notebook cell):
    ```python
    %pip install -r ../requirements.txt
    ```
-3. Open `notebooks/00_step0_data_collection.ipynb` and run *Kernel → Restart Kernel and Run All Cells*. The PATSTAT environment is set in `config/sector.yaml` (`patstat_env`).
-4. The notebook writes the bulk extracts to `data/step0/` and the figures and tables to `outputs/`. Its last cell checks that the run reproduces the numbers documented in the technical appendix.
+3. Run the notebooks **in order, 00 to 06**, each with *Kernel → Restart Kernel and Run All Cells*. The PATSTAT environment is set in `config/step0.yaml` (`patstat_env: PROD`). The order matters because later steps read the extracts and tables written by earlier ones:
 
-**Reproducing Section 7.2 exactly.** The pool of marine patents is extracted with a `LIMIT` without ordering, so a new extraction gives a slightly different pool. The run documented in the appendix used `data/step0/pool_marine.csv`; without that file the notebook extracts a new pool and the numbers of Section 7.2 change slightly.
+   | Notebook | Reads | Writes |
+   |---|---|---|
+   | 00 | PATSTAT | `data/step0/` (sector families), Step 0 tables and figures |
+   | 01 | PATSTAT, `config/step0.yaml` | Step 1 tables and figures |
+   | 02 | `data/step0/`, PATSTAT | `data/step2/` (applicants, CPC codes), `outputs/tables/step2_shortlist_for_step3.csv` |
+   | 03 | `data/step0/`, `data/step2/`, the shortlist, PATSTAT | `data/step3/`, `outputs/tables/step3_present_score.csv`, `step3_robustness.csv` |
+   | 04 | `data/step2/`, the shortlist, Step 3 table, PATSTAT | `data/step4/` (incl. `family_scores.csv`), `outputs/tables/step4_future_score.csv` |
+   | 05 | the tables of Steps 2–4 only (no query) | `outputs/tables/step5_quadrant.csv`, quadrant figures |
+   | 06 | the tables of Steps 1–5, `data/step2/`, `data/step4/` (no query) | Step 6 tables and figures |
+
+4. **Check of the run.** Each notebook saves the numbers it quotes in `outputs/tables/stepN_key_results.csv`; the last cell of notebook 00 compares a new run with the numbers documented in the technical appendix and prints `OK` for each, and notebook 06 checks that it reproduces the future scores of Step 4. All the samples are drawn with the fixed seed of `config/step0.yaml` (`random_state: 42`), from ids sorted beforehand: a new run on the same PATSTAT edition gives the same numbers.
+
+## Tests
+
+The indicators of Steps 0 and 2–6 (families and truncation, HHI, CR4, Gini, cohort-normalised citations, success, globalization, RRF, originality, new CPC pairs, the target of Step 4, the quadrant, RTA, fit with the client) are tested on small tables whose result can be computed by hand. The tests need no PATSTAT connection and run on TIP or on any computer, from the repository folder:
+
+```bash
+pip install -r requirements.txt
+python -m pytest tests/
+```
 
 ## Data policy
 
-Following the kick-off (*"do not commit bulk PATSTAT extracts; commit the queries"*), the repository contains the queries (`src/`), the configuration and the hand labels (`config/`), and small result tables and figures (`outputs/`). The PATSTAT extracts in `data/` are excluded by `.gitignore`. No access credentials are stored in the repository.
+Following the kick-off (*"do not commit bulk PATSTAT extracts; commit the queries"*), the repository contains the queries (`src/`), the configuration and the hand labels (`config/`), and the result tables and figures (`outputs/`). The PATSTAT extracts in `data/` are excluded by `.gitignore` and are rebuilt by running the notebooks. No access credentials are stored in the repository.
 
 ## Conventions in the code
 
@@ -77,6 +103,16 @@ Following the kick-off (*"do not commit bulk PATSTAT extracts; commit the querie
 | `[COURSE nb §x, adapted]` | course code with a change, explained in the comment |
 | `[OURS]` | code written by the team, with the reason in the comment |
 
+## Submission
+
+The version submitted is tagged `v1.0-submission`; its commit hash goes on the title slide of the deck (kick-off, "Submission deadline"). To create the tag on the final commit of `main`:
+
+```bash
+git tag -a v1.0-submission -m "Team 39 · Underwater drones · submission"
+git push origin v1.0-submission
+git rev-parse v1.0-submission^{commit}     # the commit hash for the deck
+```
+
 ## Use of generative AI
 
-A generative-AI assistant (Claude, Anthropic) was used to draft code adapted from the course notebooks, to propose the first labels of the hand-labelled samples and to draft the technical appendix. Every label was reviewed and corrected by the team, and every number comes from the code run on TIP.
+A generative-AI assistant (Claude, Anthropic) was used to draft code adapted from the course notebooks, to propose the first labels of the hand-labelled samples, to draft the technical appendix and to review the repository. Every label was reviewed and corrected by the team, and every number comes from the code run on TIP.

@@ -9,3 +9,4 @@ scikit-learn==1.7.1
 sentence-transformers==6.3.0
 scipy            # Step 2: Lotka regression (notebook 11 §3)
 cleanco          # Step 2: legal forms of applicant names (notebook 11 §2.2)
+pytest==9.2.0    # tests/ (unit tests of the indicators); not needed to run the notebooks
