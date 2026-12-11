@@ -93,3 +93,21 @@ def applicant_families_query(db, like_patterns, year_min, year_max, ipr="PI"):
                 TLS201_APPLN.earliest_filing_year.between(year_min, year_max))
         .distinct()
     )
+
+
+def first_word_counts_query(db, words):
+    """[OURS] for each word of `words`, how many PATSTAT standardised names (psn_id) of non-individual persons start
+    with it, in all of PATSTAT: the measure of how GENERIC a word is (src.landscape_step2.brand_key). SHANGHAI or
+    UNIVERSITY start a great many names, SONY or SAIPEM only the names of one organisation. The first word is the
+    leading run of letters and digits of the upper-cased name, as the cleaning of 11 §2.2 splits words on punctuation.
+    REGEXP_EXTRACT is BigQuery SQL (the PATSTAT database of TIP)."""
+    first = func.regexp_extract(func.upper(TLS206_PERSON.psn_name), r"^([A-Z0-9]+)")
+    names = (db.query(first.label("word"), TLS206_PERSON.psn_id)
+             .filter(func.coalesce(TLS206_PERSON.psn_sector, "") != "INDIVIDUAL")
+             .distinct()
+             .subquery())                                 # a subquery, so the outer GROUP BY is on a plain column
+    return (
+        db.query(names.c.word, func.count().label("names"))
+        .filter(names.c.word.in_(list(words)))
+        .group_by(names.c.word)
+    )

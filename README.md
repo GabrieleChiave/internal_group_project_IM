@@ -45,7 +45,8 @@ Each step is a notebook in `notebooks/` that reads its parameters from `config/s
 │   ├── step0.yaml … step6.yaml         parameters of each step, every choice with its reason
 │   ├── validation_labels.csv           hand labels of 100 random families (Step 0)
 │   ├── b63g8001_alone_labels.csv       hand labels of 50 applications added by B63G 8/001 alone (Step 0)
-│   └── applicant_aliases.csv           hand-written applicant aliases (Step 2)
+│   ├── step2_owners.csv                who owns whom, with sources (Step 2, names)
+│   └── step2_names_checked_by_hand.csv names merged by hand in the first version (Step 2, reference of 3.1)
 ├── src/                      SQL queries run on TIP and the indicators, as functions (see the table above)
 ├── notebooks/                one notebook per step, run on TIP with all outputs
 ├── tests/                    unit tests of the indicators (no PATSTAT connection needed)

@@ -64,27 +64,10 @@ def applicant_type(psn_sector):
     return "unknown"
 
 
-def apply_name_rules(name, rules, level="group"):
-    """[OURS] 11 §2: "look at the top of your list by hand: in the end, you decide what one applicant is".
-    Rules (config/step2.yaml) are regular expressions on the cleaned name: first the "entity" rules (spellings of the
-    same organisation), then, if level == "group", the "group" rules (who controls the patents). Within a level, the
-    first rule that matches wins; "\\1" in the new name copies a group of the pattern."""
-    for current in ("entity", "group"):
-        if current == "group" and level != "group":
-            break
-        for rule in rules:
-            if rule["level"] != current:
-                continue
-            match = re.search(rule["pattern"], name)
-            if match:
-                name = match.expand(rule["name"])
-                break
-    return name
-
-
-def consolidated_names(psn_names, method, rules=(), level="group", aliases=None):
+def consolidated_names(psn_names, method, table=None):
     """[COURSE 11 §2.3, adapted: the method is a parameter instead of the global NAME_METHOD]
-    Dictionary {PATSTAT name: consolidated name}. [OURS] then the rules and the manual aliases."""
+    Dictionary {PATSTAT name: consolidated name}. [OURS] table: {PATSTAT name: applicant} made by `harmonise` (3.2) and
+    saved by notebook 02 in outputs/tables/step2_applicant_names.csv; a name missing from it keeps its cleaned name."""
     names = sorted(set(psn_names))
     if method == "dictionary":
         out = {n: clean_with_dictionary(n) for n in names}
@@ -95,24 +78,136 @@ def consolidated_names(psn_names, method, rules=(), level="group", aliases=None)
     # [OURS] a name written only in Chinese, Japanese or Korean characters, or only of legal-form words, is cleaned to
     # "": without this line all those names would become ONE applicant (in our sector: 46 families)
     out = {n: c if c else str(n).strip().upper() for n, c in out.items()}
-    out = {n: apply_name_rules(c, rules, level) for n, c in out.items()}           # [OURS]
-    aliases = aliases or {}
-    return {n: aliases.get(c, c) for n, c in out.items()}                           # [OURS]
+    table = table or {}
+    return {n: table.get(n, c) for n, c in out.items()}                             # [OURS]
 
 
-def load_aliases(path):
-    "[OURS] manual aliases (config/applicant_aliases.csv): {name after the rules: applicant}."
+# -----------------------------------------------------------------------------------------------------
+# [OURS] 1b. Harmonisation without hand-written spelling rules (3.1-3.2)
+# 11 §2.4 asks for a method that puts the names of one organisation together and keeps different organisations
+# apart, measured on a gold standard. Ours has three parts, in this order:
+#   1. ownership: a name that contains the name of a firm owned by another one (WASS -> Fincantieri) goes to the owner.
+#      Who owns whom cannot be read from the names: these are facts, each with its source (config/step2_owners.csv);
+#   2. brand key: the first word of the cleaned name, plus the next words while the word is GENERIC, i.e. it starts
+#      many names in all of PATSTAT (SHANGHAI, CHINA, UNIVERSITY...). SONY PICTURES and SONY EUROPE share the key SONY;
+#      HARBIN ENGINEERING UNIVERSITY and HARBIN INSTITUTE OF TECHNOLOGY do not (HARBIN starts thousands of names);
+#   3. containment: a name that contains the whole name of another applicant (QINGDAO INNOVATION DEVELOPMENT CENTER
+#      OF HARBIN ENGINEERING UNIVERSITY) joins it, unless the next word is OF / AND / FOR (TIANJIN UNIVERSITY OF
+#      TECHNOLOGY is not TIANJIN UNIVERSITY).
+# The one parameter (how many PATSTAT names make a word generic) is chosen on two hand-made references (3.1).
+# -----------------------------------------------------------------------------------------------------
+STOP_AFTER = {"OF", "AND", "FOR"}
+
+
+def clean_name(name):
+    "[OURS] method B of 11 §2.2 (cleanco), with the fallback of consolidated_names for names cleaned to \"\"."
+    c = clean_with_cleanco(name)
+    return c if c else str(name).strip().upper()
+
+
+def generic_words(first_word_counts, min_names):
+    "[OURS] the words that start at least `min_names` PATSTAT names (first_word_counts: Series word -> names)."
+    return set(first_word_counts.index[first_word_counts >= min_names])
+
+
+def brand_key(clean, generic, max_words=3):
+    """[OURS] the first word, plus the next ones while the word is generic (at most max_words words).
+    'SONY PICTURES ENTERTAINMENT' -> 'SONY'; 'HARBIN ENGINEERING UNIVERSITY' -> 'HARBIN ENGINEERING' if HARBIN is generic."""
+    words = clean.split()
+    key = []
+    for w in words[:max_words]:
+        key.append(w)
+        if w not in generic:
+            break
+    return " ".join(key) if key else clean
+
+
+def load_owners(path):
+    "[OURS] config/step2_owners.csv: phrase, match (word | start), unless, owner, relation, source; one row per name."
     try:
-        df = pd.read_csv(path)
+        df = pd.read_csv(path, keep_default_na=False)
     except FileNotFoundError:
-        return {}
-    return dict(zip(df["name"], df["applicant"])) if len(df) else {}
+        return []
+    return df.to_dict("records")
+
+
+def owner_of(clean, owners):
+    """[OURS] the owner of the first row of `owners` whose phrase is in the cleaned name, as whole words (match "word")
+    or at the start (match "start"), unless the name contains the words of `unless`; None if no row matches."""
+    padded = f" {clean} "
+    for o in owners:
+        if o.get("unless") and f" {o['unless']} " in padded:
+            continue
+        phrase = o["phrase"]
+        hit = (clean == phrase or clean.startswith(phrase + " ")) if o.get("match") == "start" else f" {phrase} " in padded
+        if hit:
+            return o["owner"]
+    return None
+
+
+def contained_name(clean, others):
+    """[OURS] the longest name of `others` (2 words or more, different from `clean`) contained in `clean` as whole words
+    and not followed by OF / AND / FOR; None if there is none."""
+    words = clean.split()
+    best = None
+    for i in range(len(words)):
+        for j in range(len(words), i + 1, -1):           # longest first; at least 2 words
+            if j - i < 2 or j - i == len(words):
+                continue
+            if j < len(words) and words[j] in STOP_AFTER:
+                continue
+            cand = " ".join(words[i:j])
+            if cand in others and (best is None or len(cand.split()) > len(best.split())):
+                best = cand
+                break
+    return best
+
+
+def harmonise(psn_names, generic, owners=(), max_words=3, contain=True, weights=None):
+    """[OURS] one applicant for every PATSTAT name (parts 1-3 above). weights: {PATSTAT name: families}, used only to
+    name each group: the cleaned name with most families (then the shortest, then alphabetical).
+    Returns a DataFrame psn_name, cleaned, owner, key, contains, applicant."""
+    names = pd.Series(sorted(set(psn_names)), dtype=object)
+    df = pd.DataFrame({"psn_name": names, "cleaned": names.map(clean_name)})
+    df["owner"] = df["cleaned"].map(lambda c: owner_of(c, owners))
+    df["key"] = df["cleaned"].map(lambda c: brand_key(c, generic, max_words))
+
+    free = sorted(set(df.loc[df["owner"].isna(), "cleaned"]))
+    df["root"] = df["key"].where(df["owner"].isna())       # the names without owner are grouped by key
+
+    # the name of each group
+    w = df["psn_name"].map(weights).fillna(1) if weights is not None else pd.Series(1, index=df.index)
+    sizes = df.assign(w=w).groupby(["root", "cleaned"])["w"].sum().reset_index()
+    sizes["len"] = sizes["cleaned"].str.len()
+    label = (sizes.sort_values(["root", "w", "len", "cleaned"], ascending=[True, False, True, True])
+                  .drop_duplicates("root").set_index("root")["cleaned"])
+    df["applicant"] = df["owner"]
+    free_rows = df["owner"].isna()
+    df.loc[free_rows, "applicant"] = df.loc[free_rows, "root"].map(label)
+
+    # containment: the name alone (not its key group) moves to the applicant of the name it contains
+    df["contains"] = None
+    if contain:
+        app_of = df.drop_duplicates("cleaned").set_index("cleaned")["applicant"]
+        multi = {c for c in df["cleaned"] if len(c.split()) >= 2}
+        inside = {c: contained_name(c, multi) for c in free}
+        inside = {c: b for c, b in inside.items() if b is not None}
+        df["contains"] = df["cleaned"].map(inside)
+        moved = free_rows & df["contains"].notna()
+        df.loc[moved, "applicant"] = df.loc[moved, "contains"].map(app_of)
+    return df.drop(columns="root")
+
+
+def naming_table(path):
+    "[OURS] {PATSTAT name: applicant} from the table saved by notebook 02 (outputs/tables/step2_applicant_names.csv)."
+    df = pd.read_csv(path, keep_default_na=False)
+    return dict(zip(df["psn_name"], df["applicant"]))
 
 
 NON_NATIONAL_OFFICES = {"WO", "EP", "EA", "AP", "OA", "GC"}      # PCT and regional offices: no country of the owner
 
 
-def prepare_applicants(raw, method, rules=(), level="group", aliases=None, country_fallback=True):
+def prepare_applicants(raw, method, table=None, country_fallback=True):
     """[COURSE 11 §2.3 prepare_applicants, adapted: naming as parameters; one type per applicant]
     From (unit_id, year, person) rows to one row per (unit_id, applicant) with type and country.
     [OURS] country_fallback: an applicant that has no country on any of its families (frequent at CN, JP, KR: 10 §7.2)
@@ -120,11 +215,11 @@ def prepare_applicants(raw, method, rules=(), level="group", aliases=None, count
     df = raw.copy()
 
     # 1. the consolidated name of each applicant
-    df["applicant"] = df["psn_name"].map(consolidated_names(df["psn_name"], method, rules, level, aliases))
+    df["applicant"] = df["psn_name"].map(consolidated_names(df["psn_name"], method, table))
 
     # 2. the type of applicant
     df["type"] = df["psn_sector"].map(applicant_type)
-    # [OURS] one type per applicant: the most frequent known type among its PATSTAT names. With the rules, one applicant
+    # [OURS] one type per applicant: the most frequent known type among its PATSTAT names. After 3.2, one applicant
     # groups several names, and some of them (often Chinese institutes) have an empty psn_sector ("unknown")
     known_type = df[df["type"] != "unknown"].drop_duplicates(["unit_id", "applicant", "type"])
     main_type = known_type.groupby("applicant")["type"].agg(lambda t: t.value_counts().index[0])
@@ -150,41 +245,43 @@ def prepare_applicants(raw, method, rules=(), level="group", aliases=None, count
     return df[["unit_id", "year", "applicant", "type", "ctry", "ctry_source"]].drop_duplicates(["unit_id", "applicant"])
 
 
-def first_patent_ever(raw, first_patents, method, rules=(), level="group", aliases=None):
+def first_patent_ever(raw, first_patents, method, table=None):
     """[COURSE 11 §5.0 cell after the queries, adapted: naming as parameters]
     First patent ever of each consolidated applicant: the earliest among the PATSTAT names it groups."""
     psn = raw[["psn_id", "psn_name"]].drop_duplicates().merge(first_patents, on="psn_id")
-    psn["applicant"] = psn["psn_name"].map(consolidated_names(psn["psn_name"], method, rules, level, aliases))
+    psn["applicant"] = psn["psn_name"].map(consolidated_names(psn["psn_name"], method, table))
     return psn.groupby("applicant")["first_patent_year"].min()
 
 
-def rule_check(raw, method, rules):
-    """[OURS] for every rule, the PATSTAT names it catches (on the cleaned names) and their families: a name that does
-    not belong to the organisation means that the pattern is too broad."""
-    clean = {n: consolidated_names([n], method)[n] for n in raw["psn_name"].dropna().unique()}
-    names = pd.DataFrame({"psn_name": list(clean), "clean": list(clean.values())})
-    names["entity"] = names["clean"].map(lambda n: apply_name_rules(n, rules, level="entity"))   # group rules act on these
+def name_mapping(names_table, raw):
+    """[OURS] every PATSTAT name whose applicant differs from its cleaned name, with the part of 3.2 that moved it
+    (ownership, brand key or containment) and its families: the table to read all the merges by hand."""
     fams = raw.groupby("psn_name")["unit_id"].nunique()
+    out = names_table[names_table["applicant"] != names_table["cleaned"]].copy()
+    out["by"] = np.where(out["owner"].notna() & (out["owner"] != ""), "ownership", "brand key or containment")
+    out["families"] = out["psn_name"].map(fams).fillna(0).astype(int)
+    return out.sort_values(["applicant", "families"], ascending=[True, False]).reset_index(drop=True)
+
+
+def name_disagreements(names_table, reference, raw, top=40):
+    """[OURS] the largest merges on which the algorithm and a reference grouping disagree: pairs of cleaned names put
+    together by one and kept apart by the other, by families. reference: {PATSTAT name: group}."""
+    fams = raw.groupby("psn_name")["unit_id"].nunique()
+    t = names_table.assign(ref=names_table["psn_name"].map(reference).fillna(names_table["cleaned"]),
+                           families=names_table["psn_name"].map(fams).fillna(0))
     rows = []
-    for rule in rules:
-        col = "clean" if rule["level"] == "entity" else "entity"
-        hit = names[names[col].map(lambda n: bool(re.search(rule["pattern"], n)))]
-        rows.append({"level": rule["level"], "merged into": rule["name"], "PATSTAT names": len(hit),
-                     "families": int(raw.loc[raw["psn_name"].isin(hit["psn_name"]), "unit_id"].nunique()),
-                     "names caught": "; ".join(hit["clean"].drop_duplicates().head(6)), "reason": rule.get("note", "")})
-    return pd.DataFrame(rows), fams
-
-
-def name_mapping(raw, method, rules, aliases=None):
-    """[OURS] every PATSTAT name whose applicant is changed by a rule or an alias: cleaned name, entity, group and
-    families. Saved by the notebook as a table, to read all the merges (3.4 shows only examples)."""
-    names = pd.Series(raw["psn_name"].dropna().unique())
-    out = pd.DataFrame({"psn_name": names, "cleaned": names.map(lambda n: consolidated_names([n], method)[n])})
-    out["entity"] = names.map(lambda n: consolidated_names([n], method, rules, "entity", aliases)[n])
-    out["group"] = names.map(lambda n: consolidated_names([n], method, rules, "group", aliases)[n])
-    out["families"] = out["psn_name"].map(raw.groupby("psn_name")["unit_id"].nunique())
-    changed = (out["entity"] != out["cleaned"]) | (out["group"] != out["cleaned"])
-    return out[changed].sort_values(["group", "families"], ascending=[True, False]).reset_index(drop=True)
+    by_app = t.groupby("applicant")["ref"].nunique()
+    by_ref = t.groupby("ref")["applicant"].nunique()
+    for app in by_app[by_app > 1].index:                  # the algorithm merges what the reference keeps apart
+        g = t[t["applicant"] == app].groupby("ref")["families"].sum().sort_values(ascending=False)
+        rows.append({"kind": "merged by the algorithm only", "group": app, "families": int(g.sum()),
+                     "the other side": "; ".join(f"{k} ({int(v)})" for k, v in g.head(6).items())})
+    for ref in by_ref[by_ref > 1].index:                  # the reference merges what the algorithm keeps apart
+        g = t[t["ref"] == ref].groupby("applicant")["families"].sum().sort_values(ascending=False)
+        rows.append({"kind": "merged by the reference only", "group": ref, "families": int(g.sum()),
+                     "the other side": "; ".join(f"{k} ({int(v)})" for k, v in g.head(6).items())})
+    out = pd.DataFrame(rows, columns=["kind", "group", "families", "the other side"])
+    return out.sort_values("families", ascending=False).head(top).reset_index(drop=True)
 
 
 def alias_candidates(names, min_similarity=0.8):

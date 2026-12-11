@@ -1,0 +1,63 @@
+phrase,match,unless,owner,relation,source
+FINCANTIERI,word,,FINCANTIERI (WITH WASS),the client itself,https://www.fincantieri.com/en/media/press-releases/2025/fincantieri-completes-the-acquisition-of-leonardos-uas-underwater-business
+WASS,start,,FINCANTIERI (WITH WASS),"WASS (Whitehead Alenia Sistemi Subacquei, later Leonardo UAS) bought by Fincantieri, closed 14 Jan 2025",https://www.fincantieri.com/en/media/press-releases/2025/fincantieri-completes-the-acquisition-of-leonardos-uas-underwater-business
+WHITEHEAD SISTEMI SUBACQUEI,word,,FINCANTIERI (WITH WASS),"the WASS business under an earlier name, bought by Fincantieri in Jan 2025",https://www.leonardo.com/en/press-release-detail/-/detail/14-01-2025-leonardo-completed-the-sale-of-its-underwater-business-to-fincantieri
+WHITEHEAD ALENIA,word,,FINCANTIERI (WITH WASS),"the WASS business under an earlier name, bought by Fincantieri in Jan 2025",https://www.leonardo.com/en/press-release-detail/-/detail/14-01-2025-leonardo-completed-the-sale-of-its-underwater-business-to-fincantieri
+IDS INGEGNERIA DEI SISTEMI,word,,FINCANTIERI (WITH WASS),subsidiary of Fincantieri,https://www.fincantieri.com/en/group/subsidiaries-and-associates/ids
+REMAZEL,word,,FINCANTIERI (WITH WASS),"100% bought by Fincantieri, 2024",https://www.fincantieri.com/en/media/press-releases/2024/fincantieri-completes-the-acquisition-of-100-of-remazel/
+LEONARDO,start,,LEONARDO,the group itself,https://www.leonardo.com/en/press-release-detail/-/detail/finmeccanica-shareholders-meeting-approves-the-change-of-the-company-s-name-and-the-2015-financial-statements
+FINMECCANICA,start,,LEONARDO,"Finmeccanica renamed Leonardo (2016-2017)",https://www.leonardo.com/en/press-release-detail/-/detail/finmeccanica-shareholders-meeting-approves-the-change-of-the-company-s-name-and-the-2015-financial-statements
+SELEX,start,,LEONARDO,Selex ES merged into Leonardo (2016),https://en.wikipedia.org/wiki/Leonardo_(company)
+OTO MELARA,start,,LEONARDO,Oto Melara merged into Leonardo (2016),https://en.wikipedia.org/wiki/Leonardo_(company)
+THYSSENKRUPP,start,,THYSSENKRUPP (TKMS ATLAS ELEKTRONIK),the group itself (TKMS listed separately since Oct 2025),https://www.thyssenkrupp.com/en/newsroom/press-releases/thyssenkrupp-to-buy-up-minority-shares-in-atlas-elektronik-group-1618.html
+THYSSEN KRUPP,start,,THYSSENKRUPP (TKMS ATLAS ELEKTRONIK),the group itself,https://www.thyssenkrupp.com/en/newsroom/press-releases/thyssenkrupp-to-buy-up-minority-shares-in-atlas-elektronik-group-1618.html
+ATLAS ELEKTRONIK,start,,THYSSENKRUPP (TKMS ATLAS ELEKTRONIK),"100% owned by thyssenkrupp Marine Systems since 2017 (Airbus stake bought)",https://www.thyssenkrupp.com/en/newsroom/press-releases/thyssenkrupp-to-buy-up-minority-shares-in-atlas-elektronik-group-1618.html
+HOWALDTSWERKE,start,,THYSSENKRUPP (TKMS ATLAS ELEKTRONIK),HDW is the Kiel shipyard of thyssenkrupp Marine Systems,https://en.wikipedia.org/wiki/Howaldtswerke-Deutsche_Werft
+HANWHA,start,,HANWHA,the group itself,https://www.hanwha.com/en/news_and_media/press_release/hanwha-announces-hanwha-ocean-launch-signaling-new-era-of-shipbuilding-and-marine-energy-solutions.html
+DAEWOO SHIPBUILDING,start,,HANWHA,"DSME bought by Hanwha and renamed Hanwha Ocean, May 2023",https://www.navalnews.com/naval-news/2023/04/south-koreas-dsme-officially-rebranded-hanwha-ocean/
+HD HYUNDAI,start,,HD HYUNDAI,the group itself,https://www.kedglobal.com/shipping-shipbuilding/newsView/ked202202240017
+HYUNDAI HEAVY,start,,HD HYUNDAI,"Hyundai Heavy Industries (group renamed HD Hyundai, 2022)",https://www.kedglobal.com/shipping-shipbuilding/newsView/ked202202240017
+KOREA SHIPBUILDING,start,,HD HYUNDAI,"Korea Shipbuilding & Offshore Engineering, shipbuilding holding of HD Hyundai",https://en.wikipedia.org/wiki/HD_Hyundai
+CHINA STATE SHIPBUILDING,word,UNIVERSITY,CSSC (CHINA STATE SHIPBUILDING CORP),the group itself,https://www.maritime-executive.com/article/csic-cssc-re-merger-completed
+CSSC,word,UNIVERSITY,CSSC (CHINA STATE SHIPBUILDING CORP),the group itself,https://www.maritime-executive.com/article/csic-cssc-re-merger-completed
+CSIC,word,UNIVERSITY,CSSC (CHINA STATE SHIPBUILDING CORP),"China Shipbuilding Industry Corp, merged with CSSC in 2019",https://www.maritime-executive.com/article/csic-cssc-re-merger-completed
+CHINA SHIPBUILDING,word,UNIVERSITY,CSSC (CHINA STATE SHIPBUILDING CORP),"CSIC (China Shipbuilding Industry) and the merged China State Shipbuilding group, 2019",https://www.maritime-executive.com/article/csic-cssc-re-merger-completed
+CHINA SHIP SCIENTIFIC RESEARCH,word,,CSSC (CHINA STATE SHIPBUILDING CORP),CSSRC (Wuxi) is the 702nd institute of CSIC/CSSC,https://www.globalsecurity.org/military/world/china/702-institute.htm
+CHINA SHIP SCIENCE RESEARCH,word,,CSSC (CHINA STATE SHIPBUILDING CORP),CSSRC (Wuxi) is the 702nd institute of CSIC/CSSC,https://www.globalsecurity.org/military/world/china/702-institute.htm
+CHINA SHIP DEVELOPMENT AND DESIGN,word,,CSSC (CHINA STATE SHIPBUILDING CORP),CSDDC (Wuhan) is the 701st institute of CSIC/CSSC,https://en.wikipedia.org/wiki/China_Shipbuilding_Industry_Corporation
+YICHANG TESTING TECHNOLOGY,word,,CSSC (CHINA STATE SHIPBUILDING CORP),the 710th institute of CSSC under its own name,https://opensanctions.org/entities/trade-csl-1f2e131de7c7e35dbaa864bbb4eb9c3dc51bf1e3bba041847bbcc976
+YICHANG INSTITUTE OF TESTING TECHNOLOGY,word,,CSSC (CHINA STATE SHIPBUILDING CORP),the 710th institute of CSSC under its own name,https://opensanctions.org/entities/trade-csl-1f2e131de7c7e35dbaa864bbb4eb9c3dc51bf1e3bba041847bbcc976
+YICHANG TEST TECHNOLOGY,word,,CSSC (CHINA STATE SHIPBUILDING CORP),the 710th institute of CSSC under its own name,https://opensanctions.org/entities/trade-csl-1f2e131de7c7e35dbaa864bbb4eb9c3dc51bf1e3bba041847bbcc976
+XI AN PRECISION MACHINERY RESEARCH,word,,CSSC (CHINA STATE SHIPBUILDING CORP),the 705th institute of CSIC/CSSC,https://en.wikipedia.org/wiki/China_Shipbuilding_Industry_Corporation
+HANGZHOU APPLIED ACOUSTICS,word,,CSSC (CHINA STATE SHIPBUILDING CORP),the 715th institute of CSIC/CSSC,https://en.wikipedia.org/wiki/China_Shipbuilding_Industry_Corporation
+SHANGHAI MARINE ELECTRONIC EQUIPMENT RESEARCH,word,,CSSC (CHINA STATE SHIPBUILDING CORP),the 726th institute of CSIC/CSSC,https://en.wikipedia.org/wiki/China_Shipbuilding_Industry_Corporation
+JIANGNAN SHIPYARD,start,,CSSC (CHINA STATE SHIPBUILDING CORP),shipyard of CSSC,https://en.wikipedia.org/wiki/China_State_Shipbuilding_Corporation
+HUDONG ZHONGHUA,start,,CSSC (CHINA STATE SHIPBUILDING CORP),shipyard of CSSC,https://en.wikipedia.org/wiki/China_State_Shipbuilding_Corporation
+WUCHANG SHIPBUILDING,start,,CSSC (CHINA STATE SHIPBUILDING CORP),shipyard of CSIC/CSSC,https://en.wikipedia.org/wiki/China_Shipbuilding_Industry_Corporation
+CHINESE ACADEMY OF SCIENCES,word,,CHINESE ACADEMY OF SCIENCES,the institutes of CAS,https://en.wikipedia.org/wiki/Chinese_Academy_of_Sciences
+SHENYANG INSTITUTE OF AUTOMATION,word,,CHINESE ACADEMY OF SCIENCES,an institute of CAS,https://en.wikipedia.org/wiki/Shenyang_Institute_of_Automation
+SHENYANG INST OF AUTOMATION,word,,CHINESE ACADEMY OF SCIENCES,an institute of CAS,https://en.wikipedia.org/wiki/Shenyang_Institute_of_Automation
+CNOOC,word,,CNOOC (CHINA NATIONAL OFFSHORE OIL CORP),the group itself,https://en.wikipedia.org/wiki/CNOOC
+CHINA NATIONAL OFFSHORE OIL,word,,CNOOC (CHINA NATIONAL OFFSHORE OIL CORP),the group itself and its branches,https://en.wikipedia.org/wiki/CNOOC
+OFFSHORE OIL ENGINEERING,start,,CNOOC (CHINA NATIONAL OFFSHORE OIL CORP),"Offshore Oil Engineering (COOEC), listed subsidiary of CNOOC",https://www.business-humanrights.org/de/unternehmen/offshore-oil-engineering-part-of-cnooc/
+STATE GRID,word,,STATE GRID CORPORATION OF CHINA,the group and its provincial companies,https://en.wikipedia.org/wiki/State_Grid_Corporation_of_China
+SGCC,start,,STATE GRID CORPORATION OF CHINA,the group itself,https://en.wikipedia.org/wiki/State_Grid_Corporation_of_China
+CHINA THREE GORGES,start,UNIVERSITY,CHINA THREE GORGES CORP,"the group itself (not China Three Gorges University)",https://en.wikipedia.org/wiki/China_Three_Gorges_Corporation
+CHINA YANGTZE POWER,start,,CHINA THREE GORGES CORP,controlled by China Three Gorges Corp,https://en.wikipedia.org/wiki/China_Yangtze_Power
+SAUDI ARABIAN OIL,start,,SAUDI ARAMCO,Saudi Arabian Oil Co is Saudi Aramco,https://americas.aramco.com/en/about-us/our-parent-company-and-affiliates
+ARAMCO,start,,SAUDI ARAMCO,"Aramco Services, Aramco Americas: US subsidiaries of Saudi Aramco",https://americas.aramco.com/en/about-us/our-parent-company-and-affiliates
+CRRC,word,,CRRC (WITH SMD),"CRRC group; its Zhuzhou Times Electric bought Soil Machine Dynamics (UK ROV maker) in 2015",https://www.offshore-energy.biz/?p=233929
+SOIL MACHINE DYNAMICS,start,,CRRC (WITH SMD),"bought by Zhuzhou CSR (now CRRC) Times Electric, 2015",https://www.offshore-energy.biz/?p=233929
+NAVAL GROUP,start,,NAVAL GROUP,the group itself,https://en.wikipedia.org/wiki/Naval_Group
+DCNS,start,,NAVAL GROUP,"DCNS renamed Naval Group, June 2017",https://offshore-energy.biz/2017/06/28/dcns-rebrands-to-naval-group
+DIRECTION DES CONSTRUCTIONS NAVALES,start,,NAVAL GROUP,former name of DCNS / Naval Group,https://en.wikipedia.org/wiki/Naval_Group
+EXAIL,start,,EXAIL (ECA IXBLUE),the group itself,https://www.exail.com/eca-group-and-ixblue-join-forces-and-become-exail/
+IXBLUE,start,,EXAIL (ECA IXBLUE),"iXblue merged with ECA Group into Exail, 2022",https://www.exail.com/eca-group-and-ixblue-join-forces-and-become-exail/
+ECA,start,,EXAIL (ECA IXBLUE),"ECA Group merged with iXblue into Exail, 2022",https://www.exail.com/eca-group-and-ixblue-join-forces-and-become-exail/
+KOREA OCEAN RESEARCH AND DEVELOPMENT INSTITUTE,start,,KOREA INSTITUTE OF OCEAN SCIENCE TECHNOLOGY,"KORDI renamed KIOST, 2012",https://en.wikipedia.org/wiki/Korea_Institute_of_Ocean_Science_and_Technology
+KOREA INSTITUTE OF OCEAN SCIENCE,start,,KOREA INSTITUTE OF OCEAN SCIENCE TECHNOLOGY,the institute itself,https://en.wikipedia.org/wiki/Korea_Institute_of_Ocean_Science_and_Technology
+DEEPINFAR,word,,DEEPINFAR OCEAN TECHNOLOGY,the firm itself,https://trademarks.justia.com/owners/deepinfar-ocean-technology-inc-4999721
+DEEPFAR OCEAN,word,,DEEPINFAR OCEAN TECHNOLOGY,"Tianjin Deepfar Ocean Technology, now Deepinfar (new English name)",https://trademarks.justia.com/owners/tianjin-deepfar-ocean-technology-co-ltd-3790500
+SECRETARY OF THE NAVY,word,,US NAVY,the US government files Navy inventions as 'represented by the Secretary of the Navy',https://en.wikipedia.org/wiki/United_States_Secretary_of_the_Navy
+SEC OF THE NAVY,word,,US NAVY,abbreviation of the same,https://en.wikipedia.org/wiki/United_States_Secretary_of_the_Navy
+DEPARTMENT OF THE NAVY,word,,US NAVY,the same department,https://en.wikipedia.org/wiki/United_States_Department_of_the_Navy
