@@ -163,14 +163,18 @@ def contained_name(clean, others):
     return best
 
 
-def harmonise(psn_names, generic, owners=(), max_words=3, contain=True, weights=None):
+def harmonise(psn_names, generic, owners=(), max_words=3, contain=True, weights=None, individuals=()):
     """[OURS] one applicant for every PATSTAT name (parts 1-3 above). weights: {PATSTAT name: families}, used only to
-    name each group: the cleaned name with most families (then the shortest, then alphabetical).
+    name each group: the cleaned name with most families (then the shortest, then alphabetical). individuals: the
+    PATSTAT names of persons (psn_sector INDIVIDUAL): they keep their cleaned name, because a surname is not a brand
+    (WANG WEI and WANG LEI are two people).
     Returns a DataFrame psn_name, cleaned, owner, key, contains, applicant."""
     names = pd.Series(sorted(set(psn_names)), dtype=object)
     df = pd.DataFrame({"psn_name": names, "cleaned": names.map(clean_name)})
     df["owner"] = df["cleaned"].map(lambda c: owner_of(c, owners))
     df["key"] = df["cleaned"].map(lambda c: brand_key(c, generic, max_words))
+    person = df["psn_name"].isin(set(individuals))
+    df.loc[person, "key"] = df.loc[person, "cleaned"]
 
     free = sorted(set(df.loc[df["owner"].isna(), "cleaned"]))
     df["root"] = df["key"].where(df["owner"].isna())       # the names without owner are grouped by key
@@ -190,7 +194,8 @@ def harmonise(psn_names, generic, owners=(), max_words=3, contain=True, weights=
     if contain:
         app_of = df.drop_duplicates("cleaned").set_index("cleaned")["applicant"]
         multi = {c for c in df["cleaned"] if len(c.split()) >= 2}
-        inside = {c: contained_name(c, multi) for c in free}
+        persons = set(df.loc[person, "cleaned"])
+        inside = {c: contained_name(c, multi - persons) for c in free if c not in persons}
         inside = {c: b for c, b in inside.items() if b is not None}
         df["contains"] = df["cleaned"].map(inside)
         moved = free_rows & df["contains"].notna()

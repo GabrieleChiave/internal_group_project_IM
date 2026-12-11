@@ -345,3 +345,8 @@ def test_harmonise():
     # the gold standard of 11 §2.4 is scored on the same function
     gold = pd.Series([1, 1, 2, 3, 2, 4, 5, 6, 6])
     assert L.precision_recall_f1(gold, t.reindex(names).to_numpy())["F1"] == 1.0
+
+
+def test_harmonise_individuals():
+    t = L.harmonise(["WANG WEI", "WANG LEI", "WANGSU TECH"], set(), individuals={"WANG WEI", "WANG LEI"})
+    assert t["applicant"].nunique() == 3                                     # a surname is not a brand
