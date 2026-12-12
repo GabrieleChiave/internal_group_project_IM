@@ -67,7 +67,7 @@ All the choices are in `config/step0.yaml` (kick-off: *"Config, not hard-coding"
 | Time: earliest priority year | family year = min `earliest_filing_year` of its applications | 02 §3 |
 | Window | families with year in 1990–2025 | 02 §6.1 (`having`) |
 | Truncation | last complete year = 2025 − 3 = 2022; 2023–2025 shaded in the figures, not read as a decline | 02 §1, §6.3 |
-| Applicants | harmonised in Step 2 (PSN/HAN + own rules), where they are downloaded | 11 §2, 10 §7 |
+| Applicants | harmonised in Step 2 (cleanco + brand key, containment and ownership facts; tested on the gold standard), where they are downloaded | 11 §2, 10 §7 |
 
 Each family keeps the flags of the blocks that found it (a family is found by a block if any of its applications is) and a `source` label: *classes and keywords*, *classes only*, *keywords only*.
 

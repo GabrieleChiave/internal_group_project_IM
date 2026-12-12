@@ -299,3 +299,102 @@ def test_fto_holders():
     n, holders = R.fto_holders(groups, members, fam_firm, family_year, ["B63G8"], ["PICK"], ["EP", "US"], 2003)
     # family 1 is the pick's, 2 is CN only, 4 is another group, 5 is too old: only family 3 (firm B)
     assert n == 1 and holders.to_dict() == {"B": 1}
+
+
+# ---- applicant names without hand-written spelling rules (src/landscape_step2.py, section 1b) ----
+GENERIC = {"HARBIN", "TIANJIN", "UNIVERSITY", "OF", "INSTITUTE", "QINGDAO", "CHINA"}
+OWNERS = [
+    {"phrase": "FINCANTIERI", "match": "word", "unless": "", "owner": "FINCANTIERI (WITH WASS)"},
+    {"phrase": "WASS", "match": "start", "unless": "", "owner": "FINCANTIERI (WITH WASS)"},
+    {"phrase": "CSIC", "match": "word", "unless": "UNIVERSITY", "owner": "CSSC"},
+]
+
+
+def test_brand_key():
+    assert L.brand_key("SONY PICTURES ENTERTAINMENT", GENERIC) == "SONY"
+    assert L.brand_key("HARBIN ENGINEERING UNIVERSITY", GENERIC) == "HARBIN ENGINEERING"
+    assert L.brand_key("HARBIN INSTITUTE OF TECHNOLOGY", GENERIC) == "HARBIN INSTITUTE OF TECHNOLOGY"
+    assert L.brand_key("HARBIN INSTITUTE OF TECHNOLOGY", GENERIC, max_words=3) == "HARBIN INSTITUTE OF"
+    assert L.brand_key("CHINA", GENERIC) == "CHINA"
+
+
+def test_owner_of():
+    assert L.owner_of("WASS SUBMARINE SYSTEMS", OWNERS) == "FINCANTIERI (WITH WASS)"
+    assert L.owner_of("SWASS SYSTEMS", OWNERS) is None                       # whole words only
+    assert L.owner_of("NO 710 RESEARCH INSTITUTE OF CSIC", OWNERS) == "CSSC"
+    assert L.owner_of("HARBIN ENGINEERING UNIVERSITY CSIC LAB", OWNERS) is None   # "unless"
+    assert L.owner_of("ACME WASS", OWNERS) is None                           # "start": only at the start
+
+
+def test_contained_name():
+    others = {"HARBIN ENGINEERING UNIVERSITY", "TIANJIN UNIVERSITY"}
+    assert L.contained_name("QINGDAO CENTER OF HARBIN ENGINEERING UNIVERSITY", others) == "HARBIN ENGINEERING UNIVERSITY"
+    assert L.contained_name("TIANJIN UNIVERSITY OF TECHNOLOGY", others) is None    # followed by OF
+    assert L.contained_name("TIANJIN UNIVERSITY", others) is None                  # not the name itself
+
+
+def test_harmonise():
+    names = ["SONY CORP", "SONY EUROPE GMBH", "HARBIN ENGINEERING UNIVERSITY", "HARBIN INSTITUTE OF TECHNOLOGY",
+             "QINGDAO CENTER OF HARBIN ENGINEERING UNIVERSITY", "TIANJIN UNIVERSITY", "TIANJIN UNIVERSITY OF TECHNOLOGY",
+             "WASS SUBMARINE SYSTEMS SRL", "FINCANTIERI SPA"]
+    t = L.harmonise(names, GENERIC, OWNERS, weights={"SONY CORP": 5, "SONY EUROPE GMBH": 1}).set_index("psn_name")["applicant"]
+    assert t["SONY CORP"] == t["SONY EUROPE GMBH"] == "SONY"                 # the name with most families
+    assert t["HARBIN ENGINEERING UNIVERSITY"] != t["HARBIN INSTITUTE OF TECHNOLOGY"]
+    assert t["QINGDAO CENTER OF HARBIN ENGINEERING UNIVERSITY"] == "HARBIN ENGINEERING UNIVERSITY"
+    assert t["TIANJIN UNIVERSITY"] != t["TIANJIN UNIVERSITY OF TECHNOLOGY"]
+    assert t["WASS SUBMARINE SYSTEMS SRL"] == t["FINCANTIERI SPA"] == "FINCANTIERI (WITH WASS)"
+    # the gold standard of 11 §2.4 is scored on the same function
+    gold = pd.Series([1, 1, 2, 3, 2, 4, 5, 6, 6])
+    assert L.precision_recall_f1(gold, t.reindex(names).to_numpy())["F1"] == 1.0
+
+
+def test_harmonise_individuals():
+    t = L.harmonise(["WANG WEI", "WANG LEI", "WANGSU TECH"], set(), individuals={"WANG WEI", "WANG LEI"})
+    assert t["applicant"].nunique() == 3                                     # a surname is not a brand
+
+
+def test_generic_words():
+    first = pd.Series({"SHANGHAI": 5000, "SONY": 900})
+    inner = pd.Series({"OCEAN": 12, "SONY": 1})
+    g = L.generic_words(first, 3000, inner, 5, places={"GUILIN"}, language={"OF"})
+    assert g == {"SHANGHAI", "OCEAN", "GUILIN", "OF"}
+    assert L.inner_word_counts(["A OCEAN B", "C OCEAN", "OCEAN D"])["OCEAN"] == 2      # not as first word
+
+
+def test_merged_pairs_and_precision():
+    t = pd.DataFrame({"cleaned": ["SONY", "SONY EUROPE", "SONY PICTURES", "WASS", "FINCANTIERI"],
+                      "owner": [None, None, None, "F", "F"], "applicant": ["SONY"] * 3 + ["F", "F"]})
+    pairs = L.merged_pairs(t)
+    assert len(pairs) == 3                                                 # owned names left out
+    labels = pd.DataFrame({"name_a": ["SONY", "SONY"], "name_b": ["SONY EUROPE", "SONY PICTURES"], "label": [1, 0]})
+    res, _ = L.precision_from_labels(pairs, labels)
+    assert res["labelled"] == 2 and res["to label"] == 1 and res["precision"] == 0.5
+    assert 0 < res["95% low"] < 0.5 < res["95% high"] < 1
+
+
+def test_cofiling_candidates():
+    links = pd.DataFrame({"unit_id": [1, 1, 2, 2, 3, 3, 4], "applicant": ["P", "S", "P", "S", "P", "S", "P"]})
+    c = L.cofiling_candidates(links, min_shared=3)
+    assert c.loc[0, "first"] == "P" and c.loc[0, "second"] == "S"
+    assert c.loc[0, "shared families"] == 3 and c.loc[0, "share of the smaller"] == 1.0
+    typed = links.assign(type=["firm", "individual"] * 3 + ["firm"])
+    assert L.cofiling_candidates(typed, min_shared=3).empty                  # inventors are not owners
+
+
+def test_harmonise_containment_followed_to_the_end():
+    # A contains B, B contains C: A ends with C (not with B); a group named after a moved name follows it
+    generic = {"SYSTEMS", "INFORMATION", "AND", "ELECTRONIC", "INTEGRATION"} | GENERIC
+    names = ["BAE SYSTEMS", "BAE SYSTEMS INFORMATION AND ELECTRONIC", "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS"]
+    t = L.harmonise(names, generic | {"BAE"}).set_index("psn_name")["applicant"]
+    assert set(t) == {"BAE SYSTEMS"}
+
+
+def test_sample_pairs_is_stable():
+    pairs = pd.DataFrame({"applicant": "X", "name_a": [f"A{i}" for i in range(50)], "name_b": [f"B{i}" for i in range(50)]})
+    s1 = L.sample_pairs(pairs, 10)
+    s2 = L.sample_pairs(pairs.drop(index=[i for i in range(50) if f"A{i}" not in set(s1["name_a"])][:5]), 10)
+    assert list(s1["name_a"]) == list(s2["name_a"])          # removing pairs outside the sample changes nothing
+
+
+def test_clean_name_full_width():
+    assert L.clean_name("株式会社ＦＵＬＬＤＥＰＴＨ") == L.clean_name("FULLDEPTH CO LTD") == "FULLDEPTH"

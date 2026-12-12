@@ -48,69 +48,40 @@ vehicle_type_codes:       # (6.1) indexing codes under B63G 8/001: the vehicle t
   B63G2008/008: docking stations for unmanned underwater vessels
 
 # -----------------------------------------------------------------------------------------------------
-# Applicant names (3.3-3.4) [OURS]. 11 §2: "whatever the method, look at the top of your list by hand: in the end,
-# you decide what one applicant is". Rules are regular expressions applied, in this order, to the name cleaned with
-# name_method (upper case, no legal forms). The first rule that matches renames the applicant; "\1" copies a group.
-#   level "entity": spellings of the same organisation              -> always applied
-#   level "group":  the organisation that controls the patents today -> applied if name_level is "group"
-# Cell 3.4 lists, for each rule, the PATSTAT names it catches: a name that does not belong there means the
-# pattern is too broad. Every rule must be checked there before the results are used.
+# Applicant names (3.1-3.3) [OURS]. 11 §2.4 asks for a method that groups the names of one organisation, measured on a
+# gold standard. Ours (src/landscape_step2.py, section 1b) has no hand-written spelling rules:
+#   1. ownership: who owns whom cannot be read from names. owners_file lists the names of firms owned by another group
+#      (WASS -> Fincantieri), with the source of each fact;
+#   2. brand key: the first word of the cleaned name, plus the next words while the word is generic: it starts at least
+#      `generic_min_names` names in all of PATSTAT, or appears inside at least `generic_min_inner` names of the sector,
+#      or is a Chinese city (GeoNames), or a word of the language (OF, AND, UNIVERSIDAD, NORTH... LANGUAGE_WORDS);
+#   3. containment: a name that contains the whole name of another applicant joins it (`name_containment`).
+# The two thresholds are chosen in 3.1 on two references: the gold standard of the course and our names checked by
+# hand (reference_names_file); 3.3 measures the precision on a sample of merged pairs labelled by hand.
 # -----------------------------------------------------------------------------------------------------
-name_level: group         # concentration and acquisitions are about who controls the patents (as the gold standard of 11 §2.4)
-
-name_rules:
-  # ---- entities: CSSC research institutes, written with the number or with their own name
-  - {level: entity, pattern: '^(?!.*UNIVERSITY).*\b(?:NO\s*)?(7\d\d)(?:TH|ST|ND|RD)?\s+(?:RESEARCH\s+)?INSTITUTE',
-     name: 'CSSC \1 INSTITUTE', note: 'numbered institutes of CSSC/CSIC (e.g. NO 710 RESEARCH INSTITUTE OF CSIC); universities excluded'}
-  - {level: entity, pattern: 'YICHANG (?:INSTITUTE OF )?TEST(?:ING)? TECHNOLOGY', name: 'CSSC 710 INSTITUTE', note: 'the 710 institute under its own name, three spellings (88 families missed by the first pattern)'}
-  - {level: entity, pattern: 'CHINA SHIP SCIENTIFIC RESEARCH', name: 'CSSC 702 INSTITUTE', note: 'CSSRC (Wuxi) is the 702 institute'}
-  - {level: entity, pattern: 'CHINA SHIP DEVELOPMENT AND DESIGN', name: 'CSSC 701 INSTITUTE', note: 'CSDDC (Wuhan) is the 701 institute'}
-  - {level: entity, pattern: 'XI ?AN PRECISION MACHINERY RESEARCH', name: 'CSSC 705 INSTITUTE', note: 'the 705 institute'}
-  - {level: entity, pattern: 'HANGZHOU APPLIED ACOUSTICS', name: 'CSSC 715 INSTITUTE', note: 'the 715 institute'}
-  - {level: entity, pattern: 'SHANGHAI MARINE ELECTRONIC EQUIPMENT RESEARCH', name: 'CSSC 726 INSTITUTE', note: 'the 726 institute'}
-  # ---- entities: firms and bodies written in several ways
-  - {level: entity, pattern: 'SECRETARY OF THE NAVY|^(?:THE )?(?:UNITED STATES|US|USA)\b.*\bNAVY\b', name: 'US NAVY', note: 'US Navy, also as "Secretary of the Navy"'}
-  - {level: entity, pattern: '^KAWASAKI (?:JUKOGYO|HEAVY)', name: 'KAWASAKI HEAVY INDUSTRIES', note: 'Japanese and English name'}
-  - {level: entity, pattern: '^MITSUBISHI (?:JUKOGYO|HEAVY)', name: 'MITSUBISHI HEAVY INDUSTRIES', note: 'Japanese and English name'}
-  - {level: entity, pattern: '^OCEANEERING', name: 'OCEANEERING INTERNATIONAL', note: 'with and without INTERNATIONAL'}
-  - {level: entity, pattern: '^DALIAN MARITIME UNIV', name: 'DALIAN MARITIME UNIVERSITY', note: 'abbreviated UNIV'}
-  - {level: entity, pattern: '^SAMSUNG HEAVY', name: 'SAMSUNG HEAVY INDUSTRIES', note: 'abbreviated IND'}
-  - {level: entity, pattern: '^SAAB\b', name: 'SAAB', note: 'SAAB, SAAB SEAEYE, SAAB DYNAMICS'}
-  - {level: entity, pattern: '^(?:NAVAL GROUP|DCNS|DIRECTION DES CONSTRUCTIONS NAVALES)', name: 'NAVAL GROUP', note: 'DCNS renamed Naval Group in 2017'}
-  - {level: entity, pattern: '^THALES\b', name: 'THALES', note: 'THALES, THALES UNDERWATER SYSTEMS'}
-  - {level: entity, pattern: '^(?:ECA\b|EXAIL|IXBLUE)', name: 'EXAIL (ECA IXBLUE)', note: 'ECA and iXblue merged into Exail in 2022'}
-  - {level: entity, pattern: '\bDEEP ?(?:IN)?FAR OCEAN', name: 'DEEPINFAR OCEAN TECHNOLOGY', note: 'Tianjin Deepinfar, two transliterations (DEEPFAR / DEEPINFAR); found in 3.3'}
-  - {level: entity, pattern: '^FIRST INSTITUTE OF OCEANOGRAPHY', name: 'FIRST INSTITUTE OF OCEANOGRAPHY MNR', note: 'with MNR or Ministry of Natural Resources written in full; found in 3.3'}
-  - {level: entity, pattern: '^KOREA (?:INSTITUTE OF OCEAN SCIENCE|OCEAN RESEARCH AND DEVELOPMENT INSTITUTE)', name: 'KOREA INSTITUTE OF OCEAN SCIENCE TECHNOLOGY', note: 'KORDI renamed KIOST in 2012; found in 3.3'}
-  - {level: entity, pattern: '^GUANGDONG INTELLIGENT UNMANNED SYSTEM RESEARCH INSTITUTE', name: 'GUANGDONG INTELLIGENT UNMANNED SYSTEM RESEARCH INSTITUTE', note: 'with and without NANSHA; found in 3.3'}
-  # ---- groups: who controls the patents today
-  - {level: group, pattern: '^(?:WASS|WHITEHEAD|FINCANTIERI|IDS INGEGNERIA|REMAZEL)', name: 'FINCANTIERI (WITH WASS)',
-     note: 'WASS (ex Whitehead Alenia, bought from Leonardo in Jan 2025), IDS, Remazel (2024). Before LEONARDO on purpose'}
-  - {level: group, pattern: '^(?:LEONARDO|FINMECCANICA|SELEX|OTO MELARA)', name: 'LEONARDO', note: 'Finmeccanica renamed Leonardo in 2017'}
-  - {level: group, pattern: '^(?:THYSSEN ?KRUPP|ATLAS ELEKTRONIK|HOWALDTSWERKE)', name: 'THYSSENKRUPP (TKMS ATLAS ELEKTRONIK)', note: 'TKMS controls Atlas Elektronik; also written THYSSEN KRUPP (49 families)'}
-  - {level: group, pattern: '^BAE SYSTEMS', name: 'BAE SYSTEMS', note: 'BAE Systems and BAE Systems Information and Electronic Systems Integration (US); found in 3.3'}
-  - {level: group, pattern: '^(?:DAEWOO SHIPBUILDING|HANWHA)', name: 'HANWHA', note: 'DSME became Hanwha Ocean in 2023'}
-  - {level: group, pattern: '^(?:HYUNDAI HEAVY|HD HYUNDAI|KOREA SHIPBUILDING)', name: 'HD HYUNDAI', note: 'HD Hyundai group'}
-  - {level: group, pattern: '^(?!.*UNIVERSITY).*\b(?:CSSC|CHINA STATE SHIPBUILDING|CHINA SHIPBUILDING (?:INDUSTRY|IND)|CSIC)\b|^CSSC \d+ INSTITUTE|^(?:JIANGNAN SHIPYARD|HUDONG ZHONGHUA|WUCHANG SHIPBUILDING)',
-     name: 'CSSC (CHINA STATE SHIPBUILDING CORP)', note: 'CSSC and CSIC merged in 2019; institutes and shipyards of the group; universities excluded'}
-  - {level: group, pattern: 'CHINESE ACADEMY OF SCIENCES|SHENYANG INSTITUTE OF AUTOMATION', name: 'CHINESE ACADEMY OF SCIENCES', note: 'the CAS institutes'}
-  - {level: group, pattern: '\bCNOOC\b|CHINA NATIONAL OFFSHORE OIL|^OFFSHORE OIL ENGINEERING', name: 'CNOOC (CHINA NATIONAL OFFSHORE OIL CORP)', note: 'CNOOC and its subsidiaries, with Offshore Oil Engineering (COOEC)'}
-  - {level: group, pattern: 'HARBIN ENGINEERING UNIV', name: 'HARBIN ENGINEERING UNIVERSITY', note: 'Qingdao, Yantai, Sanya institutes of the university'}
-  - {level: group, pattern: '^(?:METI OF )?JIANGSU UNIVERSITY OF SCIENCE AND TECHNOLOGY', name: 'JIANGSU UNIVERSITY OF SCIENCE AND TECHNOLOGY', note: 'its Marine Equipment and Technology Institute (METI); found in 3.3'}
-  - {level: group, pattern: '^DEEPINFAR\b', name: 'DEEPINFAR OCEAN TECHNOLOGY', note: 'Deepinfar (Tianjin) Underwater Intelligent Technology, of the same firm; found in 3.3'}
-  - {level: group, pattern: '\bSTATE GRID\b|^SGCC\b', name: 'STATE GRID CORPORATION OF CHINA', note: 'State Grid and its provincial companies (not China Southern Power Grid); found in 3.3'}
-  - {level: group, pattern: '^(?:CHINA THREE GORGES(?! UNIVERSITY)|CHINA YANGTZE POWER)', name: 'CHINA THREE GORGES CORP', note: 'CTG controls China Yangtze Power; not China Three Gorges University; found in 3.3'}
-  - {level: group, pattern: '^(?:SAUDI ARABIAN OIL|ARAMCO)', name: 'SAUDI ARAMCO', note: 'Saudi Arabian Oil Co and Aramco Services; found in 3.3'}
-  - {level: group, pattern: '\bCRRC\b', name: 'CRRC (WITH SMD)', note: 'Zhuzhou CRRC Times Electric owns Soil Machine Dynamics (UK ROV maker, bought 2015) through Shanghai CRRC SMD; found in 5.5'}
-  - {level: group, pattern: 'HARBIN INSTITUTE OF TECHNOLOGY', name: 'HARBIN INSTITUTE OF TECHNOLOGY', note: 'Weihai and Shenzhen campuses'}
-  - {level: group, pattern: 'NORTHWESTERN POLYTECHNICAL UNIV', name: 'NORTHWESTERN POLYTECHNICAL UNIVERSITY', note: 'Ningbo, Shenzhen institutes'}
-  - {level: group, pattern: '^(?!.*ZHEJIANG UNIVERSITY (?:OF|CITY COLLEGE)).*\bZHEJIANG UNIVERSITY\b', name: 'ZHEJIANG UNIVERSITY', note: 'not Zhejiang University of Technology / of Science and Technology / City College (now Hangzhou City University)'}
-  - {level: group, pattern: 'SHANGHAI JIAO ?TONG UNIV', name: 'SHANGHAI JIAO TONG UNIVERSITY', note: 'campuses and institutes'}
-  - {level: group, pattern: '^(?!.*TIANJIN UNIVERSITY OF).*\bTIANJIN UNIVERSITY\b', name: 'TIANJIN UNIVERSITY', note: 'not Tianjin University of Technology / of Science and Technology'}
-  - {level: group, pattern: 'OCEAN UNIVERSITY OF CHINA', name: 'OCEAN UNIVERSITY OF CHINA', note: 'campuses and institutes'}
-
-aliases_file: config/applicant_aliases.csv
-                          # (3.3) single merges found by hand that no rule covers: columns name, applicant, reason
+owners_file: config/step2_owners.csv
+                          # one row per name of an owned firm: phrase (whole words in the cleaned name), match ("word":
+                          # anywhere; "start": at the start), unless (words that exclude the row), owner, relation, source.
+                          # The rows "the group itself" give the parent's own names the same label as its subsidiaries
+generic_grid_names: [1000, 2000, 3000, 5000, 10000]
+                          # (3.1) values tried for generic_min_names (PATSTAT names that start with the word)
+generic_grid_inner: [3, 5, 10, 20]
+                          # (3.1) values tried for generic_min_inner (sector names that contain the word, not first)
+generic_min_names: auto   # (3.1) "auto": the pair of values with the highest mean F1 on the two references
+generic_min_inner: auto
+key_max_words: 10         # (3.2) a safety cap on the words of the brand key (UNITED STATES OF AMERICA AS REPRESENTED...)
+name_containment: true    # (3.2) "QINGDAO ... CENTER OF HARBIN ENGINEERING UNIVERSITY" joins HARBIN ENGINEERING UNIVERSITY
+reference_names_file: config/step2_names_checked_by_hand.csv
+                          # (3.1) the second reference: the 253 PATSTAT names that our first version merged with 43 rules
+                          # written by hand and checked name by name (8 Dec 2026); every other name is its own cleaned name.
+                          # It covers the large applicants only: it measures the recall well, the precision badly
+                          # (correct merges of small groups count as errors), hence the sample of name_pair_labels_file
+name_pair_sample: 100     # (3.3) pairs of names merged by the method, drawn at random (seed of config/step0.yaml)
+name_pair_labels_file: config/step2_name_pair_labels.csv
+                          # (3.3) hand labels of the sample: name_a, name_b, label (1 same organisation, 0 different), note
+cofiling_min_shared: 3    # (3.3) candidate ownership links: pairs of applicants with at least 3 families filed together
+applicant_names_file: outputs/tables/step2_applicant_names.csv
+                          # (3.2) PATSTAT name -> applicant, written by notebook 02 and read by notebooks 03, 04 and 06
 
 # -----------------------------------------------------------------------------------------------------
 # The client and its peers (5.2) [OURS]: regular expressions on the consolidated applicant names

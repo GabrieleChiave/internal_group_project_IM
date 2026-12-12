@@ -9,4 +9,5 @@ scikit-learn==1.7.1
 sentence-transformers==6.3.0
 scipy==1.16.0    # Step 2: Lotka regression (notebook 11 §3)
 cleanco==2.3     # Step 2: legal forms of applicant names (notebook 11 §2.2)
+geonamescache==3.0.2   # Step 2: Chinese cities (GeoNames), generic words of the applicant names
 pytest==9.2.0    # tests/ (unit tests of the indicators); not needed to run the notebooks
