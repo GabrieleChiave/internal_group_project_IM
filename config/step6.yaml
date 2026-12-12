@@ -41,7 +41,7 @@ top_subclasses: 12                  # subclasses shown in the RTA table: the lar
 min_client_families: 2              # a subclass is "known to the client" if its portfolio has at least this many families
 
 # Customer value (kick-off: "link patented technologies to product features and segments"): the main CPC groups of
-# the pick, linked by the team to its products (after the PROD run of 9 Dec 2026; sources in docs/appendix_step6.md).
+# the pick, linked by the team to its products (after the PROD runs of 9 and 12 Dec 2026; sources in docs/appendix_step6.md).
 # title: the CPC main group; link: the team's reading, not a fact from the patents.
 product_features:
   B63G8: {title: "Underwater vessels, e.g. submarines; equipment specially adapted therefor",
@@ -64,6 +64,14 @@ product_features:
             link: "tethers, towing and mooring of subsea units"}
   H02J7: {title: "Circuit arrangements for charging or depolarising batteries",
           link: "subsea docking stations that recharge resident drones (Hydrone-R, up to 12 months under water)"}
+  E21B19: {title: "Handling rods, casings, tubes or the like outside the borehole",
+           link: "pipe and riser handling for offshore drilling and well intervention (Saipem's offshore drilling business)"}
+  G01V1: {title: "Seismology; seismic or acoustic prospecting or detecting",
+          link: "geophysical survey of the seabed before subsea construction"}
+  B63B22: {title: "Buoys",
+           link: "surface buoys that relay power and data to subsea units"}
+  B60L53: {title: "Charging batteries of electric vehicles; charging stations",
+           link: "recharging resident drones at subsea docking stations (Hydrone-R)"}
 
 # Tools of the lecture "Step 6 · Matching the client's needs" (7 Dec 2026) and of the theory slides (Part 2, Strategy)
 # VRIO (3.4): rarity = how many of the other firms of the quadrant are also specialised (RTA > 1) in the pick's subclasses;
