@@ -231,8 +231,15 @@ def harmonise(psn_names, generic, owners=(), max_words=10, contain=True, weights
         inside = {c: contained_name(c, multi - persons) for c in free if c not in persons}
         inside = {c: b for c, b in inside.items() if b is not None}
         df["contains"] = df["cleaned"].map(inside)
+        # [OURS] followed to the end: the contained name may itself have moved (A contains B, B contains C)
+        def final(c, seen=()):
+            b = inside.get(c)
+            return app_of[c] if b is None or b in seen else final(b, seen + (c,))
         moved = free_rows & df["contains"].notna()
-        df.loc[moved, "applicant"] = df.loc[moved, "contains"].map(app_of)
+        df.loc[moved, "applicant"] = df.loc[moved, "cleaned"].map(final)
+        # a group whose own name moved follows it (the group TKMS is named TKMS ATLAS ELEKTRONIK, which moves)
+        follow = free_rows & ~moved & df["applicant"].isin(inside)
+        df.loc[follow, "applicant"] = df.loc[follow, "applicant"].map(final)
     return df.drop(columns="root")
 
 
@@ -338,7 +345,9 @@ def cofiling_candidates(links, min_shared=3, top=40):
     """[OURS] candidate ownership links that no name can show: pairs of applicants that file many families TOGETHER.
     share = shared families / families of the smaller applicant (a subsidiary that files with its parent has a high
     share). A candidate is not a proof (universities and firms co-file in research partnerships): each one is
-    confirmed with a public source before it goes into config/step2_owners.csv."""
+    confirmed with a public source before it goes into config/step2_owners.csv. Persons (type individual) are left out."""
+    if "type" in links:                                  # an inventor filing with their employer is not an owner
+        links = links[links["type"] != "individual"]
     fams = links.groupby("applicant")["unit_id"].nunique()
     pairs = links[["unit_id", "applicant"]].drop_duplicates()
     pairs = pairs[pairs["applicant"].isin(fams[fams >= min_shared].index)]

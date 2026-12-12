@@ -377,6 +377,16 @@ def test_cofiling_candidates():
     c = L.cofiling_candidates(links, min_shared=3)
     assert c.loc[0, "first"] == "P" and c.loc[0, "second"] == "S"
     assert c.loc[0, "shared families"] == 3 and c.loc[0, "share of the smaller"] == 1.0
+    typed = links.assign(type=["firm", "individual"] * 3 + ["firm"])
+    assert L.cofiling_candidates(typed, min_shared=3).empty                  # inventors are not owners
+
+
+def test_harmonise_containment_followed_to_the_end():
+    # A contains B, B contains C: A ends with C (not with B); a group named after a moved name follows it
+    generic = {"SYSTEMS", "INFORMATION", "AND", "ELECTRONIC", "INTEGRATION"} | GENERIC
+    names = ["BAE SYSTEMS", "BAE SYSTEMS INFORMATION AND ELECTRONIC", "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS"]
+    t = L.harmonise(names, generic | {"BAE"}).set_index("psn_name")["applicant"]
+    assert set(t) == {"BAE SYSTEMS"}
 
 
 def test_sample_pairs_is_stable():
