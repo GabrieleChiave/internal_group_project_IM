@@ -113,9 +113,13 @@ STOP_AFTER = {"OF", "AND", "FOR"}
 
 
 def clean_name(name):
-    "[OURS] method B of 11 §2.2 (cleanco), with the fallback of consolidated_names for names cleaned to \"\"."
+    """[OURS] method B of 11 §2.2 (cleanco), with the fallback of consolidated_names for names cleaned to "". The name
+    is first put in Unicode NFKC form, so that full-width letters (ＤＥＥＰＦＡＲ, common in CN, JP and KR records) become
+    ordinary letters (DEEPFAR) and are not deleted by the cleaning."""
+    import unicodedata
+    name = unicodedata.normalize("NFKC", str(name))
     c = clean_with_cleanco(name)
-    return c if c else str(name).strip().upper()
+    return c if c else name.strip().upper()
 
 
 def generic_words(first_word_counts, min_names, inner_counts=None, min_inner=None, places=(), language=LANGUAGE_WORDS):

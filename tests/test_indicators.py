@@ -394,3 +394,7 @@ def test_sample_pairs_is_stable():
     s1 = L.sample_pairs(pairs, 10)
     s2 = L.sample_pairs(pairs.drop(index=[i for i in range(50) if f"A{i}" not in set(s1["name_a"])][:5]), 10)
     assert list(s1["name_a"]) == list(s2["name_a"])          # removing pairs outside the sample changes nothing
+
+
+def test_clean_name_full_width():
+    assert L.clean_name("株式会社ＦＵＬＬＤＥＰＴＨ") == L.clean_name("FULLDEPTH CO LTD") == "FULLDEPTH"

@@ -10,7 +10,7 @@ Team 39 · Underwater drones · client: Fincantieri. Notebook `notebooks/03_step
 | Sample | the 13,513 families of Step 0 (all offices) | EP applications of one CPC group | our sector is defined in Step 0 |
 | Window | 2010–2018 | 2010–2018 | grants decided, complete 5-year citation window (first publication + 5 ≤ 2025) |
 | Firms | the 40 firms of the Step 2 shortlist with ≥10 families in the window | top `N_FIRMS` companies with ≥`MIN_FAMILIES` | kick-off: "pick the most interesting companies"; the gate as in 40 §3.2 |
-| Names | consolidated applicants of Step 2 (43 rules) | `GROUPS` patterns | same idea, already checked in Step 2 |
+| Names | consolidated applicants of Step 2 (harmonisation of 3.2) | `GROUPS` patterns | same idea, already checked in Step 2 |
 | Volume | share of all families of the window; change of share 2015–18 vs 2010–14 | same | – |
 | Influence | 5-year forward family citations / mean of the **CPC subclass × priority year** cohort (year only if the cohort has <20 families) | / mean of the priority year | kick-off rule; our families span several subclasses |
 | Success | **across offices** (40 §6.2) as basic; EP grant rate (40 §6.1) as refinement | EP grant rate as basic | most scored firms file few or no EP applications |

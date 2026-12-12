@@ -12,7 +12,7 @@ Parameters: `config/step2.yaml`; the sector, the years and the truncation come f
 
 | Choice | Value | Course reference | Why |
 |---|---|---|---|
-| Name harmonisation | cleanco (method B) + rules by hand | 11 §2.2–2.4 | B removes legal forms also with dots; the rules merge what no cleaning can (institutes, campuses, subsidiaries) |
+| Name harmonisation | cleanco (method B) + brand key with generic words measured on PATSTAT + containment + ownership facts with sources | 11 §2.2–2.4 | tested on the gold standard and on our sector; the only facts written by hand are ownership links, which no name shows |
 | Level of the names | **group** (who controls the patents today) | 11 §2.4 gold standard groups subsidiaries with the parent | concentration and acquisitions are about control |
 | Country of an applicant | most frequent known country over all its families; if none, its single national filing office | 11 §2.3; 10 §7.2 | CN and JP records often lack the country |
 | Incumbent / entrant | first family in the sector before / from 2015 | 11 §5.2 | |
@@ -45,27 +45,33 @@ The year of each family is the earliest priority year computed in Step 0. Extrac
 
 ## B. Applicant names (Section 3)
 
-**Method.** cleanco (method B of 11 §2.2), then 43 rules written by hand (`config/step2.yaml`), at two levels: *entity* (spellings of the same organisation) and *group* (who controls the patents today; used). On the course gold standard (11 §2.4) methods A and B have precision ≈1 and recall ≈0, because the gold groups put subsidiaries with their parent: our rules do that grouping explicitly. The "first word" method scores F1 0.94 there but would merge different organisations of our sector (*Harbin Engineering University* and *Harbin Institute of Technology*).
+**Goal.** One applicant per organisation, with as few rules written by hand as possible, tested as asked in 11 §2.4: on the gold standard of the course *and* on our sector.
 
-**Result** (PROD, 8 Dec 2026): 5,571 PATSTAT names → 5,270 applicants at entity level → **5,109 at group level** (used), on 13,487 families (26 families have no applicant). 42 of the 43 rules merge at least one name, 358 names in all. Country of the applicant: from PATSTAT for 66.4% of the (family, applicant) rows, from the single national filing office for 33.6%, none for 0.1%.
+**Method** (`harmonise` in `src/landscape_step2.py`, notebook 02 cell 3.2). Every PATSTAT name is cleaned with cleanco (method B of 11 §2.2, after Unicode NFKC so that full-width letters are kept), then:
 
-**How the rules were checked.** (i) cell 3.4 lists, for each rule, the PATSTAT names it catches; (ii) the full list of the names changed by the rules (`outputs/tables/step2_name_mapping.csv`) was read name by name; (iii) the pairs of similar names among the 150 largest applicants (cell 3.3) were read by hand, the pairs where one name contains the other first.
+1. **Ownership facts** (`config/step2_owners.csv`): 46 links between a company and its owner (e.g. WASS → Fincantieri, Atlas Elektronik → thyssenkrupp, DSME → Hanwha), each with its public source, plus rows that only give the group its name. These are facts about who owns whom, which no algorithm can read from a name.
+2. **Brand key**: the first word of the name, plus the next words while the word is *generic*. A word is generic when (a) it starts at least 3,000 PATSTAT names (all of PATSTAT, persons that are not individuals: surnames, cities, *CHINA*, *NATIONAL*), (b) it is inside at least 3 names of the sector (descriptive words: *OCEAN*, *UNDERWATER*, *TECHNOLOGY*), (c) it is a Chinese city of GeoNames (more than 15,000 inhabitants), or (d) it is a function word or a word such as *UNIVERSITY*/*INSTITUTE* in another language. *SONY EUROPE* → *SONY*; *HARBIN ENGINEERING UNIVERSITY* and *HARBIN INSTITUTE OF TECHNOLOGY* stay apart.
+3. **Containment**: a name that contains another name of the sector (at least 2 words, not followed by *OF*/*AND*/*FOR*) goes to that name's applicant, followed to the end of the chain (*QINGDAO CENTER OF HARBIN ENGINEERING UNIVERSITY* → *HARBIN ENGINEERING UNIVERSITY*).
+4. **Persons** (`psn_sector` INDIVIDUAL) keep their own name: a surname is not a brand.
+5. The group is named after its name with the most families.
 
-**Corrections made after the checks** (first run on PROD, 8 Dec 2026):
+The two thresholds (3,000 and 3) are not chosen by hand: they are the pair of a grid (1,000–10,000 × 3–20) with the highest mean F1 on the two references below (cell 3.1b).
 
-| Problem found | Families | Fix |
+**Evaluation** (branch run on PROD, 12 Dec 2026; `outputs/tables/step2_name_methods.csv`):
+
+| Method | Gold standard F1 (11 §2.4) | Sector: share of the merges made by hand that are found (recall) |
 |---|---|---|
-| Names written only in Chinese/Japanese/Korean characters were cleaned to an empty string, so they formed ONE applicant | 46 | an empty cleaned name keeps the original PATSTAT name (`consolidated_names`) |
-| the 710 institute also appears as *YICHANG INSTITUTE OF TESTING TECHNOLOGY* and *YICHANG TEST TECHNOLOGY…* | 88 | pattern widened |
-| thyssenkrupp also written *THYSSEN KRUPP* | 49 | pattern widened |
-| *DEEPFAR* / *DEEPINFAR OCEAN TECHNOLOGY* (two transliterations) and *DEEPINFAR (TIANJIN) UNDERWATER INTELLIGENT TECHNOLOGY* | 61 + 16 | entity and group rules |
-| *METI* is the marine institute of Jiangsu University of Science and Technology | 15 | group rule |
-| *KORDI* is the former name of *KIOST*; *First Institute of Oceanography* written in two ways | 16; 23 + 14 | entity rules |
-| *Offshore Oil Engineering* (COOEC) belongs to CNOOC; State Grid and its provincial companies; China Yangtze Power belongs to China Three Gorges; Saudi Arabian Oil and Aramco Services | 43; 27 + 13; 35 + 13; 20 + 16 | group rules |
-| *Zhejiang University City College* (now Hangzhou City University) was merged into Zhejiang University | 1 | excluded from the rule |
-| *Guangdong Intelligent Unmanned System Research Institute* with and without *(Nansha)*; *BAE Systems* and its US company *BAE Systems Information and Electronic Systems Integration* (second check of 3.3) | 13 + 12; 34 + 12 | entity rule; group rule |
-| *Shanghai CRRC SMD Marine Equipment* and *Zhuzhou CRRC Times Electric* shown as two young firms in the shortlist: SMD (UK ROV maker) belongs to CRRC Times Electric since 2015 | 36 + 22 | group rule *CRRC (with SMD)* |
-| many applicants typed *unknown* because some of their PATSTAT names have an empty `psn_sector` | – | one type per applicant: the most frequent known type of its names |
+| A · dictionary (11 §2.2) | 0.004 | 0.62 |
+| B · cleanco (11 §2.2) | 0.005 | 0.64 |
+| First word after B | 0.942 | 0.83 (but precision 0.008: it merges by city) |
+| OECD HAN names (10 §7.1) | – | 0.41 |
+| **Ours** | **0.937** | **0.97** |
+
+The sector reference is the hand check of the previous version (253 names of the largest applicants, `config/step2_names_checked_by_hand.csv`), scored on the names that no ownership fact covers. It measures recall well and precision badly, because it does not cover the small groups: a correct merge of two subsidiaries of a Chinese state group counts as an error. **Precision is therefore measured on a random sample of 100 merged pairs labelled by hand** (`config/step2_name_pair_labels.csv`, each 0 label with a note): **0.87, 95% interval 0.79–0.92** (Wilson). The sample is drawn with a fixed hash of the two names, so it does not change when the data change a little. The 13 wrong pairs are different organisations that share a place and a type (two universities of Busan, Florence and Palermo), a former parent (*Siemens* and *Siemens Energy*), or a surname.
+
+**Candidate ownership links** (cell 3.3c, `outputs/tables/step2_cofiling_candidates.csv`): pairs of organisations (persons left out) that file most of their families together. They showed links that no name can show and that were added to the ownership facts with a source: TKMS → thyssenkrupp, *Kawasaki Jukogyo* = Kawasaki Heavy Industries, the Chinese names of Saudi Aramco and Boeing, *Services Pétroliers Schlumberger*. The remaining candidates have 3–5 families each and were not added.
+
+**Corrections made after the checks:** names written only in Chinese/Japanese/Korean characters were cleaned to an empty string and formed one applicant (an empty cleaned name keeps the PATSTAT name); persons were grouped by surname (persons excluded from the brand key); containment followed only one step, which split BAE Systems in three (followed to the end); full-width letters were deleted by the cleaning (NFKC); an applicant with names of different `psn_sector` takes the most frequent known type.
 
 **Kept separate on purpose:** different universities with similar names (*Hunan* / *Hainan University*, *Beijing* / *Nanjing Institute of Technology*, *Shandong University* / *Shandong University of Science and Technology*), *China Three Gorges University* and the corporation, *First* and *Second Institute of Oceanography*, *Guangdong Power Grid* (China Southern Power Grid, not State Grid).
 
@@ -123,7 +129,7 @@ In `docs/step2_pest.md` (sources checked on 8 Dec 2026): 14 factors, each with i
 ## G. Limitations
 
 - Families and applicants, not firms and markets: concentration measures inventive activity, not market power; universities and public institutes are a large part of the applicants (hence the "firms only" view).
-- Name consolidation is by hand-written rules checked on the largest applicants: small applicants may still be split or, rarely, merged wrongly.
+- Name harmonisation: precision 0.87 on a labelled sample, so about one merged pair in eight joins different organisations (mostly small ones that share a city and a type); ownership facts cover the large groups only, so small subsidiaries may stay separate.
 - The country of the applicant is missing for part of the PATSTAT names: the single national filing office is used as a fallback (share reported in 3.2).
 - *Young firm* is a proxy (first patent ever from 2012), not a founding year.
 - Inherited from Step 0: English keywords (≈2% of families lost), torpedoes out of scope (a large part of WASS), Italian-only filings possibly missed: the client and Italian players are under-represented.

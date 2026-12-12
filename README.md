@@ -46,7 +46,8 @@ Each step is a notebook in `notebooks/` that reads its parameters from `config/s
 │   ├── validation_labels.csv           hand labels of 100 random families (Step 0)
 │   ├── b63g8001_alone_labels.csv       hand labels of 50 applications added by B63G 8/001 alone (Step 0)
 │   ├── step2_owners.csv                who owns whom, with sources (Step 2, names)
-│   └── step2_names_checked_by_hand.csv names merged by hand in the first version (Step 2, reference of 3.1)
+│   ├── step2_names_checked_by_hand.csv names merged by hand in the first version (Step 2, reference of 3.1)
+│   └── step2_name_pair_labels.csv      100 merged pairs labelled by hand (Step 2, precision of 3.3)
 ├── src/                      SQL queries run on TIP and the indicators, as functions (see the table above)
 ├── notebooks/                one notebook per step, run on TIP with all outputs
 ├── tests/                    unit tests of the indicators (no PATSTAT connection needed)
@@ -85,7 +86,7 @@ Each step is a notebook in `notebooks/` that reads its parameters from `config/s
 
 ## Tests
 
-The indicators of Steps 0 and 2–6 (families and truncation, HHI, CR4, Gini, cohort-normalised citations, success, globalization, RRF, originality, new CPC pairs, the target of Step 4, the quadrant, RTA, fit with the client, VRIO counts, exploration, overlap, freedom-to-operate screen) are tested on small tables whose result can be computed by hand. The tests need no PATSTAT connection and run on TIP or on any computer, from the repository folder:
+The indicators of Steps 0 and 2–6 (families and truncation, harmonisation of the applicant names, HHI, CR4, Gini, cohort-normalised citations, success, globalization, RRF, originality, new CPC pairs, the target of Step 4, the quadrant, RTA, fit with the client, VRIO counts, exploration, overlap, freedom-to-operate screen) are tested on small tables whose result can be computed by hand. The tests need no PATSTAT connection and run on TIP or on any computer, from the repository folder:
 
 ```bash
 pip install -r requirements.txt
