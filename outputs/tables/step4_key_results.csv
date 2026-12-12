@@ -9,9 +9,9 @@ section,result,value
 6.1,Spearman with the outcome: recipe (top3; range of the 4 aggregations) / families / past impact,0.29 (0.23 to 0.38) / -0.20 / 0.41
 6.2,firms of the shortlist with at least 3 newest families,25 of 40
 6.3,Spearman between the two firm rankings (firms with ≥ 3 newest families),0.81
-6.2,rank 1,"CRRC (WITH SMD) (GB, future score 680, 31 newest families)"
+6.2,rank 1,"CRRC (WITH SMD) (CN, future score 680, 31 newest families)"
 6.2,rank 2,"RAYTHEON (US, future score 202, 5 newest families)"
-6.2,rank 3,"HUANENG POWER INTERNATIONAL JIANGSU ENERGY DEVELOPMENT CO LTD CLEAN ENERGY BRANCH (CN, future score 183, 12 newest families)"
+6.2,rank 3,"CHINA HUANENG GROUP (CN, future score 183, 12 newest families)"
 6.2,rank 4,"CSSC (CHINA STATE SHIPBUILDING CORP) (CN, future score 155, 162 newest families)"
 6.2,rank 5,"SAUDI ARAMCO (SA, future score 144, 3 newest families)"
 6.2,rank 6,"SAIPEM (IT, future score 143, 6 newest families)"

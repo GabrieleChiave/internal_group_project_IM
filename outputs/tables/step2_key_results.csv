@@ -5,14 +5,14 @@ section,result,value
 3.1,generic word: starts at least this many PATSTAT names / is inside at least this many sector names (chosen),"3,000 / 3"
 3.1,generic words among the words of the names,1417
 3.1,gold standard: F1 of method B (cleanco) / first word / ours,0.005 / 0.942 / 0.937
-3.1,"sector names checked by hand (5,341 names without an ownership fact): recall of B / first word / OECD HAN / ours",0.633 / 0.824 / 0.407 / 0.967
+3.1,"sector names checked by hand (5,324 names without an ownership fact): recall of B / first word / OECD HAN / ours",0.631 / 0.823 / 0.409 / 0.967
 3.2,applicants after cleaning (method B),5333
-3.2,applicants after consolidation (used),4661
-3.2,PATSTAT names moved by ownership / by brand key or containment,230 / 500
-3.2,"(family, applicant) rows with the country from PATSTAT / filing office / none (%)",67.7 / 32.1 / 0.1
-3.3,merged pairs of different cleaned names (owned names left out),896
-3.3,precision on 100 pairs labelled by hand (95% interval),0.87 (0.79-0.92)
-3.3,PATSTAT names moved away from their cleaned name,721
+3.2,applicants after consolidation (used),4660
+3.2,PATSTAT names moved by ownership / by brand key or containment,247 / 485
+3.2,"(family, applicant) rows with the country from PATSTAT / ownership fact / filing office / none (%)",67.4 / 0.4 / 32.1 / 0.1
+3.3,merged pairs of different cleaned names (owned names left out),805
+3.3,precision on 96 pairs labelled by hand (95% interval),0.86 (0.78-0.92)
+3.3,PATSTAT names moved away from their cleaned name,723
 3.3,"candidate ownership links (pairs with at least 3 families filed together, top 40 saved)",40
 4.1,"HHI (x10,000), all applicants, 1990-2022",92
 4.1,"CR4 (%), all applicants",16.3
@@ -21,7 +21,7 @@ section,result,value
 4.1,"Gini, all applicants",0.609
 4.2,HHI 1999-2001 -> 2020-2022,79 -> 123
 4.2,CR4 (%) 1999-2001 -> 2020-2022,8.9 -> 19.6
-4.2,applicants per window 1999-2001 -> 2020-2022,"183 -> 1,312"
+4.2,applicants per window 1999-2001 -> 2020-2022,"183 -> 1,311"
 4.2,trend (course rule),consolidating
 4.2,peak window of the HHI,2014-2016 (146)
 4.2,trend 2011-2013 -> 2020-2022,mixed (HH and CR4 move in opposite directions)
@@ -36,8 +36,8 @@ section,result,value
 5.2b,Graal Tech: families in PATSTAT / in the sector,0 / 0
 5.2b,Defcomm: families in PATSTAT / in the sector,0 / 0
 5.3,"entrants' share of families, mean 2018-2022 (%)",32.8
-5.3,"applicants new to patenting, 2018-2022",534
-5.4,"share of families with a Chinese applicant, 2020-2022 (%)",82.8
+5.3,"applicants new to patenting, 2018-2022",533
+5.4,"share of families with a Chinese applicant, 2020-2022 (%)",83.5
 5.5,firms passing the screen / saved for Step 3,158 / 40
 5.5,of the first 40: deal feasible for the client,23
 6.2,subfields gaining most share,"G05D1, G06N3, B63B3, G06F30, G06T7"
