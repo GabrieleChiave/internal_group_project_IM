@@ -1,25 +1,25 @@
 firm,quadrant,reading,same quadrant (share of 16 variants),stable,other quadrant most often
 CSSC (CHINA STATE SHIPBUILDING CORP),Leaders,not feasible for the client,0.875,yes,
 THYSSENKRUPP (TKMS ATLAS ELEKTRONIK),Leaders,,0.625,no,Visionaries
+CNOOC (CHINA NATIONAL OFFSHORE OIL CORP),Visionaries,not feasible for the client,1.0,yes,
 HANWHA,Niche players,,1.0,yes,
-CNOOC (CHINA NATIONAL OFFSHORE OIL CORP),Visionaries,not feasible for the client,0.875,yes,
-SAMSUNG HEAVY INDUSTRIES,Niche players,,0.625,no,Challengers
+SAMSUNG HEAVY INDUSTRIES,Niche players,,0.5,no,Challengers
+STATE GRID CORPORATION OF CHINA,Visionaries,not feasible for the client,0.875,yes,
 DEEPINFAR OCEAN TECHNOLOGY,Visionaries,not feasible for the client,1.0,yes,
-STATE GRID CORPORATION OF CHINA,Visionaries,not feasible for the client,0.75,yes,
-OCEANEERING INTERNATIONAL,Visionaries,partner?,0.75,yes,
-LIG NEX1,Niche players,,0.75,yes,
+OCEANEERING INTERNATIONAL,Visionaries,partner?,0.5,no,Leaders
 RAYTHEON,Leaders,,1.0,yes,
-ARTIFICIAL INTELLIGENCE ROBOT,Visionaries,acquisition target?,0.5,no,Niche players
+ARTIFICIAL INTELLIGENCE ROBOT,Niche players,,1.0,yes,
+LIG NEX1,Niche players,,0.75,yes,
 CGG SERVICES,Challengers,partner?,0.875,yes,
+KAWASAKI HEAVY INDUSTRIES,Leaders,,1.0,yes,
 BOEING,Leaders,,1.0,yes,
-KAWASAKI HEAVY INDUSTRIES,Leaders,,0.875,yes,
-LOCKHEED MARTIN,Challengers,partner?,0.75,yes,
-THALES,Visionaries,partner?,0.75,yes,
+CETC OCEAN,Niche players,not feasible for the client,1.0,yes,
+LOCKHEED MARTIN,Challengers,partner?,0.875,yes,
 HANGZHOU CHANGDONG INTELLIGENT TECHNOLOGY,Niche players,not feasible for the client,0.75,yes,
+THALES,Leaders,,0.5,no,Visionaries
+CHINA SOUTHERN POWER GRID,Visionaries,not feasible for the client,0.5,no,Niche players
+IHI ISHIKAWAJIMA HARIMA HEAVY INDUSTRIES,Challengers,partner?,0.625,no,Niche players
 SAUDI ARAMCO,Leaders,,0.875,yes,
 SEABED GEOSOLUTIONS,Challengers,partner?,1.0,yes,
-IHI ISHIKAWAJIMA HARIMA HEAVY INDUSTRIES,Challengers,partner?,0.625,no,Niche players
-NAVAL GROUP,Niche players,,0.375,no,Visionaries
-DONGGUAN QIQU ROBOT TECHNOLOGY,Niche players,not feasible for the client,1.0,yes,
 SUBSEA 7,Challengers,partner?,0.875,yes,
-FAIRFIELD INDUSTRIES,Challengers,partner?,0.625,no,Niche players
+NAVAL GROUP,Niche players,,0.375,no,Visionaries

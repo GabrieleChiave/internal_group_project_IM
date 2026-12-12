@@ -1,9 +1,9 @@
 section,result,value
 2,firms on the quadrant: scored on both axes / below the gate of Step 3,24 / 16
-3,cuts (medians of the scored firms): present / future,72.0 / 65.9
-3,rank correlation between present and future (scored firms),0.15
-3,Leaders: scored / below the gate,6 / 0
-3,Challengers: scored / below the gate,6 / 0
-3,Visionaries: scored / below the gate,6 / 14
-3,Niche players: scored / below the gate,6 / 2
-4,scored firms with a stable quadrant (≥ 75% of 16 variants),18 of 24
+3,cuts (medians of the scored firms): present / future,71.9 / 78.7
+3,rank correlation between present and future (scored firms),0.11
+3,Leaders: scored / below the gate,7 / 0
+3,Challengers: scored / below the gate,5 / 0
+3,Visionaries: scored / below the gate,5 / 12
+3,Niche players: scored / below the gate,7 / 4
+4,scored firms with a stable quadrant (≥ 75% of 16 variants),17 of 24
