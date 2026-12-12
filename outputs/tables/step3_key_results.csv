@@ -2,19 +2,19 @@ section,result,value
 2,families in the window 2010-2018,3699
 2,families of the window with a complete 5-year citation window (%),99.5
 2,families in a CPC subclass x year cohort (others: year only) (%),50.3
-3,firms of the shortlist scored (at least 10 families in the window) / candidates,24 / 40
+3,firms of the shortlist scored (at least 10 families in the window) / candidates,25 / 40
 5.1,mean normalised 5-year citations: families filed only in China / others,1.00 / 1.00
-6.2,scored firms with at least 5 EP applications in the window,13 of 24
-8,Spearman correlation between ranking A (mean) and B (RRF),0.89
-9,lowest Spearman correlation with our ranking (scheme),0.54 (without influence)
+6.2,scored firms with at least 5 EP applications in the window,12 of 25
+8,Spearman correlation between ranking A (mean) and B (RRF),0.92
+9,lowest Spearman correlation with our ranking (scheme),0.63 (without influence)
 9,firms in the top 5 under every weighting,BOEING
-8.3,rank 1,"BOEING (US, score 82.8)"
-8.3,rank 2,"SAUDI ARAMCO (SA, score 81.9)"
-8.3,rank 3,"SUBSEA 7 (GB, score 80.2)"
-8.3,rank 4,"SEABED GEOSOLUTIONS (NL, score 78.5)"
-8.3,rank 5,"KAWASAKI HEAVY INDUSTRIES (JP, score 77.3)"
-8.3,rank 6,"RAYTHEON (US, score 77.0)"
-8.3,rank 7,"CGG SERVICES (FR, score 76.9)"
-8.3,rank 8,"LOCKHEED MARTIN (US, score 75.3)"
-8.3,rank 9,"FAIRFIELD INDUSTRIES (US, score 74.9)"
-8.3,rank 10,"CSSC (CHINA STATE SHIPBUILDING CORP) (CN, score 73.4)"
+8.3,rank 1,"BOEING (US, score 83.8)"
+8.3,rank 2,"SAUDI ARAMCO (SA, score 82.1)"
+8.3,rank 3,"SUBSEA 7 (GB, score 81.1)"
+8.3,rank 4,"SEABED GEOSOLUTIONS (NL, score 79.7)"
+8.3,rank 5,"KAWASAKI HEAVY INDUSTRIES (JP, score 78.3)"
+8.3,rank 6,"CGG SERVICES (FR, score 78.2)"
+8.3,rank 7,"LOCKHEED MARTIN (US, score 77.5)"
+8.3,rank 8,"RAYTHEON (US, score 76.9)"
+8.3,rank 9,"CSSC (CHINA STATE SHIPBUILDING CORP) (CN, score 75.7)"
+8.3,rank 10,"IHI ISHIKAWAJIMA HARIMA HEAVY INDUSTRIES (JP, score 75.0)"

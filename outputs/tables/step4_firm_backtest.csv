@@ -1,8 +1,8 @@
 ,Spearman with what happened
-recipe: top_decile,0.5078809575421942
-recipe: top3,0.42203610996510493
 baseline: past impact (2010-2012),0.4072630319913822
-"check: all families together, top3",0.3486385256233475
-recipe: mean,0.3486385256233475
-recipe: sum,0.30276503540974914
-baseline: families 2013-2015,-0.36852666188185473
+recipe: top_decile,0.38312328186763916
+recipe: sum,0.3084435454322494
+recipe: top3,0.2947349434130383
+"check: all families together, top3",0.28102634139382715
+recipe: mean,0.23304623432658841
+baseline: families 2013-2015,-0.19999048819346477
