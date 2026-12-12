@@ -14,7 +14,7 @@ Parameters: `config/step2.yaml`; the sector, the years and the truncation come f
 |---|---|---|---|
 | Name harmonisation | cleanco (method B) + brand key with generic words measured on PATSTAT + containment + ownership facts with sources | 11 §2.2–2.4 | tested on the gold standard and on our sector; the only facts written by hand are ownership links, which no name shows |
 | Level of the names | **group** (who controls the patents today) | 11 §2.4 gold standard groups subsidiaries with the parent | concentration and acquisitions are about control |
-| Country of an applicant | most frequent known country over all its families; if none, its single national filing office | 11 §2.3; 10 §7.2 | CN and JP records often lack the country |
+| Country of an applicant | the owner's country where an ownership fact gives it (CRRC); otherwise the most frequent known country over all its families; if none, its single national filing office | 11 §2.3; 10 §7.2 | CN and JP records often lack the country |
 | Incumbent / entrant | first family in the sector before / from 2015 | 11 §5.2 | |
 | Start-up proxy | firm whose first patent ever is from 2012 on | ours | PATSTAT has no start-up flag (kick-off asks for *firm, start-up, university*) |
 | Concentration over time | HH, 1/HH, CR4, CR8 on 3-year windows; trend read from the first window with ≥100 families | 11 §5.1 (described there; code ours) | the windows of the 1990s are too small |
@@ -49,7 +49,7 @@ The year of each family is the earliest priority year computed in Step 0. Extrac
 
 **Method** (`harmonise` in `src/landscape_step2.py`, notebook 02 cell 3.2). Every PATSTAT name is cleaned with cleanco (method B of 11 §2.2, after Unicode NFKC so that full-width letters are kept), then:
 
-1. **Ownership facts** (`config/step2_owners.csv`): 46 links between a company and its owner (e.g. WASS → Fincantieri, Atlas Elektronik → thyssenkrupp, DSME → Hanwha), each with its public source, plus rows that only give the group its name. These are facts about who owns whom, which no algorithm can read from a name.
+1. **Ownership facts** (`config/step2_owners.csv`): 51 links between a company and its owner (e.g. WASS → Fincantieri, Atlas Elektronik → thyssenkrupp, DSME → Hanwha), each with its public source, plus rows that only give the group its name. These are facts about who owns whom, which no algorithm can read from a name.
 2. **Brand key**: the first word of the name, plus the next words while the word is *generic*. A word is generic when (a) it starts at least 3,000 PATSTAT names (all of PATSTAT, persons that are not individuals: surnames, cities, *CHINA*, *NATIONAL*), (b) it is inside at least 3 names of the sector (descriptive words: *OCEAN*, *UNDERWATER*, *TECHNOLOGY*), (c) it is a Chinese city of GeoNames (more than 15,000 inhabitants), or (d) it is a function word or a word such as *UNIVERSITY*/*INSTITUTE* in another language. *SONY EUROPE* → *SONY*; *HARBIN ENGINEERING UNIVERSITY* and *HARBIN INSTITUTE OF TECHNOLOGY* stay apart.
 3. **Containment**: a name that contains another name of the sector (at least 2 words, not followed by *OF*/*AND*/*FOR*) goes to that name's applicant, followed to the end of the chain (*QINGDAO CENTER OF HARBIN ENGINEERING UNIVERSITY* → *HARBIN ENGINEERING UNIVERSITY*).
 4. **Persons** (`psn_sector` INDIVIDUAL) keep their own name: a surname is not a brand.
@@ -57,21 +57,21 @@ The year of each family is the earliest priority year computed in Step 0. Extrac
 
 The two thresholds (3,000 and 3) are not chosen by hand: they are the pair of a grid (1,000–10,000 × 3–20) with the highest mean F1 on the two references below (cell 3.1b).
 
-**Evaluation** (branch run on PROD, 12 Dec 2026; `outputs/tables/step2_name_methods.csv`):
+**Evaluation** (PROD run, 12 Dec 2026; `outputs/tables/step2_name_methods.csv`):
 
 | Method | Gold standard F1 (11 §2.4) | Sector: share of the merges made by hand that are found (recall) |
 |---|---|---|
-| A · dictionary (11 §2.2) | 0.004 | 0.62 |
-| B · cleanco (11 §2.2) | 0.005 | 0.64 |
-| First word after B | 0.942 | 0.83 (but precision 0.008: it merges by city) |
+| A · dictionary (11 §2.2) | 0.004 | 0.61 |
+| B · cleanco (11 §2.2) | 0.005 | 0.63 |
+| First word after B | 0.942 | 0.82 (but precision 0.008: it merges by city) |
 | OECD HAN names (10 §7.1) | – | 0.41 |
 | **Ours** | **0.937** | **0.97** |
 
 The sector reference is the hand check of the previous version (253 names of the largest applicants, `config/step2_names_checked_by_hand.csv`), scored on the names that no ownership fact covers. It measures recall well and precision badly, because it does not cover the small groups: a correct merge of two subsidiaries of a Chinese state group counts as an error. **Precision is therefore measured on a random sample of 100 merged pairs labelled by hand** (`config/step2_name_pair_labels.csv`, each 0 label with a note): **0.87, 95% interval 0.79–0.92** (Wilson). The sample is drawn with a fixed hash of the two names, so it does not change when the data change a little. The 13 wrong pairs are different organisations that share a place and a type (two universities of Busan, Florence and Palermo), a former parent (*Siemens* and *Siemens Energy*), or a surname.
 
-**Candidate ownership links** (cell 3.3c, `outputs/tables/step2_cofiling_candidates.csv`): pairs of organisations (persons left out) that file most of their families together. They showed links that no name can show and that were added to the ownership facts with a source: TKMS → thyssenkrupp, *Kawasaki Jukogyo* = Kawasaki Heavy Industries, the Chinese names of Saudi Aramco and Boeing, *Services Pétroliers Schlumberger*. The remaining candidates have 3–5 families each and were not added.
+**Candidate ownership links** (cell 3.3c, `outputs/tables/step2_cofiling_candidates.csv`): pairs of organisations (persons left out) that file most of their families together. They showed links that no name can show and that were added to the ownership facts with a source: TKMS → thyssenkrupp, *Kawasaki Jukogyo* = Kawasaki Heavy Industries, the Chinese names of Saudi Aramco and Boeing, *Services Pétroliers Schlumberger*. The remaining candidates have 3–5 families each and were not added (e.g. *Xi'an Thermal Power Research Institute* and *Shengdong Rudong Offshore Wind*, 18 families filed together, both linked to China Huaneng Group but kept separate for lack of a confirming source).
 
-**Corrections made after the checks:** names written only in Chinese/Japanese/Korean characters were cleaned to an empty string and formed one applicant (an empty cleaned name keeps the PATSTAT name); persons were grouped by surname (persons excluded from the brand key); containment followed only one step, which split BAE Systems in three (followed to the end); full-width letters were deleted by the cleaning (NFKC); an applicant with names of different `psn_sector` takes the most frequent known type.
+**Corrections made after the checks:** names written only in Chinese/Japanese/Korean characters were cleaned to an empty string and formed one applicant (an empty cleaned name keeps the PATSTAT name); persons were grouped by surname (persons excluded from the brand key); containment followed only one step, which split BAE Systems in three (followed to the end); full-width letters were deleted by the cleaning (NFKC); China Huaneng Group was named after one of its branches (ownership fact); CRRC was given the UK country of its subsidiary SMD, because the Chinese records lack the country (country of the owner in the ownership fact); an applicant with names of different `psn_sector` takes the most frequent known type.
 
 **Kept separate on purpose:** different universities with similar names (*Hunan* / *Hainan University*, *Beijing* / *Nanjing Institute of Technology*, *Shandong University* / *Shandong University of Science and Technology*), *China Three Gorges University* and the corporation, *First* and *Second Institute of Oceanography*, *Guangdong Power Grid* (China Southern Power Grid, not State Grid).
 
@@ -80,33 +80,33 @@ The sector reference is the hand check of the previous version (253 names of the
 
 **Method.** The six measures of notebook 11 §3 (CR4, CR8, HH/HHI, CV, Lotka, Gini), identical code, with DOCDB families in place of patents and consolidated applicants (group level) in place of firms; a family with two applicants counts once for each, as in the course. Only complete years (1990–2022). Computed (4.1) on all applicants and on firms only; (4.2) on 3-year windows aligned to the last complete year: the course describes this computation in 11 §5.1 without code, so `concentration_over_time` is ours; the trend is read from the first window with at least 100 families, because in the 1990s one applicant moves the HHI by hundreds of points; (4.3) on the applicants of the 8 countries with most families. HHI thresholds of the US merger guidelines (1,000 / 1,800) used as a reference only: they are for market shares.
 
-**Results** (PROD run, 8 Dec 2026; 1990–2022, 11,250 families):
+**Results** (PROD run, 12 Dec 2026; 1990–2022, 11,250 families):
 
 | | all applicants | firms only |
 |---|---|---|
-| applicants | 4,119 | 1,472 |
-| HHI (×10,000) | 88 | 93 |
-| CR4 / CR8 (%) | 15.9 / 20.7 | 14.0 / 18.9 |
-| 1/HH (equivalent equal-sized applicants) | 114 | 108 |
-| Gini | 0.59 | 0.55 |
-| Lotka L | −1.15 | −1.33 |
+| applicants | 3,787 | 1,280 |
+| HHI (×10,000) | 92 | 105 |
+| CR4 / CR8 (%) | 16.3 / 21.2 | 14.7 / 20.2 |
+| 1/HH (equivalent equal-sized applicants) | 108 | 95 |
+| Gini | 0.61 | 0.58 |
+| Lotka L | −1.15 | −1.29 |
 
-- **Unconcentrated**: the HHI is about one tenth of the 1,000 threshold; it would take 114 equal-sized applicants to give the same HH.
-- **Over time** (3-year windows, from 1999–2001, the first with ≥100 families): HHI 70 → 118, CR4 8.3% → 19.2%, applicants 203 → 1,396: *consolidating* by the course rule. The rise happens around 2011–2016 (HHI 52 in 2008–2010, peak 138 in 2014–2016), when the large Chinese applicants enter (Harbin Engineering University, CAS, CSSC); from 2011–2013 to 2020–2022 the HHI falls slightly (124 → 118) while CR4 rises slightly (18.2% → 19.2%): *mixed*, i.e. stable. So: more concentrated at the top than around 2000, but no further consolidation in the last decade while the number of applicants keeps growing.
-- **By country**: China has the most applicants (1,649) and a CR4 of 26.9%; Germany is the most concentrated (CR4 47%, 1/HH = 8: thyssenkrupp/Atlas); the US is the least (CR4 15%, 1/HH = 92).
+- **Unconcentrated**: the HHI is about one tenth of the 1,000 threshold; it would take 108 equal-sized applicants to give the same HH.
+- **Over time** (3-year windows, from 1999–2001, the first with ≥100 families): HHI 79 → 123, CR4 8.9% → 19.6%, applicants 183 → 1,311: *consolidating* by the course rule. The rise happens around 2011–2016 (HHI 54 in 2008–2010, peak 146 in 2014–2016), when the large Chinese applicants enter (Harbin Engineering University, CAS, CSSC); from 2011–2013 to 2020–2022 the HHI falls slightly (130 → 123) while CR4 rises slightly (18.5% → 19.6%): *mixed*, i.e. stable. So: more concentrated at the top than around 2000, but no further consolidation in the last decade while the number of applicants keeps growing.
+- **By country**: China has the most applicants (1,523) and a CR4 of 27.3%; Germany is the most concentrated (CR4 52%, 1/HH = 7: thyssenkrupp/Atlas); the US is the least (CR4 16%, 1/HH = 87).
 - Tables `step2_concentration_sector.csv`, `step2_concentration_over_time.csv`, `step2_concentration_by_country.csv`; figures `step2_lorenz.png`, `step2_concentration_over_time.png`.
 
 ## D. Incumbents and entrants, the client and its peers, the shortlist (Section 5)
 
 **Method.** Top applicants and entry/exit as in 11 §5.2 (identical code; split year 2015 = incumbents before, entrants from). Additions: (i) *young firm (start-up proxy)*: a firm whose first patent ever, in any field, is from 2012 on (PATSTAT has no start-up flag; the young firms shown in the deck are checked by hand); (ii) a watch list of the client, its July 2026 targets and its peers (regex on the consolidated names, `config/step2.yaml`); (iii) shares of families by country of the applicant over five periods; (iv) a shortlist for Step 3: firms with at least 5 families, at least one since 2015, with momentum (share of families since 2015) and international reach (share of families filed at 2+ offices). The client is left out; the companies it agreed to buy in 2026 are kept and marked; firms of CN and RU are kept (they are the competitive field) and marked *deal feasible for the client: no*, a team judgement discussed in Step 6.
 
-**Results** (PROD run, 8 Dec 2026):
+**Results** (PROD run, 12 Dec 2026):
 
-- **Top 20**: 15 Chinese applicants, 12 universities, 6 firms, 2 public bodies; 19 incumbents, 1 entrant (State Grid, first family 2015). Largest: Harbin Engineering University (998 families), CAS (777), CSSC (613), Northwestern Polytechnical University (437). The only non-Chinese in the top 20: US Navy (143), thyssenkrupp/Atlas (104), Hanwha (88), KIOST (84), Samsung Heavy Industries (79).
-- **Country of the applicant** (share of families): China 1% (1990s) → 25% (2000s) → 84% (2020–2022); the US 37% → 4%; Japan 30% → 1%. Step 1 shows the same shift by filing office.
-- **Client and peers**: Fincantieri (with WASS) has 1 family in the sector, the 2026 targets none; Leonardo 1. Among the peers: thyssenkrupp/Atlas 104, Hanwha 88, Oceaneering 53, BAE Systems 46, Thales + Naval Group 41, the US primes together 93, Exail 22, Saipem 22, Saab 13, Kongsberg 14. **In all of PATSTAT (5.2b)** Fincantieri (with WASS) has **114 families** (1994–2024), only 1 in the sector: its most frequent CPC main groups are F42B19 torpedoes (14), B63B3 hull construction (13), B63B35 vessels for specific purposes (12) and B63G8 underwater vessels (11, manned submarines: B63G8 alone is not in the sector definition, Step 0). Of the 2026 targets, Next Geosolutions has 1 family (2022, G01N25; a first run also matched NEXTGEOFENCE, a geofencing company, removed from the pattern) and WSense 2 (underwater networks, H04B13), none in the sector; Graal Tech and Defcomm none. So the client patents, but in torpedoes, submarines and shipbuilding, not in underwater drones: the patent data confirm a capability gap that the 2026 acquisitions start to close (with companies that hardly patent), and support the question of Step 6: whom else to buy or partner with.
-- **Entry**: in 2018–2022, on average 34.5% of each year's families have at least one applicant new to the sector, and 602 applicants filed their first patent ever in the sector: a field with continuous entry, mostly of Chinese universities and young firms.
-- **Shortlist for Step 3**: 156 firms pass the screen; the first 40 are saved, 24 of them *deal feasible for the client* (not CN/RU). Among the feasible ones: thyssenkrupp/Atlas, Hanwha, Samsung Heavy Industries, Oceaneering, BAE Systems, Mitsubishi Heavy Industries, LIG Nex1, Raytheon, Kawasaki, CGG, Boeing, Thales, Lockheed Martin, Exail, Saudi Aramco, Seabed Geosolutions, Naval Group, Subsea 7, Equinor, Saipem. Young firms (start-up proxy) are all Chinese except *Artificial Intelligence Robot* (KR).
+- **Top 20**: 15 Chinese applicants, 13 universities, 5 firms, 2 public bodies; all incumbents (the first entrant, State Grid, first family 2015, is 21st). Largest: Harbin Engineering University (998 families), CAS (777), CSSC (639), Northwestern Polytechnical University (437). The only non-Chinese in the top 20: US Navy (143), thyssenkrupp/Atlas (107), Hanwha (88), KIOST (84), Samsung Heavy Industries (80).
+- **Country of the applicant** (share of families): China 1% (1990s) → 25% (2000s) → 84% (2020–2022); the US 37% → 4%; Japan 27% → 1%. Step 1 shows the same shift by filing office.
+- **Client and peers**: Fincantieri (with WASS) has 1 family in the sector, the 2026 targets none; Leonardo 1. Among the peers: thyssenkrupp/Atlas 107, Hanwha 88, Oceaneering 53, BAE Systems 46, Thales + Naval Group 41, the US primes together 93, Exail 22, Saipem 22, Saab 13, Kongsberg 14. **In all of PATSTAT (5.2b)** Fincantieri (with WASS) has **114 families** (1994–2024), only 1 in the sector: its most frequent CPC main groups are F42B19 torpedoes (14), B63B3 hull construction (13), B63B35 vessels for specific purposes (12) and B63G8 underwater vessels (11, manned submarines: B63G8 alone is not in the sector definition, Step 0). Of the 2026 targets, Next Geosolutions has 1 family (2022, G01N25; a first run also matched NEXTGEOFENCE, a geofencing company, removed from the pattern) and WSense 2 (underwater networks, H04B13), none in the sector; Graal Tech and Defcomm none. So the client patents, but in torpedoes, submarines and shipbuilding, not in underwater drones: the patent data confirm a capability gap that the 2026 acquisitions start to close (with companies that hardly patent), and support the question of Step 6: whom else to buy or partner with.
+- **Entry**: in 2018–2022, on average 32.8% of each year's families have at least one applicant new to the sector, and 533 applicants filed their first patent ever in the sector: a field with continuous entry, mostly of Chinese universities and young firms.
+- **Shortlist for Step 3**: 158 firms pass the screen; the first 40 are saved, 23 of them *deal feasible for the client* (not CN/RU): thyssenkrupp/Atlas, Hanwha, Samsung Heavy Industries, Oceaneering, BAE Systems, Mitsubishi Heavy Industries, Artificial Intelligence Robot, LIG Nex1, Raytheon, CGG, Kawasaki, Boeing, Lockheed Martin, Thales, Saipem, Exail, Mitsui E&S, IHI, Saudi Aramco, Seabed Geosolutions, Subsea 7, Naval Group, Schlumberger. Equinor (14 families) is no longer in the first 40, after Schlumberger's names were merged; CRRC (with SMD) is Chinese and not feasible. Young firms (start-up proxy) are all Chinese except *Artificial Intelligence Robot* (KR).
 - Tables `step2_top_applicants.csv`, `step2_watch_list.csv`, `step2_client_check.csv`, `step2_entry_exit.csv`, `step2_country_shares.csv`, `step2_shortlist_for_step3.csv`; figures `step2_entry_exit.png`, `step2_country_shares.png`.
 
 ## E. Subfields (Section 6)
@@ -129,7 +129,7 @@ In `docs/step2_pest.md` (sources checked on 8 Dec 2026): 14 factors, each with i
 ## G. Limitations
 
 - Families and applicants, not firms and markets: concentration measures inventive activity, not market power; universities and public institutes are a large part of the applicants (hence the "firms only" view).
-- Name harmonisation: precision 0.87 on a labelled sample, so about one merged pair in eight joins different organisations (mostly small ones that share a city and a type); ownership facts cover the large groups only, so small subsidiaries may stay separate.
+- Name harmonisation: precision 0.87 (0.79–0.92) on a labelled sample of 100 merged pairs, so about one merged pair in eight joins different organisations (mostly small ones that share a city and a type); ownership facts cover the large groups only, so small subsidiaries may stay separate.
 - The country of the applicant is missing for part of the PATSTAT names: the single national filing office is used as a fallback (share reported in 3.2).
 - *Young firm* is a proxy (first patent ever from 2012), not a founding year.
 - Inherited from Step 0: English keywords (≈2% of families lost), torpedoes out of scope (a large part of WASS), Italian-only filings possibly missed: the client and Italian players are under-represented.

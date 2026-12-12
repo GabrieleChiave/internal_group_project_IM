@@ -15,28 +15,28 @@ Team 39 · Underwater drones · client: Fincantieri. Notebook `notebooks/05_step
 | Few newest families | hollow marker below `min_newest_families` (Step 4) | warning in 50 §5.2 | a future score on 1–2 families is fragile |
 | Bubble size | families of the firm in the sector | kick-off illustration | size at a glance, without a third axis |
 | Labels | one line, the reading shown by the colour; names of the grey firms in the band left to the table; a label moves to the first free place near its point | labels with the reading | readable in the deck |
-| x-axis | cut at `x_cap` = 300, value written next to the firm | – | one outlier in Step 4 (CRRC, 700) would squeeze all the other firms |
+| x-axis | cut at `x_cap` = 300, value written next to the firm | – | one outlier in Step 4 (CRRC, 680) would squeeze all the other firms |
 | Client | not on the quadrant | De'Longhi is one of the scored firms | Fincantieri has one family in the sector (Step 2, 5.2b): a buyer, not a player |
 | Stability | each scored firm redrawn with the 8 weightings of Step 3 × the 2 versions of Step 4 (16 quadrants); stable if the same quadrant in ≥ 75% | robustness of 40 §9 for the present score | a firm near a cut can change quadrant with a small change of method; Step 6 should rely on stable positions |
 
 ## B. Results
 
-PROD run of 9 December 2026, 15:36.
+PROD run of 12 December 2026 (firms named with the harmonisation of Step 2).
 
-**Firms (2).** 24 firms scored on both axes, 16 below the gate of Step 3 (future score only). Cuts (medians of the 24): present 72.0, future 65.9. Rank correlation between present and future: 0.15: the two axes say different things, as the lecture expects.
+**Firms (2).** 24 firms scored on both axes, 16 below the gate of Step 3 (future score only). Cuts (medians of the 24): present 71.9, future 78.7. Rank correlation between present and future: 0.11: the two axes say different things, as the lecture expects.
 
-**Quadrants (3).** 6 Leaders, 6 Challengers, 6 Visionaries and 6 Niche players among the scored firms; below the gate, 14 Visionaries and 2 Niche players.
+**Quadrants (3).** 7 Leaders, 5 Challengers, 5 Visionaries and 7 Niche players among the scored firms; below the gate, 12 Visionaries and 4 Niche players.
 
 | Quadrant | Feasible for the client (reading) | Not feasible (CN) |
 |---|---|---|
-| Leaders | Saudi Aramco, Kawasaki HI, TKMS; Raytheon and Boeing on fewer than 3 newest families | CSSC |
-| Challengers (*partner?*) | Subsea 7, IHI, CGG, Lockheed Martin, Seabed Geosolutions, Fairfield: high present score, few or no newest families | – |
-| Visionaries | *acquisition target?*: **Exail** (133, below the gate), Artificial Intelligence Robot (73, 2 newest families); *partner?* (large groups): Saipem, BAE Systems, Thales (1 newest family), Oceaneering, Equinor | State Grid, Deepinfar, CNOOC, CRRC (700), Qingdao Pengpai and seven other firms below the gate |
-| Niche players | Naval Group, LIG Nex1, Hanwha, Samsung HI, Mitsubishi HI, Mitsui | Hangzhou Changdong, Dongguan Qiqu |
+| Leaders | Raytheon, Saudi Aramco, Kawasaki HI, TKMS; Thales and Boeing on fewer than 3 newest families | CSSC |
+| Challengers (*partner?*) | Subsea 7, IHI, CGG, Lockheed Martin, Seabed Geosolutions: high present score, few or no newest families | – |
+| Visionaries | *acquisition target?*: **Exail** (129, below the gate); *partner?* (large groups): Saipem, BAE Systems (both below the gate), Oceaneering | State Grid, Deepinfar, CNOOC, China Southern Power Grid; below the gate CRRC (680), China Huaneng Group and six other firms |
+| Niche players | Artificial Intelligence Robot (2 newest families), Naval Group, LIG Nex1, Hanwha, Samsung HI; below the gate Mitsubishi HI, Mitsui, Schlumberger | CETC Ocean, Hangzhou Changdong, Robosea |
 
-**Stability (4).** 18 of 24 scored firms keep their quadrant in at least 75% of the 16 variants. Not stable: Naval Group (38%, else Visionary), Artificial Intelligence Robot (50%, else Niche player), TKMS (62%, else Visionary), IHI and Fairfield (62%, else Niche players), Samsung HI (62%, else Challenger).
+**Stability (4).** 17 of 24 scored firms keep their quadrant in at least 75% of the 16 variants. Not stable: Naval Group (38%, else Visionary), Samsung HI, Oceaneering, Thales and China Southern Power Grid (50%; else Challenger, Leader, Visionary, Niche player), TKMS (62%, else Visionary), IHI (62%, else Niche player).
 
-**Reading for Step 6.** Four of the six Challengers (CGG, Seabed Geosolutions, Fairfield, Lockheed Martin) have **no** newest family: a strong portfolio of the past, not a capability that is still growing in the sector. Three of them have changed hands (Step 3: Viridien, PXGEO, TGS). The only acquisition target among the feasible firms with a solid future score is **Exail** (7 newest families); Artificial Intelligence Robot rests on 2 newest families and an unstable position.
+**Reading for Step 6.** Three of the five Challengers (CGG, Seabed Geosolutions, Lockheed Martin) have **no** newest family: a strong portfolio of the past, not a capability that is still growing in the sector. Two of them have changed hands (Step 3: Viridien, PXGEO). The only acquisition target among the feasible firms is **Exail** (7 newest families). Artificial Intelligence Robot, a possible target in the earlier run, is now a Niche player, because the future-score cut rose from 66 to 79 (2 newest families). Raytheon becomes a stable Leader with 5 newest families, once its US subsidiaries are merged.
 
 ## B2. Sizes used for the list of large groups (checked 9 Dec 2026)
 

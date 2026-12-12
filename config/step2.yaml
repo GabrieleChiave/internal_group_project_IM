@@ -73,7 +73,7 @@ key_max_words: 10         # (3.2) a safety cap on the words of the brand key (UN
 name_containment: true    # (3.2) "QINGDAO ... CENTER OF HARBIN ENGINEERING UNIVERSITY" joins HARBIN ENGINEERING UNIVERSITY
 reference_names_file: config/step2_names_checked_by_hand.csv
                           # (3.1) the second reference: the 253 PATSTAT names that our first version merged with 43 rules
-                          # written by hand and checked name by name (8 Dec 2026); every other name is its own cleaned name.
+                          # written by hand and checked name by name (8 Dec 2026), in the first version of Step 2; every other name is its own cleaned name.
                           # It covers the large applicants only: it measures the recall well, the precision badly
                           # (correct merges of small groups count as errors), hence the sample of name_pair_labels_file
 name_pair_sample: 100     # (3.3) pairs of names merged by the method, drawn at random (seed of config/step0.yaml)
