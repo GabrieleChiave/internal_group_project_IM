@@ -83,19 +83,32 @@ def consolidated_names(psn_names, method, table=None):
 
 
 # -----------------------------------------------------------------------------------------------------
-# [OURS] 1b. Harmonisation without hand-written spelling rules (3.1-3.2)
+# [OURS] 1b. Harmonisation without hand-written spelling rules (3.1-3.3)
 # 11 §2.4 asks for a method that puts the names of one organisation together and keeps different organisations
 # apart, measured on a gold standard. Ours has three parts, in this order:
 #   1. ownership: a name that contains the name of a firm owned by another one (WASS -> Fincantieri) goes to the owner.
 #      Who owns whom cannot be read from the names: these are facts, each with its source (config/step2_owners.csv);
-#   2. brand key: the first word of the cleaned name, plus the next words while the word is GENERIC, i.e. it starts
-#      many names in all of PATSTAT (SHANGHAI, CHINA, UNIVERSITY...). SONY PICTURES and SONY EUROPE share the key SONY;
-#      HARBIN ENGINEERING UNIVERSITY and HARBIN INSTITUTE OF TECHNOLOGY do not (HARBIN starts thousands of names);
+#   2. brand key: the first word of the cleaned name, plus the next words while the word is GENERIC. A word is generic
+#      if (a) it starts many names in all of PATSTAT (SHANGHAI, CHINA, UNIVERSITY), or (b) it appears inside many names
+#      of the sector, i.e. it describes rather than names (OCEAN, MARINE, UNDERWATER), or (c) it is a Chinese city
+#      (GeoNames: Chinese applicants put the city first), or (d) it is a word of the language, not of a firm
+#      (LANGUAGE_WORDS: OF, AND, UNIVERSIDAD, NORTH...). SONY PICTURES and SONY EUROPE share the key SONY;
+#      HARBIN ENGINEERING UNIVERSITY and HARBIN INSTITUTE OF TECHNOLOGY do not;
 #   3. containment: a name that contains the whole name of another applicant (QINGDAO INNOVATION DEVELOPMENT CENTER
 #      OF HARBIN ENGINEERING UNIVERSITY) joins it, unless the next word is OF / AND / FOR (TIANJIN UNIVERSITY OF
 #      TECHNOLOGY is not TIANJIN UNIVERSITY).
-# The one parameter (how many PATSTAT names make a word generic) is chosen on two hand-made references (3.1).
+# Persons (psn_sector INDIVIDUAL) keep their cleaned name. The two thresholds of (a) and (b) are chosen on two
+# hand-made references (3.1).
 # -----------------------------------------------------------------------------------------------------
+# (d) words of the language: function words, and "university" / "institute" in other languages and the points of the
+# compass, which start the names of many different organisations (UNIVERSIDAD DE HUELVA, SOUTHWEST UNIVERSITY)
+LANGUAGE_WORDS = {
+    "OF", "AND", "FOR", "THE", "IN", "AT", "ON", "DE", "DES", "DU", "LA", "LE", "DI", "DEL", "DELLA", "VON", "DER",
+    "Y", "E", "ET",
+    "UNIVERSIDAD", "UNIVERSIDADE", "UNIVERSITAT", "UNIVERSITE", "UNIVERSITA", "UNIVERSITEIT", "ECOLE", "INSTITUT",
+    "INSTITUTO", "ISTITUTO",
+    "NORTH", "SOUTH", "EAST", "WEST", "NORTHEAST", "NORTHWEST", "SOUTHEAST", "SOUTHWEST", "CENTRAL",
+}
 STOP_AFTER = {"OF", "AND", "FOR"}
 
 
@@ -105,12 +118,32 @@ def clean_name(name):
     return c if c else str(name).strip().upper()
 
 
-def generic_words(first_word_counts, min_names):
-    "[OURS] the words that start at least `min_names` PATSTAT names (first_word_counts: Series word -> names)."
-    return set(first_word_counts.index[first_word_counts >= min_names])
+def generic_words(first_word_counts, min_names, inner_counts=None, min_inner=None, places=(), language=LANGUAGE_WORDS):
+    """[OURS] the generic words (section 1b, part 2): (a) words that start at least `min_names` PATSTAT names
+    (first_word_counts: Series word -> names); (b) words that appear, not as first word, in at least `min_inner` names
+    of the sector (inner_counts: Series word -> names); (c) `places`; (d) `language`."""
+    out = set(first_word_counts.index[first_word_counts >= min_names]) | set(places) | set(language)
+    if inner_counts is not None and min_inner is not None:
+        out |= set(inner_counts.index[inner_counts >= min_inner])
+    return out
 
 
-def brand_key(clean, generic, max_words=3):
+def inner_word_counts(clean_names):
+    "[OURS] for each word, in how many of the (cleaned) names it appears in a position other than the first."
+    from collections import Counter
+    return pd.Series(Counter(w for c in set(clean_names) for w in set(c.split()[1:])), dtype=int)
+
+
+def chinese_cities():
+    """[OURS] the first word of the names of the Chinese cities of GeoNames (cities over 15,000 inhabitants, package
+    geonamescache): HARBIN, YICHANG, GUILIN, ZHOUSHAN..."""
+    import geonamescache                 # installed by the notebook (%pip), like cleanco
+    cities = geonamescache.GeonamesCache().get_cities().values()
+    return {clean_with_dictionary(c["name"]).split()[0] for c in cities
+            if c["countrycode"] == "CN" and clean_with_dictionary(c["name"])}
+
+
+def brand_key(clean, generic, max_words=10):
     """[OURS] the first word, plus the next ones while the word is generic (at most max_words words).
     'SONY PICTURES ENTERTAINMENT' -> 'SONY'; 'HARBIN ENGINEERING UNIVERSITY' -> 'HARBIN ENGINEERING' if HARBIN is generic."""
     words = clean.split()
@@ -163,7 +196,7 @@ def contained_name(clean, others):
     return best
 
 
-def harmonise(psn_names, generic, owners=(), max_words=3, contain=True, weights=None, individuals=()):
+def harmonise(psn_names, generic, owners=(), max_words=10, contain=True, weights=None, individuals=()):
     """[OURS] one applicant for every PATSTAT name (parts 1-3 above). weights: {PATSTAT name: families}, used only to
     name each group: the cleaned name with most families (then the shortest, then alphabetical). individuals: the
     PATSTAT names of persons (psn_sector INDIVIDUAL): they keep their cleaned name, because a surname is not a brand
@@ -266,6 +299,58 @@ def name_mapping(names_table, raw):
     out["by"] = np.where(out["owner"].notna() & (out["owner"] != ""), "ownership", "brand key or containment")
     out["families"] = out["psn_name"].map(fams).fillna(0).astype(int)
     return out.sort_values(["applicant", "families"], ascending=[True, False]).reset_index(drop=True)
+
+
+def merged_pairs(names_table):
+    """[OURS] every pair of different cleaned names that the method puts in the same applicant, leaving out the names
+    moved by an ownership fact (they are checked by their source): the population of the precision sample (3.3)."""
+    from itertools import combinations
+    t = names_table[names_table["owner"].isna() | (names_table["owner"] == "")].drop_duplicates("cleaned")
+    rows = [(app, a, b) for app, g in t.groupby("applicant") for a, b in combinations(sorted(g["cleaned"]), 2)]
+    return pd.DataFrame(rows, columns=["applicant", "name_a", "name_b"])
+
+
+def sample_pairs(pairs, n, seed=42):
+    """[OURS] a random sample of n pairs that is stable: each pair gets a pseudo-random number from its own two names
+    (md5 of seed|name_a|name_b) and the n smallest are taken. A pair that comes or goes elsewhere in the population
+    does not reshuffle the sample, so the labels written by hand stay valid when the data change a little."""
+    import hashlib
+    key = (str(seed) + "|" + pairs["name_a"] + "|" + pairs["name_b"]).map(lambda x: hashlib.md5(x.encode()).hexdigest())
+    return pairs.assign(_k=key).sort_values("_k").head(n).drop(columns="_k").reset_index(drop=True)
+
+
+def precision_from_labels(sample, labels):
+    """[OURS] share of the sampled pairs labelled 1 (same organisation), with a 95% Wilson interval; pairs without a
+    label are counted apart. labels: DataFrame name_a, name_b, label (1 same organisation, 0 different)."""
+    labels = labels.reindex(columns=["name_a", "name_b", "label", "note"])
+    lab = sample.merge(labels.drop_duplicates(["name_a", "name_b"]), on=["name_a", "name_b"], how="left")
+    done = pd.to_numeric(lab["label"], errors="coerce").dropna()
+    n, k = len(done), done.sum()
+    if n == 0:
+        return {"labelled": 0, "to label": len(lab), "precision": np.nan, "95% low": np.nan, "95% high": np.nan}, lab
+    p, z = k / n, 1.96
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return {"labelled": n, "to label": len(lab) - n, "precision": p, "95% low": centre - half, "95% high": centre + half}, lab
+
+
+def cofiling_candidates(links, min_shared=3, top=40):
+    """[OURS] candidate ownership links that no name can show: pairs of applicants that file many families TOGETHER.
+    share = shared families / families of the smaller applicant (a subsidiary that files with its parent has a high
+    share). A candidate is not a proof (universities and firms co-file in research partnerships): each one is
+    confirmed with a public source before it goes into config/step2_owners.csv."""
+    fams = links.groupby("applicant")["unit_id"].nunique()
+    pairs = links[["unit_id", "applicant"]].drop_duplicates()
+    pairs = pairs[pairs["applicant"].isin(fams[fams >= min_shared].index)]
+    m = pairs.merge(pairs, on="unit_id")
+    m = m[m["applicant_x"] < m["applicant_y"]]
+    shared = m.groupby(["applicant_x", "applicant_y"])["unit_id"].nunique().rename("shared families").reset_index()
+    shared = shared[shared["shared families"] >= min_shared]
+    shared["families (first)"] = shared["applicant_x"].map(fams)
+    shared["families (second)"] = shared["applicant_y"].map(fams)
+    shared["share of the smaller"] = shared["shared families"] / shared[["families (first)", "families (second)"]].min(axis=1)
+    out = shared.rename(columns={"applicant_x": "first", "applicant_y": "second"})
+    return out.sort_values(["share of the smaller", "shared families"], ascending=False).head(top).reset_index(drop=True)
 
 
 def name_disagreements(names_table, reference, raw, top=40):

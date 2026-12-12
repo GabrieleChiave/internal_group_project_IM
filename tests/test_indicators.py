@@ -313,7 +313,8 @@ OWNERS = [
 def test_brand_key():
     assert L.brand_key("SONY PICTURES ENTERTAINMENT", GENERIC) == "SONY"
     assert L.brand_key("HARBIN ENGINEERING UNIVERSITY", GENERIC) == "HARBIN ENGINEERING"
-    assert L.brand_key("HARBIN INSTITUTE OF TECHNOLOGY", GENERIC) == "HARBIN INSTITUTE OF"   # at most 3 words
+    assert L.brand_key("HARBIN INSTITUTE OF TECHNOLOGY", GENERIC) == "HARBIN INSTITUTE OF TECHNOLOGY"
+    assert L.brand_key("HARBIN INSTITUTE OF TECHNOLOGY", GENERIC, max_words=3) == "HARBIN INSTITUTE OF"
     assert L.brand_key("CHINA", GENERIC) == "CHINA"
 
 
@@ -350,3 +351,36 @@ def test_harmonise():
 def test_harmonise_individuals():
     t = L.harmonise(["WANG WEI", "WANG LEI", "WANGSU TECH"], set(), individuals={"WANG WEI", "WANG LEI"})
     assert t["applicant"].nunique() == 3                                     # a surname is not a brand
+
+
+def test_generic_words():
+    first = pd.Series({"SHANGHAI": 5000, "SONY": 900})
+    inner = pd.Series({"OCEAN": 12, "SONY": 1})
+    g = L.generic_words(first, 3000, inner, 5, places={"GUILIN"}, language={"OF"})
+    assert g == {"SHANGHAI", "OCEAN", "GUILIN", "OF"}
+    assert L.inner_word_counts(["A OCEAN B", "C OCEAN", "OCEAN D"])["OCEAN"] == 2      # not as first word
+
+
+def test_merged_pairs_and_precision():
+    t = pd.DataFrame({"cleaned": ["SONY", "SONY EUROPE", "SONY PICTURES", "WASS", "FINCANTIERI"],
+                      "owner": [None, None, None, "F", "F"], "applicant": ["SONY"] * 3 + ["F", "F"]})
+    pairs = L.merged_pairs(t)
+    assert len(pairs) == 3                                                 # owned names left out
+    labels = pd.DataFrame({"name_a": ["SONY", "SONY"], "name_b": ["SONY EUROPE", "SONY PICTURES"], "label": [1, 0]})
+    res, _ = L.precision_from_labels(pairs, labels)
+    assert res["labelled"] == 2 and res["to label"] == 1 and res["precision"] == 0.5
+    assert 0 < res["95% low"] < 0.5 < res["95% high"] < 1
+
+
+def test_cofiling_candidates():
+    links = pd.DataFrame({"unit_id": [1, 1, 2, 2, 3, 3, 4], "applicant": ["P", "S", "P", "S", "P", "S", "P"]})
+    c = L.cofiling_candidates(links, min_shared=3)
+    assert c.loc[0, "first"] == "P" and c.loc[0, "second"] == "S"
+    assert c.loc[0, "shared families"] == 3 and c.loc[0, "share of the smaller"] == 1.0
+
+
+def test_sample_pairs_is_stable():
+    pairs = pd.DataFrame({"applicant": "X", "name_a": [f"A{i}" for i in range(50)], "name_b": [f"B{i}" for i in range(50)]})
+    s1 = L.sample_pairs(pairs, 10)
+    s2 = L.sample_pairs(pairs.drop(index=[i for i in range(50) if f"A{i}" not in set(s1["name_a"])][:5]), 10)
+    assert list(s1["name_a"]) == list(s2["name_a"])          # removing pairs outside the sample changes nothing

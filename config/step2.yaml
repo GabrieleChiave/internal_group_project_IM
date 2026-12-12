@@ -52,23 +52,34 @@ vehicle_type_codes:       # (6.1) indexing codes under B63G 8/001: the vehicle t
 # gold standard. Ours (src/landscape_step2.py, section 1b) has no hand-written spelling rules:
 #   1. ownership: who owns whom cannot be read from names. owners_file lists the names of firms owned by another group
 #      (WASS -> Fincantieri), with the source of each fact;
-#   2. brand key: the first word of the cleaned name, plus the next words while the word is generic, i.e. it starts at
-#      least `generic_min_names` names in all of PATSTAT (SHANGHAI, CHINA, UNIVERSITY...); at most `key_max_words` words;
+#   2. brand key: the first word of the cleaned name, plus the next words while the word is generic: it starts at least
+#      `generic_min_names` names in all of PATSTAT, or appears inside at least `generic_min_inner` names of the sector,
+#      or is a Chinese city (GeoNames), or a word of the language (OF, AND, UNIVERSIDAD, NORTH... LANGUAGE_WORDS);
 #   3. containment: a name that contains the whole name of another applicant joins it (`name_containment`).
-# The value of generic_min_names is chosen in 3.1 on two references: the gold standard of the course and our names
-# checked by hand (reference_names_file). Every merge is listed in outputs/tables/step2_name_mapping.csv.
+# The two thresholds are chosen in 3.1 on two references: the gold standard of the course and our names checked by
+# hand (reference_names_file); 3.3 measures the precision on a sample of merged pairs labelled by hand.
 # -----------------------------------------------------------------------------------------------------
 owners_file: config/step2_owners.csv
                           # one row per name of an owned firm: phrase (whole words in the cleaned name), match ("word":
-                          # anywhere; "start": at the start), unless (words that exclude the row), owner, relation, source
-generic_grid: [100, 200, 300, 500, 700, 1000, 1500, 2000, 3000, 5000, 7000, 10000, 20000]
-                          # (3.1) the values of generic_min_names tried on the two references
-generic_min_names: auto   # (3.1) "auto": the value of generic_grid with the highest mean F1 on the two references
-key_max_words: 3          # (3.2) at most 3 words in the brand key (HARBIN INSTITUTE OF; UNITED STATES OF)
+                          # anywhere; "start": at the start), unless (words that exclude the row), owner, relation, source.
+                          # The rows "the group itself" give the parent's own names the same label as its subsidiaries
+generic_grid_names: [1000, 2000, 3000, 5000, 10000]
+                          # (3.1) values tried for generic_min_names (PATSTAT names that start with the word)
+generic_grid_inner: [3, 5, 10, 20]
+                          # (3.1) values tried for generic_min_inner (sector names that contain the word, not first)
+generic_min_names: auto   # (3.1) "auto": the pair of values with the highest mean F1 on the two references
+generic_min_inner: auto
+key_max_words: 10         # (3.2) a safety cap on the words of the brand key (UNITED STATES OF AMERICA AS REPRESENTED...)
 name_containment: true    # (3.2) "QINGDAO ... CENTER OF HARBIN ENGINEERING UNIVERSITY" joins HARBIN ENGINEERING UNIVERSITY
 reference_names_file: config/step2_names_checked_by_hand.csv
                           # (3.1) the second reference: the 253 PATSTAT names that our first version merged with 43 rules
-                          # written by hand and checked name by name (8 Dec 2026); every other name is its own cleaned name
+                          # written by hand and checked name by name (8 Dec 2026); every other name is its own cleaned name.
+                          # It covers the large applicants only: it measures the recall well, the precision badly
+                          # (correct merges of small groups count as errors), hence the sample of name_pair_labels_file
+name_pair_sample: 100     # (3.3) pairs of names merged by the method, drawn at random (seed of config/step0.yaml)
+name_pair_labels_file: config/step2_name_pair_labels.csv
+                          # (3.3) hand labels of the sample: name_a, name_b, label (1 same organisation, 0 different), note
+cofiling_min_shared: 3    # (3.3) candidate ownership links: pairs of applicants with at least 3 families filed together
 applicant_names_file: outputs/tables/step2_applicant_names.csv
                           # (3.2) PATSTAT name -> applicant, written by notebook 02 and read by notebooks 03, 04 and 06
 
