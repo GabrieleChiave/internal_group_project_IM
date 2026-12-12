@@ -398,3 +398,18 @@ def test_sample_pairs_is_stable():
 
 def test_clean_name_full_width():
     assert L.clean_name("株式会社ＦＵＬＬＤＥＰＴＨ") == L.clean_name("FULLDEPTH CO LTD") == "FULLDEPTH"
+
+
+def test_prepare_applicants_country_from_ownership_fact(tmp_path):
+    raw = pd.DataFrame({"unit_id": [1, 2, 3], "year": 2020, "psn_id": [1, 2, 3],
+                        "psn_name": ["CRRC TIMES ELECTRIC", "CRRC TIMES ELECTRIC", "SOIL MACHINE DYNAMICS"],
+                        "psn_sector": "COMPANY", "ctry": ["", "", "GB"], "appln_auth": ["CN", "CN", "GB"]})
+    table = {n: "CRRC (WITH SMD)" for n in raw["psn_name"]}
+    no_fact = L.prepare_applicants(raw, "cleanco", table)
+    assert set(no_fact["ctry"]) == {"GB"}                     # the only known country in PATSTAT is the subsidiary's
+    f = tmp_path / "owners.csv"
+    f.write_text("phrase,match,unless,owner,country,relation,source\nCRRC,word,,CRRC (WITH SMD),CN,group,x\n"
+                 "HUANENG,word,,CHINA HUANENG GROUP,,group,x\n")
+    assert L.owner_countries(f) == {"CRRC (WITH SMD)": "CN"}
+    links = L.prepare_applicants(raw, "cleanco", table, countries=L.owner_countries(f))
+    assert set(links["ctry"]) == {"CN"} and set(links["ctry_source"]) == {"ownership fact"}

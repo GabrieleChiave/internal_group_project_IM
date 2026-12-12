@@ -160,12 +160,24 @@ def brand_key(clean, generic, max_words=10):
 
 
 def load_owners(path):
-    "[OURS] config/step2_owners.csv: phrase, match (word | start), unless, owner, relation, source; one row per name."
+    """[OURS] config/step2_owners.csv: phrase, match (word | start), unless, owner, country, relation, source; one row
+    per name. country: only where the owner's country differs from the one PATSTAT gives most often (owner_countries)."""
     try:
         df = pd.read_csv(path, keep_default_na=False)
     except FileNotFoundError:
         return []
     return df.to_dict("records")
+
+
+def owner_countries(path):
+    """[OURS] {owner: country} from the rows of config/step2_owners.csv with a country. Used by prepare_applicants for
+    groups whose families with a country in PATSTAT are mostly those of a foreign subsidiary (CRRC: the Chinese records
+    often lack the country, those of its UK company SMD have it)."""
+    o = pd.DataFrame(load_owners(path))
+    if o.empty or "country" not in o:
+        return {}
+    o = o[o["country"] != ""]
+    return dict(zip(o["owner"], o["country"]))
 
 
 def owner_of(clean, owners):
@@ -256,11 +268,12 @@ def naming_table(path):
 NON_NATIONAL_OFFICES = {"WO", "EP", "EA", "AP", "OA", "GC"}      # PCT and regional offices: no country of the owner
 
 
-def prepare_applicants(raw, method, table=None, country_fallback=True):
+def prepare_applicants(raw, method, table=None, country_fallback=True, countries=None):
     """[COURSE 11 §2.3 prepare_applicants, adapted: naming as parameters; one type per applicant]
     From (unit_id, year, person) rows to one row per (unit_id, applicant) with type and country.
     [OURS] country_fallback: an applicant that has no country on any of its families (frequent at CN, JP, KR: 10 §7.2)
-    gets the national office where it filed, if it filed at one national office only; `ctry_source` says which."""
+    gets the national office where it filed, if it filed at one national office only; `ctry_source` says which.
+    [OURS] countries: {applicant: country} from the ownership facts (owner_countries), used before PATSTAT."""
     df = raw.copy()
 
     # 1. the consolidated name of each applicant
@@ -280,6 +293,10 @@ def prepare_applicants(raw, method, table=None, country_fallback=True):
     main_country = known.groupby("applicant")["ctry"].agg(lambda c: c.value_counts().index[0])
     df["ctry_source"] = np.where(df["applicant"].isin(main_country.index), "PATSTAT", None)   # [OURS]
     df["ctry"] = df["applicant"].map(main_country)
+    if countries:                                         # [OURS] the country of the owner, from its source
+        fact = df["applicant"].isin(set(countries))
+        df.loc[fact, "ctry"] = df.loc[fact, "applicant"].map(countries)
+        df.loc[fact, "ctry_source"] = "ownership fact"
 
     # 3b. [OURS] fallback: the single national filing office of the applicants without any country
     if country_fallback and "appln_auth" in df:
