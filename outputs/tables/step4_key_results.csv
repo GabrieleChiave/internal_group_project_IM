@@ -7,15 +7,15 @@ section,result,value
 6.1,firms in the check at T = 2015,10
 6.1,Spearman with the outcome: recipe with all families compared together (top3),0.28
 6.1,Spearman with the outcome: recipe (top3; range of the 4 aggregations) / families / past impact,0.29 (0.23 to 0.38) / -0.20 / 0.41
-6.2,firms of the shortlist with at least 3 newest families,30 of 40
-6.3,Spearman between the two firm rankings (firms with ≥ 3 newest families),0.89
-6.2,rank 1,"CRRC (WITH SMD) (CN, future score 549, 31 newest families)"
-6.2,rank 2,"KONGSBERG MARITIME (NO, future score 215, 4 newest families)"
-6.2,rank 3,"PETROLEO BRASILEIRO S A PETROBRAS (BR, future score 177, 6 newest families)"
-6.2,rank 4,"RAYTHEON (US, future score 163, 5 newest families)"
-6.2,rank 5,"CHINA HUANENG GROUP (CN, future score 148, 12 newest families)"
-6.2,rank 6,"QINGDAO PENGPAI OCEAN EXPLORATION TECHNOLOGY (CN, future score 133, 9 newest families)"
-6.2,rank 7,"CSSC (CHINA STATE SHIPBUILDING CORP) (CN, future score 125, 162 newest families)"
-6.2,rank 8,"SAUDI ARAMCO (SA, future score 116, 3 newest families)"
-6.2,rank 9,"SAIPEM (IT, future score 116, 6 newest families)"
-6.2,rank 10,"STATE GRID CORPORATION OF CHINA (CN, future score 115, 21 newest families)"
+6.2,firms of the shortlist with at least 3 newest families,29 of 40
+6.3,Spearman between the two firm rankings (firms with ≥ 3 newest families),0.83
+6.2,rank 1,"CRRC (WITH SMD) (CN, future score 613, 31 newest families)"
+6.2,rank 2,"KONGSBERG MARITIME (NO, future score 240, 4 newest families)"
+6.2,rank 3,"RAYTHEON (US, future score 182, 5 newest families)"
+6.2,rank 4,"CHINA HUANENG GROUP (CN, future score 165, 12 newest families)"
+6.2,rank 5,"QINGDAO PENGPAI OCEAN EXPLORATION TECHNOLOGY (CN, future score 149, 9 newest families)"
+6.2,rank 6,"CSSC (CHINA STATE SHIPBUILDING CORP) (CN, future score 140, 162 newest families)"
+6.2,rank 7,"SAUDI ARAMCO (SA, future score 130, 3 newest families)"
+6.2,rank 8,"SAIPEM (IT, future score 129, 6 newest families)"
+6.2,rank 9,"STATE GRID CORPORATION OF CHINA (CN, future score 129, 21 newest families)"
+6.2,rank 10,"KAWASAKI HEAVY INDUSTRIES (JP, future score 128, 6 newest families)"

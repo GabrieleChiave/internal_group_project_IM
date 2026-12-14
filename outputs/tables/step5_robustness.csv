@@ -1,18 +1,23 @@
 firm,quadrant,reading,same quadrant (share of 16 variants),stable,other quadrant most often
-CSSC (CHINA STATE SHIPBUILDING CORP),Leaders,not feasible for the client,1.0,yes,
-STATE GRID CORPORATION OF CHINA,Leaders,not feasible for the client,0.5,no,Visionaries
-DEEPINFAR OCEAN TECHNOLOGY,Visionaries,not feasible for the client,1.0,yes,
-CNOOC (CHINA NATIONAL OFFSHORE OIL CORP),Visionaries,not feasible for the client,0.3125,no,Niche players
+CSSC (CHINA STATE SHIPBUILDING CORP),Leaders,not feasible for the client,0.875,yes,
 HANWHA,Niche players,,1.0,yes,
-THYSSENKRUPP (TKMS ATLAS ELEKTRONIK),Leaders,,0.75,yes,
-OCEANEERING INTERNATIONAL,Challengers,partner?,0.5,no,Leaders
+CNOOC (CHINA NATIONAL OFFSHORE OIL CORP),Visionaries,not feasible for the client,0.75,yes,
+DEEPINFAR OCEAN TECHNOLOGY,Visionaries,not feasible for the client,1.0,yes,
+STATE GRID CORPORATION OF CHINA,Visionaries,not feasible for the client,0.75,yes,
+THYSSENKRUPP (TKMS ATLAS ELEKTRONIK),Leaders,,0.625,no,Visionaries
+OCEANEERING INTERNATIONAL,Leaders,,0.875,yes,
 ARTIFICIAL INTELLIGENCE ROBOT,Niche players,,1.0,yes,
+HANGZHOU CHANGDONG INTELLIGENT TECHNOLOGY,Niche players,not feasible for the client,0.75,yes,
 RAYTHEON,Leaders,,1.0,yes,
 CETC OCEAN,Niche players,not feasible for the client,1.0,yes,
-LIG NEX1,Niche players,,0.875,yes,
-HANGZHOU CHANGDONG INTELLIGENT TECHNOLOGY,Niche players,not feasible for the client,0.625,no,Challengers
 KAWASAKI HEAVY INDUSTRIES,Leaders,,1.0,yes,
-CHINA SOUTHERN POWER GRID,Niche players,not feasible for the client,1.0,yes,
 SAUDI ARAMCO,Leaders,,0.875,yes,
 DONGGUAN QIQU ROBOT TECHNOLOGY,Niche players,not feasible for the client,1.0,yes,
-BOEING,Challengers,partner?,1.0,yes,
+LIG NEX1,Niche players,,0.75,yes,
+CHINA SOUTHERN POWER GRID,Niche players,not feasible for the client,1.0,yes,
+BOEING,Leaders,,0.5,no,Challengers
+SEABED GEOSOLUTIONS,Challengers,partner?,1.0,yes,
+SUBSEA 7,Challengers,partner?,1.0,yes,
+NAVAL GROUP,Niche players,,0.375,no,Visionaries
+CGG SERVICES,Challengers,partner?,0.875,yes,
+MAGSEIS FF,Leaders,,0.625,no,Visionaries
