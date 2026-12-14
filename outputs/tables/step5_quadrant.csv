@@ -8,7 +8,7 @@ SAUDI ARAMCO,firm,SA,20,yes,83.02777777777777,129.7,175.8,3,,True,Leaders,,0.875
 KAWASAKI HEAVY INDUSTRIES,firm,JP,27,yes,79.3216748768473,128.2,195.2,6,,True,Leaders,,1.0,yes,yes,
 THYSSENKRUPP (TKMS ATLAS ELEKTRONIK),firm,DE,107,yes,73.46741854636592,116.7,189.2,11,,True,Leaders,,0.625,no,yes,
 OCEANEERING INTERNATIONAL,firm,US,53,yes,72.65148508898508,99.1,167.7,6,,True,Leaders,,0.875,yes,yes,
-MAGSEIS FF,firm,US,15,yes,76.96919746919745,80.8,151.9,1,,False,Leaders,,0.625,no,yes,yes
+MAGSEIS FF,firm,US,15,yes,76.96919746919745,80.8,151.9,1,"TGS (Magseis Fairfield acquired by TGS, Jan 2023)",False,Leaders,,0.625,no,yes,yes
 BOEING,firm,US,26,yes,83.45050505050506,78.9,76.6,2,,True,Leaders,,0.5,no,yes,yes
 CHINA SOUTHERN POWER GRID,firm,CN,21,no,64.32034632034632,78.2,61.2,2,,False,Niche players,not feasible for the client,1.0,yes,yes,yes
 TIANJIN HANHAI LANFAN MARINE TECHNOLOGY,young firm (start-up proxy),CN,19,no,,74.6,58.5,6,,False,Niche players,not feasible for the client,,,no,
