@@ -123,6 +123,10 @@ screen:
   min_families: 5              # at least 5 families in the sector, 1990-2025
   min_families_since_split: 1  # still active in the sector after split_year
   top: 40                      # rows saved for Step 3
+  # [VARIANT course-gate] as tutorial 40 §3.2: the firms saved for Step 3 are the first `top` with at least
+  # min_families families in the window of Step 3, ranked by those families (TOP = n_families[n >= MIN].head(N)).
+  # All of them pass the gate of Step 3, so all have a present score. Not on main: a test, on its own branch.
+  course_gate: {window: [2010, 2018], min_families: 10}
   restricted_countries: [CN, RU]
     # NOT an exclusion: these firms stay in the shortlist, in the scores (Step 3) and in the Magic Quadrant (Step 5),
     # because they are the competitive field the client faces. The shortlist marks them "deal feasible for the
