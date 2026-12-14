@@ -2,19 +2,19 @@ section,result,value
 2,families in the window 2010-2018,3699
 2,families of the window with a complete 5-year citation window (%),99.5
 2,families in a CPC subclass x year cohort (others: year only) (%),50.3
-3,firms of the shortlist scored (at least 10 families in the window) / candidates,22 / 40
+3,firms of the shortlist scored (at least 5 families in the window) / candidates,28 / 40
 5.1,mean normalised 5-year citations: families filed only in China / others,1.00 / 1.00
-6.2,scored firms with at least 5 EP applications in the window,10 of 22
-8,Spearman correlation between ranking A (mean) and B (RRF),0.93
-9,lowest Spearman correlation with our ranking (scheme),0.64 (without influence)
+6.2,scored firms with at least 5 EP applications in the window,13 of 28
+8,Spearman correlation between ranking A (mean) and B (RRF),0.95
+9,lowest Spearman correlation with our ranking (scheme),0.72 (without influence)
 9,firms in the top 5 under every weighting,BOEING
-8.3,rank 1,"BOEING (US, score 83.5)"
-8.3,rank 2,"SAUDI ARAMCO (SA, score 83.0)"
-8.3,rank 3,"SUBSEA 7 (GB, score 81.3)"
-8.3,rank 4,"SEABED GEOSOLUTIONS (NL, score 79.5)"
-8.3,rank 5,"KAWASAKI HEAVY INDUSTRIES (JP, score 79.3)"
-8.3,rank 6,"CGG SERVICES (FR, score 78.4)"
-8.3,rank 7,"RAYTHEON (US, score 77.2)"
-8.3,rank 8,"MAGSEIS FF (US, score 77.0)"
-8.3,rank 9,"CSSC (CHINA STATE SHIPBUILDING CORP) (CN, score 75.8)"
-8.3,rank 10,"THYSSENKRUPP (TKMS ATLAS ELEKTRONIK) (DE, score 73.5)"
+8.3,rank 1,"BOEING (US, score 84.8)"
+8.3,rank 2,"SUBSEA 7 (GB, score 84.2)"
+8.3,rank 3,"SAUDI ARAMCO (SA, score 83.6)"
+8.3,rank 4,"KAWASAKI HEAVY INDUSTRIES (JP, score 81.7)"
+8.3,rank 5,"SEABED GEOSOLUTIONS (NL, score 80.4)"
+8.3,rank 6,"MAGSEIS FF (US, score 79.2)"
+8.3,rank 7,"CGG SERVICES (FR, score 78.9)"
+8.3,rank 8,"RAYTHEON (US, score 78.5)"
+8.3,rank 9,"CSSC (CHINA STATE SHIPBUILDING CORP) (CN, score 77.3)"
+8.3,rank 10,"KONGSBERG MARITIME (NO, score 75.0)"
