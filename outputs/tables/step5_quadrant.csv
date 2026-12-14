@@ -24,7 +24,7 @@ HANGZHOU CHANGDONG INTELLIGENT TECHNOLOGY,young firm (start-up proxy),CN,23,no,6
 DONGGUAN QIQU ROBOT TECHNOLOGY,young firm (start-up proxy),CN,17,no,63.77272727272727,0.0,0.0,0,,False,Niche players,not feasible for the client,1.0,yes,yes,yes
 NANTONG HAIOU LIFT SAVING PROTECTION EQUIPMENT,firm,CN,9,no,,0.0,0.0,0,,False,Niche players,not feasible for the client,,,no,yes
 CRRC (WITH SMD),firm,CN,61,no,,613.3,212.3,31,,True,Visionaries,not feasible for the client,,,no,
-KONGSBERG MARITIME,firm,NO,14,yes,,239.8,309.7,4,,False,Visionaries,acquisition target?,,,no,
+KONGSBERG MARITIME,firm,NO,14,yes,,239.8,309.7,4,,True,Visionaries,partner?,,,no,
 CHINA HUANENG GROUP,firm,CN,32,no,,164.9,143.3,12,,False,Visionaries,not feasible for the client,,,no,
 QINGDAO PENGPAI OCEAN EXPLORATION TECHNOLOGY,young firm (start-up proxy),CN,16,no,,149.0,116.3,9,,False,Visionaries,not feasible for the client,,,no,
 SAIPEM,firm,IT,22,yes,,129.2,198.5,6,,True,Visionaries,partner?,,,no,
@@ -38,4 +38,4 @@ XIAN THERMAL POWER RESEARCH INSTITUTE,firm,CN,32,no,,107.5,83.5,10,,False,Vision
 CHINA THREE GORGES CORP,firm,CN,56,no,,90.8,71.7,11,,True,Visionaries,not feasible for the client,,,no,
 HUNAN GUOTIAN ELECTRONIC TECHNOLOGY,young firm (start-up proxy),CN,13,no,,84.5,65.8,12,,False,Visionaries,not feasible for the client,,,no,
 KUNMING HAIWEI ELECTROMECHANICAL TECHNOLOGY RESEARCH INSTITUTE,young firm (start-up proxy),CN,19,no,,80.9,63.5,8,,False,Visionaries,not feasible for the client,,,no,
-EQUINOR ENERGY,firm,NO,15,yes,,79.1,98.8,8,,False,Visionaries,acquisition target?,,,no,
+EQUINOR ENERGY,firm,NO,15,yes,,79.1,98.8,8,,True,Visionaries,partner?,,,no,
