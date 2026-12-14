@@ -44,4 +44,5 @@ robustness_schemes:         # 40 §9: other weights to test (plus "equal" and "w
 current_owner:
   SEABED GEOSOLUTIONS: 'PXGEO (bought the business, technology and IP from Fugro, June 2021)'
   FAIRFIELD INDUSTRIES: 'TGS (seismic technologies sold to Magseis, 2019 = Magseis Fairfield; acquired by TGS, Jan 2023)'
+  MAGSEIS FF: 'TGS (Magseis Fairfield acquired by TGS, Jan 2023)'      # [VARIANT recent-window] in the 40 of this variant
   CGG SERVICES: 'Viridien (CGG renamed, May 2024)'

@@ -21,22 +21,22 @@ Team 39 · Underwater drones · client: Fincantieri. Notebook `notebooks/05_step
 
 ## B. Results
 
-PROD run of 12 December 2026 (firms named with the harmonisation of Step 2).
+Variant run of 14 December 2026 (branch `variant/course-gate`): the 40 firms are the first by families 2015–2022 (Step 2), firms named with the harmonisation of Step 2.
 
-**Firms (2).** 24 firms scored on both axes, 16 below the gate of Step 3 (future score only). Cuts (medians of the 24): present 71.9, future 78.7. Rank correlation between present and future: 0.11: the two axes say different things, as the lecture expects.
+**Firms (2).** 22 firms scored on both axes, 18 below the gate of Step 3 (future score only). Cuts (medians of the 22): present 71.7, future 78.6. Rank correlation between present and future: 0.28: the two axes say different things, as the lecture expects.
 
-**Quadrants (3).** 7 Leaders, 5 Challengers, 5 Visionaries and 7 Niche players among the scored firms; below the gate, 12 Visionaries and 4 Niche players.
+**Quadrants (3).** 8 Leaders, 3 Challengers, 3 Visionaries and 8 Niche players among the scored firms; below the gate, 13 Visionaries and 5 Niche players.
 
-| Quadrant | Feasible for the client (reading) | Not feasible (CN) |
+| Quadrant | Feasible for the client (reading) | Not feasible (CN, RU) |
 |---|---|---|
-| Leaders | Raytheon, Saudi Aramco, Kawasaki HI, TKMS; Thales and Boeing on fewer than 3 newest families | CSSC |
-| Challengers (*partner?*) | Subsea 7, IHI, CGG, Lockheed Martin, Seabed Geosolutions: high present score, few or no newest families | – |
-| Visionaries | *acquisition target?*: **Exail** (129, below the gate); *partner?* (large groups): Saipem, BAE Systems (both below the gate), Oceaneering | State Grid, Deepinfar, CNOOC, China Southern Power Grid; below the gate CRRC (680), China Huaneng Group and six other firms |
-| Niche players | Artificial Intelligence Robot (2 newest families), Naval Group, LIG Nex1, Hanwha, Samsung HI; below the gate Mitsubishi HI, Mitsui, Schlumberger | CETC Ocean, Hangzhou Changdong, Robosea |
+| Leaders | Raytheon, Saudi Aramco, Kawasaki HI, TKMS, Oceaneering; Magseis FF and Boeing on fewer than 3 newest families | CSSC |
+| Challengers (*partner?*) | Subsea 7, Seabed Geosolutions, CGG: high present score, one or no newest family | – |
+| Visionaries | *acquisition target?*: **Exail** (116, below the gate); *partner?* (large groups, all below the gate): Kongsberg Maritime (240), Saipem (129), BAE Systems (124), Equinor (79) | State Grid, Deepinfar, CNOOC; below the gate CRRC (613), China Huaneng Group, Qingdao Pengpai and seven other firms |
+| Niche players | Artificial Intelligence Robot (2 newest families), Naval Group, LIG Nex1, Hanwha | China Southern Power Grid, CETC Ocean, Hangzhou Changdong, Dongguan Qiqu; below the gate Tianjin Hanhai, Robosea, Rubin (RU), Shanghai Auto Subsea, Nantong |
 
-**Stability (4).** 17 of 24 scored firms keep their quadrant in at least 75% of the 16 variants. Not stable: Naval Group (38%, else Visionary), Samsung HI, Oceaneering, Thales and China Southern Power Grid (50%; else Challenger, Leader, Visionary, Niche player), TKMS (62%, else Visionary), IHI (62%, else Niche player).
+**Stability (4).** 18 of 22 scored firms keep their quadrant in at least 75% of the 16 variants. Not stable: Naval Group (38%, else Visionary), Boeing (50%, else Challenger), TKMS and Magseis FF (62%, else Visionary).
 
-**Reading for Step 6.** Three of the five Challengers (CGG, Seabed Geosolutions, Lockheed Martin) have **no** newest family: a strong portfolio of the past, not a capability that is still growing in the sector. Two of them have changed hands (Step 3: Viridien, PXGEO). The only acquisition target among the feasible firms is **Exail** (7 newest families). Artificial Intelligence Robot, a possible target in the earlier run, is now a Niche player, because the future-score cut rose from 66 to 79 (2 newest families). Raytheon becomes a stable Leader with 5 newest families, once its US subsidiaries are merged.
+**Reading for Step 6.** The feasible Visionaries are the pool Step 6 chooses from: one acquisition target (**Exail**, 7 newest families) and four large groups to partner with. Kongsberg Maritime has the highest future score among them, Saipem the second, both below the gate of Step 3 (5 families in 2010–2018 each). Two of the three Challengers have changed hands (Step 3: Viridien, PXGEO) and have no newest family: a strong portfolio of the past, not a capability still growing in the sector. Artificial Intelligence Robot stays a Niche player (2 newest families).
 
 ## B2. Sizes used for the list of large groups (checked 9 Dec 2026)
 
@@ -45,13 +45,15 @@ PROD run of 12 December 2026 (firms named with the harmonisation of Step 2).
 | Fincantieri (client) | revenue EUR 9.2bn (2025); EUR 500m capital increase (Feb 2026) for selective acquisitions | – | Fincantieri, 2025 results press release (25 Mar 2026) |
 | Oceaneering International | revenue USD 2.8bn (2025); market value USD 3.4–4.8bn (2026) | yes | Oceaneering, Q4 and FY 2025 results; market data |
 | Exail Technologies | revenue EUR 503m (2025); market value about EUR 2.1–2.3bn (2026) | no: possible target; French screening of foreign investment is a risk (defence supplier, mine countermeasures) | Exail, 2025 annual results (18 Mar 2026); market data |
+| Kongsberg Maritime | part of Kongsberg Gruppen (state about 50%) until the demerger; listed on Oslo Børs since 23 Apr 2026 with state ownership unchanged | yes | Kongsberg, demerger press release; MarketScreener (listing, 23 Apr 2026) |
+| Equinor | Norwegian state oil company (state about 67%) | yes | Equinor, annual report 2025 |
 | CGG (Viridien) | revenue USD 1.07bn (2025); market value about USD 0.7–1.0bn (2026) | no | Viridien, 2025 annual results (26 Feb 2026); market data |
 
 ## C. Limitations
 
 - The quadrant is relative: a Niche player of this field can still be a strong firm in absolute terms.
 - The firms below the gate of Step 3 have no present score: their vertical position in the band carries no value.
-- The cuts are medians of 24 firms: firms close to a cut are flagged by the stability check rather than read literally.
+- The cuts are medians of 22 firms: firms close to a cut are flagged by the stability check rather than read literally.
 - The list of large groups is a judgement, written in the config so that anyone can change it and rerun.
 
 ## D. Use of generative AI

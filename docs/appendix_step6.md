@@ -23,17 +23,17 @@ Team 39 · Underwater drones · client: Fincantieri. Notebook `notebooks/06_step
 
 ## B. Results
 
-PROD run of 12 December 2026 (firms named with the harmonisation of Step 2, section B of its appendix). Compared with the runs of 9 December, Saipem has 18 families instead of 12 (its US and Brazilian companies are now merged), Raytheon enters the candidates (5 newest families once its US subsidiaries are merged) and Equinor leaves them (no longer in the first 40 of the Step 2 shortlist); the pick and its reading do not change.
+Variant run of 14 December 2026 (branch `variant/course-gate`: the 40 firms of the quadrant are the first by families 2015–2022, Step 2). Compared with the main run, Kongsberg Maritime and Equinor enter the candidates and Saipem goes from 6th to 8th of 40 for the future score (scores are relative to the mean of the 40 firms); its own patent measures do not change. The pick and its reading do not change; section 4.4 compares it with Kongsberg Maritime, the candidate with the highest future score.
 
-**Candidates (2).** Feasible, future score above the median (79), at least 3 newest families: Raytheon (202), Saudi Aramco (144), Saipem (143), Kawasaki HI (142), BAE Systems (138), TKMS (130), Exail (129, being bought by Thales), Oceaneering (110).
+**Candidates (2).** Feasible, future score above the median (79), at least 3 newest families: Kongsberg Maritime (240), Raytheon (182), Saudi Aramco (130), Saipem (129), Kawasaki HI (128), BAE Systems (124), TKMS (117), Exail (116, being bought by Thales), Oceaneering (99), Equinor (79).
 
-**Saipem (2).** The Step 4 future score is reproduced exactly from the family scores. Saipem: 6 newest families, future score 143 (6th of the 40 firms; cut 79), no present score (below the gate of Step 3): **Visionary**, reading *partner?* (large group), with BAE Systems and Oceaneering; unlike them, Italian and linked to the client by the 2024 memorandum.
+**Saipem (2).** The Step 4 future score is reproduced exactly from the family scores. Saipem: 6 newest families, future score 129 (8th of the 40 firms; cut 79), no present score (below the gate of Step 3): **Visionary**, reading *partner?* (large group), with Kongsberg Maritime, BAE Systems and Equinor; unlike them, Italian and linked to the client by the 2024 memorandum.
 
 **Core competences (3.1).**
 
 | | families | newest | CPC subclasses | main groups | offices per family | at 2+ offices (%) | highly cited (%) | sector firms citing it |
 |---|---|---|---|---|---|---|---|---|
-| **Saipem** | 18 | 6 | 14 | 31 | 3.12 (5th) | 83 | 17 (2nd) | 37 (4th) |
+| **Saipem** | 18 | 6 | 14 | 31 | 3.12 (6th) | 83 | 17 (2nd) | 37 (4th) |
 | Raytheon | 27 | 5 | 26 | 56 | 3.00 | 52 | 7 | 21 |
 | Saudi Aramco | 17 | 3 | 26 | 50 | 4.57 | 71 | 24 | 33 |
 | Kawasaki HI | 24 | 6 | 11 | 25 | 3.33 | 75 | 4 | 40 |
@@ -41,40 +41,59 @@ PROD run of 12 December 2026 (firms named with the harmonisation of Step 2, sect
 | TKMS | 88 | 11 | 35 | 73 | 3.19 | 68 | 5 | 78 |
 | Exail | 21 | 7 | 9 | 19 | 3.76 | 100 | 0 | 24 |
 | Oceaneering | 48 | 6 | 32 | 61 | 2.07 | 50 | 10 | 69 |
+| Kongsberg Maritime | 11 | 4 | 19 | 35 | 4.64 | 82 | 9 | 13 |
+| Equinor | 14 | 8 | 13 | 29 | 2.43 | 21 | 7 | 3 |
 | sector | | | | | 1.31 | 11 | 17 | |
 
-Saipem's families are international (3.12 offices per family, 5th of 8; 83% filed at two or more offices) and its past impact is in line with the sector: 17% of its labelled families became highly cited (sector 17%, 2nd among the candidates), 37 other firms of the sector cite it (4th of 8); its persistence is 0.60 (5th). The value of a Visionary is in the newest filings (6 newest families, future score 143).
+Saipem's families are international (3.12 offices per family, 6th of 10; 83% filed at two or more offices) and its past impact is in line with the sector: 17% of its labelled families became highly cited (sector 17%, 2nd among the candidates), 37 other firms of the sector cite it (4th of 10); its persistence is 0.60 (6th). The value of a Visionary is in the newest filings (6 newest families, future score 129).
 
 **RTA (3.2).** Saipem is specialised in F16L (pipes, laying and repair under water: 19.0), E21B (wells: 6.3), B63B (vessels and their equipment: 2.0) and B63G (underwater vessels: 1.9): the underwater vehicle subclasses of the sector plus subsea construction and well work, which the defence candidates lack.
 
 **Main CPC groups (3.3).** B63G8 (11 families), F16L1 (4), B63B27 (3), B63C11 (3), B63B21 (2), E21B33 (2), E21B19 (2), G01V1 (2), B63B22 (1), B60L53 (1); product links in `product_features`.
 
-**Fit (4).** Client portfolio (Fincantieri, WASS and the July 2026 acquisitions): 117 families, mainly B63B (49), B63H (16), F42B (15), B63G (13), H01M (10). Saipem: closeness 0.49, 39% of its technologies new to the client; Exail is closer (0.70) but adds less (12%); Saudi Aramco adds the most (51%) but is the farthest (0.35).
+**Fit (4).** Client portfolio (Fincantieri, WASS and the July 2026 acquisitions): 117 families, mainly B63B (49), B63H (16), F42B (15), B63G (13), H01M (10). Saipem: closeness 0.49, 39% of its technologies new to the client; Equinor (0.74) and Exail (0.70) are closer but add less (22%, 12%); Kongsberg Maritime is close to Saipem (0.54, 38%); Saudi Aramco adds the most (51%) but is the farthest (0.35).
 
 **VRIO (3.4).** V yes, R yes, I no, O yes: by the lecture's reading, **a temporary advantage**.
 
 | | Patent evidence | Answer |
 |---|---|---|
-| V | future score 143 (6th of 40; median 79); 3.12 offices per family (sector 1.31); highly cited 17% (sector 17%) | yes, in the newest filings |
-| R | specialised subclasses of Saipem and how many of the other 39 quadrant firms are specialised in them too: B63G (RTA 1.9) 27, B63B (2.0) 20, **F16L (19.0) 3**, **E21B (6.3) 5** | yes, in F16L and E21B: the fields where its drones are used, not the vehicle itself (B63G: 27 of the other 39 firms specialised) |
+| V | future score 129 (8th of 40; median 79); 3.12 offices per family (sector 1.31); highly cited 17% (sector 17%) | yes, in the newest filings |
+| R | specialised subclasses of Saipem and how many of the other 39 quadrant firms are specialised in them too: B63G (RTA 1.9) 28, B63B (2.0) 21, **F16L (19.0) 5**, **E21B (6.3) 5** | yes, in F16L and E21B: the fields where its drones are used, not the vehicle itself (B63G: 28 of the other 39 firms specialised) |
 | I | firms filing in 2018–2022: B63G 321, B63B 165, E21B 31, F16L 25; in both B63G and F16L (largest + most specialised subclass): **11** (among them Baker Hughes, CNOOC, DeepOcean, Equinor, Exail, Kawasaki HI) | no: more than 5 firms already combine the two fields |
 | O | Sonsub (Marghera, Trieste) designs, builds and operates the Hydrone drones; Hydrone-R under a ten-year Equinor contract; subsea services to the energy majors; already in defence with Hydrone-D, selected by the Italian Navy for its new-generation minehunters | yes (qualitative) |
 
-Reading: Saipem is not rare in the underwater vehicle itself (B63G: 27 of the other 39 firms specialised); its distinctive fields are subsea construction and well work, where its drones are used (F16L: only 3 other quadrant firms specialised; E21B: 5). Many of these families use a ROV as one step of the method (e.g. to release equipment from the vessel): they show know-how on where and how the drone works, which the client lacks, not on the drone. But the fusion with underwater vehicles is already pursued by 11 firms, mostly from offshore energy: an advantage that can be imitated. This supports an alliance rather than an acquisition: there is no reason to pay to own an advantage that is temporary, while a contract gives access to it now.
+Reading: Saipem is not rare in the underwater vehicle itself (B63G: 28 of the other 39 firms specialised); its distinctive fields are subsea construction and well work, where its drones are used (F16L: only 5 other quadrant firms specialised; E21B: 5). Many of these families use a ROV as one step of the method (e.g. to release equipment from the vessel): they show know-how on where and how the drone works, which the client lacks, not on the drone. But the fusion with underwater vehicles is already pursued by 11 firms, mostly from offshore energy: an advantage that can be imitated. This supports an alliance rather than an acquisition: there is no reason to pay to own an advantage that is temporary, while a contract gives access to it now.
 
 **AS-IS → TO-BE (4.2).** 17 subclasses on the map (`step6_as_is_to_be.csv`, figure `step6_as_is_to_be.png`). AS-IS the client is differentiating (RTA > 1) in H04L, H04W, G06Q, H02K, G01S, B63H, B63B, H01M, E21B and F42B (the highest: F42B torpedoes 15.7, H01M batteries 13.9, B63B 3.1), and basic in the subclasses of the underwater vehicles themselves: B63G 0.34, B63C 0.07, G05D 0.14, H04B 0.78. Saipem raises the client's position in **B63C** (0.07 → 0.19), **B63G** (0.34 → 0.55), **F16L** (0 → 2.53, from basic to differentiating) and **E21B** (1.93 → 2.51). Maturity of these subclasses in the sector: B63C 1.05 and B63G 1.01 (current hot topics), F16L 0.89 (modest development), E21B 0.81 (mature). Reading: Saipem moves the client's bubbles where the client is weakest, the vehicles and underwater work, and adds a field (subsea construction) that the client does not have; it does not make the client differentiating in B63G or B63C on its own, so the client's own effort (WASS, Graal Tech) remains needed. Adding Saipem's 18 families slightly dilutes the client's other subclasses (e.g. F42B 15.7 → 13.6): an arithmetic effect, not a loss.
 
-**Overlap (4.3).** The client has 143 main groups, 121 of them in groups that appear in the sector. Saipem: acquirer overlap 29% (the client files in 29% of Saipem's 31 groups; median of the candidates 34%), target overlap 7% (Saipem files in 7% of the client's sector groups; median 12%). Reading (lecture): **low absorptive capacity, high diversity, room for innovation, low conflict** (Nvidia–Mellanox). Two firms that know different things: the alliance has room to create something new with little conflict, but the client must invest in absorbing Saipem's knowledge (engineers on the co-development: the case for *innovation sharing*).
+**Overlap (4.3).** The client has 143 main groups, 121 of them in groups that appear in the sector. Saipem: acquirer overlap 29% (the client files in 29% of Saipem's 31 groups; median of the candidates 32%), target overlap 7% (Saipem files in 7% of the client's sector groups; median 10%). Reading (lecture): **low absorptive capacity, high diversity, room for innovation, low conflict** (Nvidia–Mellanox). Two firms that know different things: the alliance has room to create something new with little conflict, but the client must invest in absorbing Saipem's knowledge (engineers on the co-development: the case for *innovation sharing*).
+
+**The pick against the highest future score (4.4).** Kongsberg Maritime has the highest future score among the feasible candidates (240), but on 4 newest families; Saipem has 129 on 6.
+
+| | Saipem | Kongsberg Maritime |
+|---|---|---|
+| quadrant, reading | Visionary, *partner?* | Visionary, *partner?* |
+| future score (newest families) | 129 (6) | 240 (4) |
+| families in the sector | 18 | 11 |
+| growth vs sector (Step 4) | 1.79 | 0.71 |
+| persistence | 0.60 | 0.25 |
+| other sector firms citing it | 37 | 13 |
+| highly cited (%) | 17 | 9 |
+| offices per family | 3.12 | 4.64 |
+| closeness / new to the client (%) | 0.49 / 39 | 0.54 / 38 |
+| overlap | low / low | low / low |
+
+Reading (team): the two firms share the quadrant, the reading and the fit with the client. Kongsberg's score rests on a thin base: 4 newest families, growth below the sector, low persistence, few citing firms; Saipem is above it on each of these, and on highly cited families. After the demerger of April 2026 the AUVs (HUGIN, Kongsberg Discovery) stayed with KONGSBERG, not with Kongsberg Maritime (C). Kongsberg is also a direct competitor of the client in underwater vehicles, while Saipem is complementary (subsea works) and already linked to the client by the 2024 memorandum. **The pick stays Saipem; Kongsberg Maritime is the second partner to watch.**
 
 **Form of the deal (5).** Stance: non-core today, becoming strategic; specialised (team reading); scope 14 subclasses / 31 main groups; size 0.9 families a year in the sector (18 families since 2003); ambidexterity: 33% of the newest families in subclasses new to Saipem; VRIO: a temporary advantage; overlap: low/low. Form: **alliance with co-development (innovation sharing)** and a joint offer to the Italian Navy, a joint venture later if the programme grows after the merger (or if the competence becomes core for the client).
 
-**Recommendation (5).** Fincantieri should **ally with Saipem** (Saipem7 after the merger), a Visionary that brings subsea construction and resident underwater drones: an alliance with the co-development of a resident drone for the protection of critical underwater infrastructure. Arguments: position (Visionary: future score 143, 6th of 40; reading *partner?*; Italian, MoU 2024); competences (3.12 offices per family, 5th of 8; specialised in F16L, E21B, B63B, B63G; VRIO a temporary advantage; past impact in line with the sector: 17% highly cited, 37 citing firms, 4th of 8); fit (39% new to the client, closeness 0.49; raises the client in B63C, B63G, F16L, E21B, basic → differentiating in F16L; overlap low/low). Risks: (1) dependency and IP governance, made concrete by Hydrone-D, which Saipem already sells to the Italian Navy on its own (C), mitigated first by a joint offer to the Navy; (2) freedom to operate: in B63G8, F16L1 and B63B27, **1,048 families** of other applicants with priority from 2007 (still within the 20-year term at the time of the deal) have a member at EP or US; main holders thyssenkrupp/Atlas (44), Raytheon (25), Oceaneering (22), Boeing (19), CGG (18). Also to watch: 6 newest families only; the merger absorbing management in 2027; B63B27 (3 families) and B63B21 (2) among the segments losing share, none in those gaining most.
+**Recommendation (5).** Fincantieri should **ally with Saipem** (Saipem7 after the merger), a Visionary that brings subsea construction and resident underwater drones: an alliance with the co-development of a resident drone for the protection of critical underwater infrastructure. Arguments: position (Visionary: future score 129, 8th of 40; reading *partner?*; Italian, MoU 2024); competences (3.12 offices per family, 6th of 10; specialised in F16L, E21B, B63B, B63G; VRIO a temporary advantage; past impact in line with the sector: 17% highly cited, 37 citing firms, 4th of 10); fit (39% new to the client, closeness 0.49; raises the client in B63C, B63G, F16L, E21B, basic → differentiating in F16L; overlap low/low). Risks: (1) dependency and IP governance, made concrete by Hydrone-D, which Saipem already sells to the Italian Navy on its own (C), mitigated first by a joint offer to the Navy; (2) freedom to operate: in B63G8, F16L1 and B63B27, **1,048 families** of other applicants with priority from 2007 (still within the 20-year term at the time of the deal) have a member at EP or US; main holders thyssenkrupp/Atlas (44), Raytheon (25), Oceaneering (22), Boeing (19), CGG (18). Also to watch: 6 newest families only; the merger absorbing management in 2027; B63B27 (3 families) and B63B21 (2) among the segments losing share, none in those gaining most.
 
 **The client's three questions (6).**
 
 1. *How is the sector doing overall?* Growing: 122 families in 2010, 1,244 in 2022, +21% a year against +6% for all patents (Step 1); concentration: unconcentrated and fragmented (HHI 92 out of 10,000, CR4 16.3%); consolidating since about 2000 by the course rule, stable in the last decade (Step 2).
 2. *Which segments are growing, and which are fading?* Gaining share: G05D1, G06N3, B63B3, G06F30, G06T7; losing: B63B59, B25J11, B25J9, B63B27, B63B21 (CPC main groups, Step 2, Section 6).
-3. *Who are the emerging players to buy or partner with?* Ally with Saipem (a Visionary on the quadrant, merging with Subsea 7 into Saipem7): an alliance with co-development of a resident drone for critical underwater infrastructure. Exail, the only acquisition target with a solid future score, is being bought by Thales. Other partners worth watching: Raytheon, Saudi Aramco, Kawasaki HI, BAE Systems, TKMS, Oceaneering.
+3. *Who are the emerging players to buy or partner with?* Ally with Saipem (a Visionary on the quadrant, merging with Subsea 7 into Saipem7): an alliance with co-development of a resident drone for critical underwater infrastructure. Exail, the only acquisition target with a solid future score, is being bought by Thales. Second partner to watch: Kongsberg Maritime, the highest future score among the candidates (240) but on 4 newest families and a thinner, less persistent portfolio (4.4). Other partners worth watching: Raytheon, Saudi Aramco, Kawasaki HI, BAE Systems, TKMS, Oceaneering, Equinor.
 
 ## C. Sources for the deal status and the recommendation (checked 9 Dec 2026)
 
@@ -92,13 +111,16 @@ All the works cited in the repository are listed in `docs/references.md`.
 | Fincantieri: majority stakes in Next Geosolutions, WSense, Graal Tech and Defcomm (Jul 2026, about EUR 600m), after WASS (2025) and Remazel (2024); Underwater segment revenue EUR 667m in 2025 | Fincantieri press release; Naval News; Marine Link |
 | Fincantieri revenue EUR 9.2bn (2025); about EUR 500m capital increase (accelerated bookbuild, 18 Feb 2026) | [Fincantieri, 2025 results, 25 Mar 2026](https://www.fincantieri.com/en/newsroom/press-releases/2026/2025-financial-results-approved) |
 | Theory for the form of the deal: VRIO (Barney, 1991, *Journal of Management* 17(1)); overlap and integration (Sears & Hoetker, 2014, *Strategic Management Journal* 35(1)); absorptive capacity (Cohen & Levinthal, 1990, *Administrative Science Quarterly* 35(1)); co-development arrangements (Bhaskaran & Krishnan, 2009, *Management Science* 55(7)); profiting from innovation (Teece, 1986, *Research Policy* 15(6)) | course slides *Innovation Management – Strategy* (Part 2) and lecture *Step 6 · Matching the client's needs* (7 Dec 2026) |
+| Kongsberg Maritime demerged from Kongsberg Gruppen and listed on Oslo Børs on 23 Apr 2026, Norwegian state ownership unchanged (about 50%); the AUVs (HUGIN, Kongsberg Discovery) stay with KONGSBERG | Kongsberg press release on the demerger; MarketScreener (listing, 23 Apr 2026) |
+| Equinor: Norwegian state oil company (state about 67%); operator of the Njord field, where Saipem's Hydrone-R works | Equinor annual report 2025; [Equinor, Oct 2019](https://www.equinor.com/news/archive/2019-10-wireless-subsea-drone) |
 | French FDI screening: the acquisition of control of a French company in a sensitive sector by a foreign investor (EU investors included) needs authorisation; for non-EU/EEA investors in listed companies the trigger is 10% of voting rights, extended by Decree 2026-718 (30 Jul 2026) to French companies listed on some non-EU markets. Exail is a defence supplier listed in Paris: a bid by Fincantieri would need authorisation | [Skadden, Aug 2026](https://www.skadden.com/insights/publications/2026/08/france-tightens-fdi-control) |
 
 ## D. Limitations
 
 - Saipem has no present score (too few families in 2010–2018): its position rests on the future score alone, as for every firm below the gate of Step 3. After the merger the client will deal with Saipem7, whose portfolio also includes Subsea 7's (a Challenger of the quadrant).
 - RTA, centrality and fit are measured inside the sector of Step 0 (and, for the client, in all of PATSTAT): a firm's competences outside underwater drones are not seen.
-- Deal status changes fast: the facts in C are as of 9 Dec 2026.
+- Kongsberg Maritime's families are filed under names that do not tell whether they went to Kongsberg Maritime or to KONGSBERG at the demerger of April 2026: its future score may include AUV families that now belong to KONGSBERG.
+- Deal status changes fast: the facts in C are as of 9 Dec 2026 (Kongsberg and Equinor: 14 Dec 2026).
 - VRIO: the thresholds ("a few" = 5 firms; the last 5 complete years) are ours; O is qualitative. The map uses maturity, not appropriability, on the x axis (A). The overlap compares the candidates' sector families with the client's whole portfolio, restricted to the groups that appear in the sector.
 - Freedom to operate: a screen of families that could still be in force at EP or US (priority in the 20 years before the deal, from 2007; no check of legal status or claims; the term runs from the filing date, close to the priority date), not a legal opinion.
 
