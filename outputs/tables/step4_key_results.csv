@@ -7,15 +7,15 @@ section,result,value
 6.1,firms in the check at T = 2015,10
 6.1,Spearman with the outcome: recipe with all families compared together (top3),0.28
 6.1,Spearman with the outcome: recipe (top3; range of the 4 aggregations) / families / past impact,0.29 (0.23 to 0.38) / -0.20 / 0.41
-6.2,firms of the shortlist with at least 3 newest families,25 of 40
-6.3,Spearman between the two firm rankings (firms with ≥ 3 newest families),0.81
-6.2,rank 1,"CRRC (WITH SMD) (CN, future score 680, 31 newest families)"
-6.2,rank 2,"RAYTHEON (US, future score 202, 5 newest families)"
-6.2,rank 3,"CHINA HUANENG GROUP (CN, future score 183, 12 newest families)"
-6.2,rank 4,"CSSC (CHINA STATE SHIPBUILDING CORP) (CN, future score 155, 162 newest families)"
-6.2,rank 5,"SAUDI ARAMCO (SA, future score 144, 3 newest families)"
-6.2,rank 6,"SAIPEM (IT, future score 143, 6 newest families)"
-6.2,rank 7,"STATE GRID CORPORATION OF CHINA (CN, future score 143, 21 newest families)"
-6.2,rank 8,"KAWASAKI HEAVY INDUSTRIES (JP, future score 142, 6 newest families)"
-6.2,rank 9,"DEEPINFAR OCEAN TECHNOLOGY (CN, future score 142, 21 newest families)"
-6.2,rank 10,"BAE SYSTEMS (GB, future score 138, 18 newest families)"
+6.2,firms of the shortlist with at least 3 newest families,13 of 30
+6.3,Spearman between the two firm rankings (firms with ≥ 3 newest families),0.68
+6.2,rank 1,"RAYTHEON (US, future score 298, 5 newest families)"
+6.2,rank 2,"CSSC (CHINA STATE SHIPBUILDING CORP) (CN, future score 229, 162 newest families)"
+6.2,rank 3,"SAUDI ARAMCO (SA, future score 212, 3 newest families)"
+6.2,rank 4,"STATE GRID CORPORATION OF CHINA (CN, future score 210, 21 newest families)"
+6.2,rank 5,"KAWASAKI HEAVY INDUSTRIES (JP, future score 210, 6 newest families)"
+6.2,rank 6,"DEEPINFAR OCEAN TECHNOLOGY (CN, future score 209, 21 newest families)"
+6.2,rank 7,"THYSSENKRUPP (TKMS ATLAS ELEKTRONIK) (DE, future score 191, 11 newest families)"
+6.2,rank 8,"CNOOC (CHINA NATIONAL OFFSHORE OIL CORP) (CN, future score 181, 29 newest families)"
+6.2,rank 9,"OCEANEERING INTERNATIONAL (US, future score 162, 6 newest families)"
+6.2,rank 10,"NAVAL GROUP (FR, future score 83, 3 newest families)"
