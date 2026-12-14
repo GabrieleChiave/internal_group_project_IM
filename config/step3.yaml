@@ -13,7 +13,10 @@ last_citation_year: 2025    # 40 §5.1 LAST_YEAR: citations covered by the PATST
 
 # Which firms are scored (40 §3.2)
 shortlist_file: outputs/tables/step2_shortlist_for_step3.csv   # the players worth scoring (Step 2, 5.5)
-min_families: 10            # 40 MIN_FAMILIES: families in the window, the volume gate of Clarivate scaled to one sector
+# [VARIANT gate 5] 40 MIN_FAMILIES = 10 is the volume gate of Clarivate scaled to one sector. Our sector is small
+# (1,685 families of 711 companies in 2010-2018): we use 5, the same minimum as the shortlist of Step 2 (min_families
+# of its screen). The result with 10 is kept in the appendix as a check (commit 04ca25a of this branch).
+min_families: 5
 
 # Influence (40 §5)
 citation_windows: [3, 5, 7] # 40 §5.1-5.2: 5 years = basic indicator; 3 and 7 = refinement

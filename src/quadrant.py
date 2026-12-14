@@ -2,7 +2,8 @@
 
 [COURSE 50 §8.1, adapted] `draw_quadrant` of notebook 50: medians as cuts, the four names in the corners,
 "acquisition target?" for a Visionary that is not a large group, "partner?" for a Challenger or a large Visionary.
-Our changes, each explained where it is made: firms below the gate of Step 3 drawn in a band under the plot;
+Our changes, each explained where it is made: firms below the gate of Step 3 drawn in a band under the plot
+(no band when `mq` holds only scored firms, as in the course);
 deal feasibility (Step 2) and few newest families (Step 4) marked; bubble size = families (kick-off, Step 5);
 the x-axis cut at `x_cap` for a far outlier.
 """
@@ -52,12 +53,16 @@ def draw_quadrant(mq, xm, ym, x_cap, short, title, path=None, few_label="fewer t
     ax.set_xlim(x_all.min() - pad_x, x_all.max() + pad_x * 1.6)
     y = scored.present
     pad_y = (y.max() - y.min()) * 0.12
-    band_top = y.min() - pad_y                                     # [OURS] the band of the firms below the gate
-    band_y = band_top - pad_y * 1.4
-    ax.set_ylim(band_y - pad_y * 1.6, y.max() + pad_y * 1.6)
-    ax.axhspan(ax.get_ylim()[0], band_top, color=LIGHT, alpha=0.5, lw=0)
-    ax.text(ax.get_xlim()[0], ax.get_ylim()[0], "  not scored in Step 3 (below its gate): placed at their future score",
-            va="bottom", ha="left", fontsize=8.5, color=GREY, style="italic")
+    if len(below):
+        band_top = y.min() - pad_y                                 # [OURS] the band of the firms below the gate
+        band_y = band_top - pad_y * 1.4
+        ax.set_ylim(band_y - pad_y * 1.6, y.max() + pad_y * 1.6)
+        ax.axhspan(ax.get_ylim()[0], band_top, color=LIGHT, alpha=0.5, lw=0)
+        ax.text(ax.get_xlim()[0], ax.get_ylim()[0], "  not scored in Step 3 (below its gate): placed at their future score",
+                va="bottom", ha="left", fontsize=8.5, color=GREY, style="italic")
+    else:                                                          # [COURSE 50 §8.1] only the scored firms: no band
+        ax.set_ylim(y.min() - pad_y, y.max() + pad_y * 1.6)
+        band_top = ax.get_ylim()[0]
     ax.axvline(xm, color=GREY, lw=0.8)
     ax.axhline(ym, color=GREY, lw=0.8)
     x0, x1 = ax.get_xlim()
