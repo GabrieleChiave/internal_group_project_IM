@@ -81,14 +81,20 @@ product_features:
 vrio_few_firms: 5
 vrio_recent_years: 5
 # Organization (O) is qualitative in the lecture: the team's reading, with sources in docs/appendix_step6.md (C)
+# VRIO rarity (3.4): the subclass of the underwater vehicles themselves, to tell rarity in the vehicle from rarity in the
+# fields where the vehicles are used
+vehicle_subclass: B63G
 vrio_organization: >-
   Saipem runs a subsea robotics unit (Sonsub, Marghera and Trieste) that designs, builds and operates the Hydrone drones;
   Hydrone-R works under a ten-year contract with Equinor (2019), and Saipem already sells subsea services to the energy
-  majors: it can turn its patents into products and services
+  majors: it can turn its patents into products and services. It also serves the defence market already: Hydrone-D, a
+  mine-countermeasure drone, was selected by the Italian Navy for its new-generation minehunters (Seafuture 2025)
 # AS-IS -> TO-BE map (4.2): y axis = RTA of the client's portfolio, drawn up to this value (larger values on the edge)
 map_rta_cap: 4
 # Freedom to operate (5): families of other applicants in the pick's main groups, with a member at these offices and a
-# priority year in the last fto_years complete years (the 20-year patent term)
+# priority year that keeps them within the 20-year patent term at the time of the deal (fto_as_of), not at the end of
+# the data: a family with priority 2003 expired around 2023
 fto_offices: [EP, US]
 fto_years: 20
+fto_as_of: 2026            # the year of the screen (deal status checked in Dec 2026): priority from 2007
 fto_top_groups: 3
