@@ -123,6 +123,12 @@ screen:
   min_families: 5              # at least 5 families in the sector, 1990-2025
   min_families_since_split: 1  # still active in the sector after split_year
   top: 40                      # rows saved for Step 3
+  # [OURS] the firms saved for Step 3 are the first `top` by families from split_year to the last
+  # complete year (2015-2022), not by families 1990-2025: the screen looks for who patents today (the emerging players
+  # of the client's third question), with the two years already used in the project: split_year (incumbents vs
+  # entrants, 11 §1) and the last complete year (YEAR_MAX - 3, Steps 1, 4 and 6). Ties: more families in total first.
+  # The run with the families 1990-2025 is kept in the history (commit f6113e0).
+  rank_by_recent: true
   restricted_countries: [CN, RU]
     # NOT an exclusion: these firms stay in the shortlist, in the scores (Step 3) and in the Magic Quadrant (Step 5),
     # because they are the competitive field the client faces. The shortlist marks them "deal feasible for the

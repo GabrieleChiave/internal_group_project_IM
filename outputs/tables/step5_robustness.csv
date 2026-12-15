@@ -1,25 +1,29 @@
 firm,quadrant,reading,same quadrant (share of 16 variants),stable,other quadrant most often
 CSSC (CHINA STATE SHIPBUILDING CORP),Leaders,not feasible for the client,0.875,yes,
-THYSSENKRUPP (TKMS ATLAS ELEKTRONIK),Leaders,,0.625,no,Visionaries
-CNOOC (CHINA NATIONAL OFFSHORE OIL CORP),Visionaries,not feasible for the client,1.0,yes,
-HANWHA,Niche players,,1.0,yes,
-SAMSUNG HEAVY INDUSTRIES,Niche players,,0.5,no,Challengers
-STATE GRID CORPORATION OF CHINA,Visionaries,not feasible for the client,0.875,yes,
+HANWHA,Niche players,,0.75,yes,
+CNOOC (CHINA NATIONAL OFFSHORE OIL CORP),Visionaries,not feasible for the client,0.3125,no,Niche players
 DEEPINFAR OCEAN TECHNOLOGY,Visionaries,not feasible for the client,1.0,yes,
-OCEANEERING INTERNATIONAL,Visionaries,partner?,0.5,no,Leaders
-RAYTHEON,Leaders,,1.0,yes,
+STATE GRID CORPORATION OF CHINA,Leaders,not feasible for the client,0.625,no,Visionaries
+THYSSENKRUPP (TKMS ATLAS ELEKTRONIK),Leaders,,0.75,yes,
+OCEANEERING INTERNATIONAL,Leaders,,0.875,yes,
 ARTIFICIAL INTELLIGENCE ROBOT,Niche players,,1.0,yes,
-LIG NEX1,Niche players,,0.75,yes,
-CGG SERVICES,Challengers,partner?,0.875,yes,
-KAWASAKI HEAVY INDUSTRIES,Leaders,,1.0,yes,
-BOEING,Leaders,,1.0,yes,
+HANGZHOU CHANGDONG INTELLIGENT TECHNOLOGY,Niche players,not feasible for the client,0.5,no,Challengers
+RAYTHEON,Leaders,,1.0,yes,
 CETC OCEAN,Niche players,not feasible for the client,1.0,yes,
-LOCKHEED MARTIN,Challengers,partner?,0.875,yes,
-HANGZHOU CHANGDONG INTELLIGENT TECHNOLOGY,Niche players,not feasible for the client,0.75,yes,
-THALES,Leaders,,0.5,no,Visionaries
-CHINA SOUTHERN POWER GRID,Visionaries,not feasible for the client,0.5,no,Niche players
-IHI ISHIKAWAJIMA HARIMA HEAVY INDUSTRIES,Challengers,partner?,0.625,no,Niche players
+BAE SYSTEMS,Visionaries,partner?,1.0,yes,
+KAWASAKI HEAVY INDUSTRIES,Leaders,,1.0,yes,
 SAUDI ARAMCO,Leaders,,0.875,yes,
+DONGGUAN QIQU ROBOT TECHNOLOGY,Niche players,not feasible for the client,1.0,yes,
+LIG NEX1,Niche players,,0.5,no,Challengers
+CHINA SOUTHERN POWER GRID,Niche players,not feasible for the client,1.0,yes,
+BOEING,Challengers,partner?,1.0,yes,
+EXAIL (ECA IXBLUE),Leaders,,0.5,no,Visionaries
+TIANJIN HANHAI LANFAN MARINE TECHNOLOGY,Niche players,not feasible for the client,1.0,yes,
+SAIPEM,Visionaries,partner?,0.875,yes,
 SEABED GEOSOLUTIONS,Challengers,partner?,1.0,yes,
-SUBSEA 7,Challengers,partner?,0.875,yes,
+SUBSEA 7,Challengers,partner?,1.0,yes,
 NAVAL GROUP,Niche players,,0.375,no,Visionaries
+CGG SERVICES,Challengers,partner?,0.875,yes,
+MAGSEIS FF,Leaders,,1.0,yes,
+KONGSBERG MARITIME,Leaders,,0.625,no,Visionaries
+NANTONG HAIOU LIFT SAVING PROTECTION EQUIPMENT,Niche players,not feasible for the client,1.0,yes,

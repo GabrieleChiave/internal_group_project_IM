@@ -12,6 +12,10 @@ split: median
 # next to it (Step 4: CRRC has 680, all the others are below 210). Nothing is recomputed.
 x_cap: 300
 
+# [COURSE 50 §8.1] As in the course (50 §8.1, `.dropna()`): only the firms scored on both axes are on the quadrant;
+# the firms below the gate of Step 3 are listed in a table under it, with no quadrant and no reading.
+only_scored: true
+
 # 50 §8.1 LARGE: "large groups: a partner, not a target". A group too large, or too strategic for its state, for
 # Fincantieri (revenue EUR 9.2bn in 2025; EUR 500m capital increase in 2026 for acquisitions) to buy. Team decision,
 # to be confirmed in Step 6. Left out on purpose: Exail (revenue EUR 0.5bn; French foreign-investment screening is a
@@ -28,6 +32,8 @@ large_groups:
   - SUBSEA 7
   - OCEANEERING INTERNATIONAL               # revenue USD 2.8bn (2025), market value several times the EUR 500m raised in 2026
   - KAWASAKI HEAVY INDUSTRIES
+  - KONGSBERG MARITIME                      # Kongsberg Gruppen, about 50% owned by the Norwegian state
+  - EQUINOR ENERGY                          # Norwegian state oil company (state majority)
   - MITSUBISHI HEAVY INDUSTRIES
   - MITSUI ENGINEERING SHIPBUILDING
   - IHI ISHIKAWAJIMA HARIMA HEAVY INDUSTRIES
