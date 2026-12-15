@@ -24,7 +24,7 @@ Team 39 · Underwater drones · client: Fincantieri. Notebook `notebooks/06_step
 
 ## B. Results
 
-Variant run of 14 December 2026 (branch `variant/course-gate`): the 40 firms are the first by families 2015–2022 (Step 2), the gate of Step 3 is 5 families in 2010–2018, and only the firms scored on both axes are on the quadrant (Step 5). Tables in `outputs/tables/step6_*.csv`; key numbers in `step6_key_results.csv`.
+Run of 14 December 2026: the 40 firms are the first by families 2015–2022 (Step 2), the gate of Step 3 is 5 families in 2010–2018, and only the firms scored on both axes are on the quadrant (Step 5). Tables in `outputs/tables/step6_*.csv`; key numbers in `step6_key_results.csv`.
 
 **Candidates (2).** Kongsberg Maritime (240), Raytheon (182), Saudi Aramco (130), Saipem (129), Kawasaki HI (128), BAE Systems (124), TKMS (117), Exail (116, being bought by Thales), Oceaneering (99); median future score 80. Saipem and BAE Systems are Visionaries (*partner?*); the other seven are Leaders, for which the course suggests no deal. Equinor (79) is not on the quadrant (3 families in 2010–2018).
 

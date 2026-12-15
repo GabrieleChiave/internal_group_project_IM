@@ -20,7 +20,7 @@ Team 39 · Underwater drones · client: Fincantieri. Notebook `notebooks/04_step
 
 ## B. Results
 
-Variant run of 14 December 2026 (branch `variant/course-gate`; aggregation `top3`, each family compared with the families of the same filing route; firms named with the harmonisation of Step 2, section B of its appendix). The family-level results (2–5) do not depend on the list of firms and are those of the main run; the firm-level ones (6) are on the first 40 by families 2015–2022. Two earlier runs of 9 December (aggregation chosen by the check, then all families compared together) are summarised in section A.
+Run of 14 December 2026 (aggregation `top3`, each family compared with the families of the same filing route; firms named with the harmonisation of Step 2, section B of its appendix). The family-level results (2–5) do not depend on the list of firms and are those of the main run; the firm-level ones (6) are on the first 40 by families 2015–2022. Two earlier runs of 9 December (aggregation chosen by the check, then all families compared together) are summarised in section A.
 
 **Data (2).** 18,600 applications, 27,987 publications, 139,507 references made (search reports 91,329, applicant 31,402, ISR 9,400, pre-grant 6,589, examiner 642). Originality is defined for 68% of the families, 33% cite at least one non-patent document.
 

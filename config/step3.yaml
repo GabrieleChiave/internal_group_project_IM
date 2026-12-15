@@ -13,9 +13,9 @@ last_citation_year: 2025    # 40 §5.1 LAST_YEAR: citations covered by the PATST
 
 # Which firms are scored (40 §3.2)
 shortlist_file: outputs/tables/step2_shortlist_for_step3.csv   # the players worth scoring (Step 2, 5.5)
-# [VARIANT gate 5] 40 MIN_FAMILIES = 10 is the volume gate of Clarivate scaled to one sector. Our sector is small
+# [OURS] 40 MIN_FAMILIES = 10 is the volume gate of Clarivate scaled to one sector. Our sector is small
 # (1,685 families of 711 companies in 2010-2018): we use 5, the same minimum as the shortlist of Step 2 (min_families
-# of its screen). The result with 10 is kept in the appendix as a check (commit 04ca25a of this branch).
+# of its screen). The result with 10 is kept in the appendix as a check (commit 04ca25a).
 min_families: 5
 
 # Influence (40 §5)
@@ -47,5 +47,5 @@ robustness_schemes:         # 40 §9: other weights to test (plus "equal" and "w
 current_owner:
   SEABED GEOSOLUTIONS: 'PXGEO (bought the business, technology and IP from Fugro, June 2021)'
   FAIRFIELD INDUSTRIES: 'TGS (seismic technologies sold to Magseis, 2019 = Magseis Fairfield; acquired by TGS, Jan 2023)'
-  MAGSEIS FF: 'TGS (Magseis Fairfield acquired by TGS, Jan 2023)'      # [VARIANT recent-window] in the 40 of this variant
+  MAGSEIS FF: 'TGS (Magseis Fairfield acquired by TGS, Jan 2023)'      # in the 40 of the shortlist
   CGG SERVICES: 'Viridien (CGG renamed, May 2024)'

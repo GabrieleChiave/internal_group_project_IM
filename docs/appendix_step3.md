@@ -9,7 +9,7 @@ Team 39 · Underwater drones · client: Fincantieri. Notebook `notebooks/03_step
 | Unit, time | DOCDB family, priority year | same | – |
 | Sample | the 13,513 families of Step 0 (all offices) | EP applications of one CPC group | our sector is defined in Step 0 |
 | Window | 2010–2018 | 2010–2018 | grants decided, complete 5-year citation window (first publication + 5 ≤ 2025) |
-| Firms | the 40 firms of the Step 2 shortlist with ≥5 families in the window (variant; 10 on the main branch) | top `N_FIRMS` companies with ≥`MIN_FAMILIES` (10) | kick-off: "pick the most interesting companies"; the gate of 40 §3.2 is the volume gate of Clarivate scaled to one sector: ours is small (1,685 families of 711 companies in the window), so we use 5, the same minimum as the Step 2 shortlist. With 10, 22 firms are scored and Saipem is a Visionary below the gate (commit 04ca25a of this branch); with 5 it is a Visionary on the quadrant (Step 5): the gate does not decide the pick |
+| Firms | the 40 firms of the Step 2 shortlist with ≥5 families in the window (the course uses 10) | top `N_FIRMS` companies with ≥`MIN_FAMILIES` (10) | kick-off: "pick the most interesting companies"; the gate of 40 §3.2 is the volume gate of Clarivate scaled to one sector: ours is small (1,685 families of 711 companies in the window), so we use 5, the same minimum as the Step 2 shortlist. With 10, 22 firms are scored and Saipem is a Visionary below the gate (commit 04ca25a of this branch); with 5 it is a Visionary on the quadrant (Step 5): the gate does not decide the pick |
 | Names | consolidated applicants of Step 2 (harmonisation of 3.2) | `GROUPS` patterns | same idea, already checked in Step 2 |
 | Volume | share of all families of the window; change of share 2015–18 vs 2010–14 | same | – |
 | Influence | 5-year forward family citations / mean of the **CPC subclass × priority year** cohort (year only if the cohort has <20 families) | / mean of the priority year | kick-off rule; our families span several subclasses |
@@ -24,7 +24,7 @@ Influence and globalization weigh most: impact on later inventions is the core o
 
 ## C. Data
 
-Variant run, 14 Dec 2026 (branch `variant/course-gate`, gate 5).
+Run of 14 Dec 2026 (gate 5).
 
 - 18,600 applications in the 13,513 families of Step 0 (1.4 per family: most families are filed in one office); 83% of the families have a CPC subclass (most frequent: B63G 2,607, G05D 1,080, B63C 948, B63B 911).
 - **Window 2010–2018: 3,699 families**, 99.5% with a complete 5-year citation window; 45 cohorts, 50.3% of the families in a CPC subclass × year cohort (the others: year only, cohort < 20 families or no CPC).

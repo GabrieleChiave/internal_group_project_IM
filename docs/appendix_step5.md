@@ -8,20 +8,20 @@ Team 39 · Underwater drones · client: Fincantieri. Notebook `notebooks/05_step
 |---|---|---|---|
 | Axes | y = present score (Step 3), x = future score (Step 4), unchanged | same | the two scores are built and tested in their own steps |
 | Cuts | medians of the firms scored on both axes; high = strictly above | same | half of the firms on each side: the quadrant ranks relative to the field |
-| Firms | the firms of the Step 2 shortlist scored on both axes (Step 3 gate at 5 families in 2010–2018, variant); the others are left out of the plot and listed under the table of Section 3 with their future score (`only_scored` in the config) | the firms scored in the present score (`TOP = PRESENT.index`; `.dropna()` in 50 §8.1) | as in the course; the list of the firms left out is ours, so that the reader sees who is missing and why. On the main branch (gate 10) they were drawn in a band under the plot |
+| Firms | the firms of the Step 2 shortlist scored on both axes (Step 3 gate at 5 families in 2010–2018); the others are left out of the plot and listed under the table of Section 3 with their future score (`only_scored` in the config) | the firms scored in the present score (`TOP = PRESENT.index`; `.dropna()` in 50 §8.1) | as in the course; the list of the firms left out is ours, so that the reader sees who is missing and why. On the main branch (gate 10) they were drawn in a band under the plot |
 | Reading | Visionary not large → *acquisition target?*; Challenger or large Visionary → *partner?* | same | course rule; a question mark, not a recommendation: Step 6 decides |
 | Large groups | `large_groups` in the config: too large, or too strategic for their state, for Fincantieri (revenue EUR 9.2bn in 2025) to buy | `LARGE` set by hand | team decision, to be confirmed in Step 6 |
 | Not feasible | firms of countries where a deal is not feasible (Step 2) in grey, no reading | – | they stay on the quadrant as competitors |
 | Few newest families | hollow marker below `min_newest_families` (Step 4) | warning in 50 §5.2 | a future score on 1–2 families is fragile |
 | Bubble size | families of the firm in the sector | kick-off illustration | size at a glance, without a third axis |
 | Labels | one line, the reading shown by the colour; names of the grey firms in the band left to the table; a label moves to the first free place near its point | labels with the reading | readable in the deck |
-| x-axis | cut at `x_cap` = 300, value written next to the firm | – | one outlier in Step 4 (CRRC, 613) would squeeze all the other firms; in this variant CRRC is off the quadrant (below the gate), so no firm is cut |
+| x-axis | cut at `x_cap` = 300, value written next to the firm | – | one outlier in Step 4 (CRRC, 613) would squeeze all the other firms; in this run CRRC is off the quadrant (below the gate), so no firm is cut |
 | Client | not on the quadrant | De'Longhi is one of the scored firms | Fincantieri has one family in the sector (Step 2, 5.2b): a buyer, not a player |
 | Stability | each scored firm redrawn with the 8 weightings of Step 3 × the 2 versions of Step 4 (16 quadrants); stable if the same quadrant in ≥ 75% | robustness of 40 §9 for the present score | a firm near a cut can change quadrant with a small change of method; Step 6 should rely on stable positions |
 
 ## B. Results
 
-Variant run of 14 December 2026 (branch `variant/course-gate`): the 40 firms are the first by families 2015–2022 (Step 2), the gate of Step 3 is 5 families in 2010–2018, and only the firms scored on both axes are on the quadrant, as in notebook 50.
+Run of 14 December 2026: the 40 firms are the first by families 2015–2022 (Step 2), the gate of Step 3 is 5 families in 2010–2018, and only the firms scored on both axes are on the quadrant, as in notebook 50.
 
 **Firms (2).** 28 firms on the quadrant; 12 below the gate of Step 3 are left out: CRRC (613), China Huaneng Group (165), Qingdao Pengpai (149), Hebei Hanguang (112), Xi'an Thermal Power (108), China Three Gorges (91), Hunan Guotian (85), Kunming Haiwei (81), **Equinor (79)**, Robosea (62), Rubin (33), Shanghai Auto Subsea (32). All are Chinese or Russian except Equinor (3 families in the window). Cuts (medians of the 28): present 70.8, future 79.8. Rank correlation between present and future: 0.30: the two axes say different things, as the lecture expects.
 
