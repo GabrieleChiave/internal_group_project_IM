@@ -4,7 +4,7 @@ Team 39 · Underwater drones · client: Fincantieri. One list for the whole repo
 
 ## Data
 
-- European Patent Office, *PATSTAT Global*, accessed on the EPO Technology Intelligence Platform (TIP), environment PROD, 27 November – 9 December 2026.
+- European Patent Office, *PATSTAT Global*, accessed on the EPO Technology Intelligence Platform (TIP), environment PROD, 27 November – 15 December 2026.
 
 ## Course material (Innovation Management, Politecnico di Torino, A.Y. 2026/27)
 
