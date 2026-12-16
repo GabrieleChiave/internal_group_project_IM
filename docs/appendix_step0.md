@@ -2,7 +2,7 @@
 
 Team 39 · Underwater drones · client: Fincantieri.
 Source of every number: `notebooks/00_step0_data_collection.ipynb`, final run on PATSTAT **PROD** (cell in brackets).
-All numbers are from the run of 9 December 2026 on PROD (the reference run after the reproducibility fixes: fixed order of the rows, fixed seeds, deterministic pool); the last cell of the notebook checks that a new run reproduces them.
+All numbers are from the run of 9 December 2026 on PROD (the reference run after the reproducibility fixes: fixed order of the rows, fixed seeds, deterministic pool).
 
 ---
 
