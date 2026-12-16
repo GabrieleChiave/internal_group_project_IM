@@ -8,7 +8,7 @@
 # The evidence behind each choice is in notebooks/00_step0_data_collection.ipynb (cell named in brackets)
 # and in docs/appendix_step0.md.
 #
-# Strategy (same structure as the AI example of the course, notebook 01 §5: AI = Keywords ∪ IPC ∪ CPC):
+# Strategy (same structure as the AI example of the course: AI = Keywords ∪ IPC ∪ CPC):
 #     UD = (keywords ∪ keywords in context ∪ IPC ∪ CPC) \ exclusions
 # =====================================================================================================
 
@@ -26,10 +26,10 @@ scope:
     cleaning robots, surface drones (another sector of the PW pool).
 
 # -----------------------------------------------------------------------------------------------------
-# PATSTAT and counting rules: same names and values as notebook 02 §1, so that Step 0 and Step 1
+# PATSTAT and counting rules: same names and values as the course Step 1 notebook, so that Step 0 and Step 1
 # (config/step1.yaml) count the same families (kick-off, Step 0 "Clean": family, earliest priority year, truncation)
 # -----------------------------------------------------------------------------------------------------
-patstat_env: PROD                       # notebook 01 §1: develop on TEST, final numbers on PROD
+patstat_env: PROD                       # develop on TEST, final numbers on PROD
 years: [1990, 2025]                     # YEAR_MIN, YEAR_MAX: window of the analysis
 family_time_column: earliest_filing_year   # family year = earliest priority year (PW rule)
 truncated_years:                        # last incomplete years (18-month publication lag): flagged, not read as a decline
@@ -39,7 +39,7 @@ truncated_years:                        # last incomplete years (18-month public
 ipr_type: PI                            # patents of invention only: utility models (UM) and designs (DP) excluded
 
 # -----------------------------------------------------------------------------------------------------
-# 1) Keywords: searched (case-insensitive, LIKE '%term%') in titles and abstracts, notebook 01 §5.2.
+# 1) Keywords: searched (case-insensitive, LIKE '%term%') in titles and abstracts, as in the course.
 #    Specific enough to be used alone.
 # -----------------------------------------------------------------------------------------------------
 keywords:
@@ -73,7 +73,7 @@ keywords:
   # hand-labelled sample were Finnish patents found only by "uuv". It is now a keyword in context (below).
 
 # -----------------------------------------------------------------------------------------------------
-# 2) Keywords in context [OURS]: an ambiguous term counts only if title + abstract ALSO contain one of its
+# 2) Keywords in context: an ambiguous term counts only if title + abstract ALSO contain one of its
 #    context words. These terms are too frequent in drone patents to drop and too ambiguous to use alone.
 # -----------------------------------------------------------------------------------------------------
 context_rules:
@@ -94,7 +94,7 @@ context_rules:
   uuv: [underwater, subsea, undersea, seabed, sea floor, seafloor, offshore, marine, ocean]
 
 # -----------------------------------------------------------------------------------------------------
-# 3) Classification codes: prefixes, blanks removed (notebook 01 §5.2 symbol_prefix_condition).
+# 3) Classification codes: prefixes, blanks removed (as in the course symbol_prefix_condition).
 #    Checked against the CPC scheme: https://www.cooperativepatentclassification.org
 # -----------------------------------------------------------------------------------------------------
 ipc_codes:
@@ -114,7 +114,7 @@ cpc_codes:
   # not added: broader codes screened by specificity (cell 4.3 j), all less specific than B63G8/001.
 
 # -----------------------------------------------------------------------------------------------------
-# 4) Exclusions [OURS]: applications with one of these CPC prefixes are removed from the final set
+# 4) Exclusions: applications with one of these CPC prefixes are removed from the final set
 # -----------------------------------------------------------------------------------------------------
 exclude_cpc_codes:
   - E04H4/16       # swimming-pool cleaning devices: many are "underwater robots", often in G05D 2109/38
@@ -123,14 +123,14 @@ exclude_cpc_codes:
 # Parameters of the validation (notebook sections 6-7)
 # -----------------------------------------------------------------------------------------------------
 validation:
-  random_state: 42           # reproducible samples (the course uses fixed seeds too, e.g. 01 §6.1)
+  random_state: 42           # reproducible samples (the course uses fixed seeds too)
   n_label: 100               # kick-off: "hand-label about 100 random families"
   n_label_code_check: 50     # sample of the applications a candidate code would add alone (cell 4.3 b)
-  chunk: 5000                # ids per query, as in notebook 11 (cell "first patent ever", chunks of 5000)
+  chunk: 5000                # ids per query, as in the course ("first patent ever", chunks of 5000)
 
 semantic:
-  model: graziasveva93/sbert-adapt-ub   # Patent SBERT-adapt-ub (Ascione & Sterzi, 2024), notebook 01 §6.1
-  max_families: 6000                    # cap for CPU time, as notebook 21 caps PER_YEAR
+  model: graziasveva93/sbert-adapt-ub   # Patent SBERT-adapt-ub (Ascione & Sterzi, 2024), as in the course
+  max_families: 6000                    # cap for CPU time, as the course caps PER_YEAR
   top_n_display: 15
   description: >-
     Unmanned underwater vehicle operating below the sea surface without a crew on board,
@@ -141,7 +141,7 @@ semantic:
     seabed survey, pipeline and offshore structure maintenance, ocean monitoring, mine countermeasures
     and defence. Related systems include docking stations, launch and recovery systems and charging
     of the underwater vehicle.
-  pool:                                 # notebook 21 §9.1: pool of neighbouring patents, year by year
+  pool:                                 # pool of neighbouring patents, year by year
     cpc: [B63C11, B63G8, B63B27, B63B22, B63B59, B63H]
     first_year: 2010                    # up to the last complete year
     per_year: 300

@@ -9,7 +9,7 @@ Team 39 · Underwater drones · client: Fincantieri. One list for the whole repo
 ## Course material (Innovation Management, Politecnico di Torino, A.Y. 2026/27)
 
 - Kick-off of the Project Work (*PW 0 · Kick-off*), with the six steps and the evaluation criteria.
-- Course notebooks (tutorials 0–5: data collection, competitive landscape, patent attributes, present value score, predicting future value), cited in the code as `[COURSE nb §x]`.
+- Course notebooks (tutorials 0–5: data collection, competitive landscape, patent attributes, present value score, predicting future value).
 - Lectures: *Patent intelligence and landscaping*; *IPR strategic choices*; *Knowledge spillovers*; *Patent valuation*; *Predicting future value*; *Step 6 · Matching the client's needs* (7 Dec 2026).
 - M. Cantamessa, *Innovation management – Fundamentals* (Part 1) and *Innovation Management – Strategy* (Part 2), slides.
 
