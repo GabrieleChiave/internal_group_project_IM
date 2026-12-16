@@ -6,6 +6,16 @@ Project Work of **Team 39** · Innovation Management, A.Y. 2026/27 · Politecnic
 
 ---
 
+## Question
+
+An investment bank's client, **Fincantieri**, an established shipbuilder looking for growth, asks three questions about the underwater drone sector (kick-off of the Project Work):
+
+1. How is the sector doing overall?
+2. Which segments are growing, and which are fading?
+3. Who are the emerging players to buy or partner with?
+
+Our evidence is patent data: patents show where firms invest in R&D years before products and revenues appear.
+
 ## Overview
 
 The project follows the six steps of the course Project Work. Each step is one Jupyter notebook that runs on the EPO Technology Intelligence Platform (TIP), reads its settings from a YAML file and saves its tables and figures in `outputs/`.
@@ -28,10 +38,10 @@ PATSTAT ──► 0 Data ──► 1 Sector ──► 2 Competitors ──► 3 
 
 ## Results
 
-- **The sector grows fast and is open.** 1,244 new patent families in 2022, +21% a year since 2010 (all patents: +6%). No applicant dominates (HHI 92 out of 10,000), and Chinese applicants file 84% of the families of 2020–2022.
-- **The effort moves from the mechanics of the vehicle to its brain.** Autonomy and control, neural networks and image analysis gain share; manipulators, launch-and-recovery and mooring lose it.
-- **Fincantieri is not yet a player:** 114 patent families in total, 1 in the sector.
-- **Recommendation: an alliance with Saipem**, a stable *Visionary* on the Magic Quadrant, strong in subsea works and already linked to the client (MoU 2024): co-development of a resident drone for critical underwater infrastructure and a joint offer to the Italian Navy. Kongsberg Maritime is the second partner to watch.
+- **1 · The sector grows fast and is open.** 1,244 new patent families in 2022, +21% a year since 2010 (all patents: +6%). No applicant dominates (HHI 92 out of 10,000), and Chinese applicants file 84% of the families of 2020–2022.
+- **2 · The effort moves from the mechanics of the vehicle to its brain.** Autonomy and control, neural networks and image analysis gain share; manipulators, launch-and-recovery and mooring lose it.
+- **Scoring.** 28 firms get both a present score (portfolio strength 2010–2018) and a future score (promise of their 2020–2022 families, tested on 2016–2019, where it finds highly cited families 1.32 times better than chance). The two axes agree little (Spearman 0.30), so the Magic Quadrant separates strong portfolios from promising ones; 21 of 28 positions are stable across 16 variants of the weights.
+- **3 · Recommendation: an alliance with Saipem**, a stable *Visionary* on the Magic Quadrant (88% of the alternative weightings), strong in subsea works and already linked to the client (MoU 2024): co-development of a resident drone for critical underwater infrastructure and a joint offer to the Italian Navy. Exail, the only feasible firm small enough to buy, is being bought by Thales. Kongsberg Maritime is the second partner to watch. Fincantieri itself is not yet a player in the sector: 114 patent families in total, 1 in the sector.
 
 <p align="center">
   <img src="outputs/figures/step6_quadrant_pick.png" width="640" alt="Magic Quadrant of the scored firms">
@@ -98,7 +108,7 @@ The full reasoning, the formulas and the checks are in the **[technical appendix
 
 Each step also writes `outputs/tables/stepN_key_results.csv`, the list of the numbers it quotes.
 
-## How to use it
+## How to run
 
 **Read the results.** Open any notebook on GitHub: they are saved with all their outputs. Each one starts with the question it answers and the answer in short.
 

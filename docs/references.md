@@ -8,7 +8,7 @@ Team 39 · Underwater drones · client: Fincantieri. One list for the whole repo
 
 ## Course material (Innovation Management, Politecnico di Torino, A.Y. 2026/27)
 
-Course repository: <https://github.com/GabrieleChiave/innovation-management-datascience26>.
+Course repository: <https://github.com/graziasveva/innovation-management-datascience26>.
 
 - Kick-off of the Project Work (*PW 0 · Kick-off*), with the six steps and the evaluation criteria.
 - Course notebooks used by our code (the notebooks, the comments in `src/` and the technical appendix say "as in the course"):
