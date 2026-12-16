@@ -9,12 +9,12 @@ subtitle: "Innovation Management · A.Y. 2026/27 · Politecnico di Torino · Pro
 
 This appendix holds what the deck does not show: how the data were built, the formulas and thresholds, why each choice was made (and where it departs from the course notebooks), the checks of robustness, and the limits. Every number comes from a notebook of the repository and is saved in `outputs/tables/stepN_key_results.csv`; § refers to the sections of our notebooks. The detailed working notes of each step are in `docs/appendix_step0.md` … `appendix_step6.md`.
 
-| Deck slides | Appendix section | Notebook |
+| Part of the deck | Appendix section | Notebook |
 |---|---|---|
-| 4–5 (field, protection) | A, B | 00, 01 |
-| 6–9 (geography, competition, segments, PEST) | C | 02 |
-| 10–13 (funnel, present, future, quadrant) | D, E, F | 03, 04, 05 |
-| 14–19 (candidates, competences, VRIO, fit, deal, risks) | G | 06 |
+| Landscape: field, growth, technologies, protection | A, B | 00, 01 |
+| Competition: geography, players, segments, PEST | C | 02 |
+| Quadrant: shortlist, present score, future score, quadrant | D, E, F | 03, 04, 05 |
+| Recommendation: candidates, competences, VRIO, fit, deal, risks | G | 06 |
 
 # A. Data construction (Step 0)
 
@@ -56,6 +56,22 @@ Queries in `src/extract.py` (SQLAlchemy, built with the query builders of the co
 
 **Languages.** PATSTAT keeps one title and abstract per application, in English when available. Families with no English text are found only by the codes; we estimate that about 270 families (≈2% of the sector), mostly single-office filings in Germany, Japan and Korea, are missed. Accepted and declared.
 
+## A.4 Data pipeline (all steps)
+
+Every PATSTAT query is a function in `src/` (SQLAlchemy on the TIP PATSTAT client). The extracts are cached as CSV in `data/stepN/` (not committed): a rerun reads the cache and queries PATSTAT only for what is missing. Long lists of ids are sent in chunks of 5,000.
+
+| Step | PATSTAT tables read | Extracts saved in `data/` | Main results in `outputs/tables/` |
+|---|---|---|---|
+| 0 Data | TLS201 applications, TLS202 titles, TLS203 abstracts, TLS209 IPC, TLS224 CPC | `step0/`: `ud_applications`, `ud_families`, `validation_sample_to_label`, `b63g8001_alone_to_label`, `semantic_pool` | `step0_*`: blocks, families per year, validation, semantic check |
+| 1 Sector | TLS201, TLS206 persons, TLS207 person–application links, TLS224, TLS230 and TLS901 WIPO fields | none (aggregate counts only) | `step1_*`: growth, CPC and WIPO mix, offices, countries, appropriability |
+| 2 Competitors | TLS201, TLS206, TLS207, TLS224 | `step2/`: `applicants_raw`, `family_cpc`, `first_patents`, `first_word_counts`, `client_check`, `client_check_cpc` | `step2_*`: applicant names, concentration, top applicants, entry and exit, subfields, shortlist of 40 firms |
+| 3 Present score | TLS201, TLS211 publications, TLS212 citations, TLS215 citation categories, TLS228 family citations | `step3/`: `family_members`, `publications`, `family_citations`, `citations_received`, `citing_publications`, `citing_family_years`, `citation_categories` | `step3_*`: indicators, ranking, robustness |
+| 4 Future score | TLS201, TLS207, TLS211, TLS212, TLS224 | `step4/`: `member_dates`, `inventors`, `family_publications`, `citations_made`, `cited_cpc`, `family_citations_all`, `citing_family_years_all`, `family_scores` | `step4_*`: ingredients, recipe, test, firm scores |
+| 5 Quadrant | none (reads Steps 2–4) | none | `step5_quadrant`, `step5_robustness` |
+| 6 Recommendation | none (reads Steps 1–5 and the extracts of Steps 2 and 4) | none | `step6_*`: candidates, RTA, VRIO, fit, AS-IS → TO-BE, overlap |
+
+Each step also writes `stepN_key_results.csv`, the numbers it quotes; the deck and this appendix take their numbers from those files.
+
 # B. General description (Step 1)
 
 **Measures.** Families and applications per year; growth against all patents and three comparison fields selected by CPC only (flying drones B64U/B64C 2201, surface drones B63B 2035/006–008, ships B63); CPC subclass and WIPO sector mix with **fractional counting** (a family with *k* subclasses counts 1/*k* in each); filing offices and applicant countries; appropriability indicators.
@@ -94,11 +110,11 @@ Queries in `src/extract.py` (SQLAlchemy, built with the query builders of the co
 | OECD HAN | – | 0.41 |
 | **Ours** | **0.937** | **0.97** |
 
-**Precision** on 100 merged pairs drawn by a fixed hash and labelled by hand: **0.87 (95% Wilson interval 0.79–0.92)**; errors are organisations sharing a city and a type, a former parent, or a surname. Pairs that file most families together (`step2_cofiling_candidates.csv`) revealed links no name shows (TKMS → thyssenkrupp; the Chinese names of Saudi Aramco and Boeing), added with a source.
+**Precision** on 100 merged pairs drawn by a fixed hash and labelled by hand: **0.87 (95% Wilson interval 0.79–0.92)**; errors are organisations sharing a city and a type, a former parent, or a surname. *Pairwise* measures: over all pairs of PATSTAT names, precision P = share of the pairs put together by the method that are together in the reference, recall R = share of the pairs together in the reference that the method puts together, F1 = 2PR / (P + R). Pairs that file most families together (`step2_cofiling_candidates.csv`) revealed links no name shows (TKMS → thyssenkrupp; the Chinese names of Saudi Aramco and Boeing), added with a source.
 
 ## C.2 Concentration
 
-The six measures of the course on families (a family with two applicants counts for both): CR*k* = share of the *k* largest; HHI = Σ *s*ᵢ² × 10,000 with *s*ᵢ the share of applicant *i*; 1/HH = equivalent number of equal applicants; Gini; Lotka. Over time on 3-year windows (described in the course, code ours), read from the first window with ≥ 100 families. HHI thresholds of the US Merger Guidelines (1,000 / 1,800) as a reference only: they are for market shares, not patent shares.
+The six measures of the course on families (a family with two applicants counts for both): CR*k* = share of the *k* largest; HHI = Σ *s*ᵢ² × 10,000 with *s*ᵢ the share of applicant *i*; 1/HH = equivalent number of equal applicants; Gini = 1 − 2 × (area under the Lorenz curve of families per applicant), 0 = all equal, 1 = one applicant holds everything; Lotka = slope *b* of log(number of applicants with *n* families) on log(*n*), the steeper (more negative) the more the field is made of occasional filers. Over time on 3-year windows (described in the course, code ours), read from the first window with ≥ 100 families. HHI thresholds of the US Merger Guidelines (1,000 / 1,800) as a reference only: they are for market shares, not patent shares.
 
 | 1990–2022, 11,250 families | All applicants | Firms only |
 |---|---|---|
@@ -120,7 +136,7 @@ Incumbent = first family in the sector before 2015, entrant from 2015. *Young fi
 
 **Growth map** (course method, adapted): change of the share of sector families per CPC main group between 2013–2017 and 2018–2022 (groups with ≥ 30 recent families, without Y tagging and 2000-series codes, without the two groups that define the sector). We report the change of share and not the growth rate because the whole sector grows ×2.3 and almost every group grows. Vehicle types: among families with a B63G 2008/00x code, *unmanned* +7.5 pp, *remotely controlled* −7.3 pp, *tethered* −4.3 pp.
 
-**Innovation Maturity Matrix** (lecture *Patent intelligence*; WIPO, 2024, Appendix A.4). For each main group, recency R = Σᵢ wᵢ·i / (n·Σᵢ wᵢ) over the 20 complete years 2003–2022 (wᵢ = families of year *i*), divided by R of the whole sector; intensity = families in the window (≥ 50). The sector itself is younger than patenting in general (relative recency 1.26). Youngest groups: neural networks, image analysis, charging, wireless power, underwater communication; mature: manipulators, launch and recovery, salvage, subsea wells. *Mature* means less recent effort, not a technology that is ending.
+**Innovation Maturity Matrix** (lecture *Patent intelligence*; WIPO, 2024, Appendix A.4). For each main group, recency R = Σᵢ wᵢ·i / (n·Σᵢ wᵢ) over the 20 complete years 2003–2022 (wᵢ = families of year *i*), divided by R of the whole sector; intensity = families in the window (≥ 50). The sector itself is younger than patenting in general (relative recency 1.26). Youngest groups: neural networks, image analysis, charging, wireless power, underwater communication; mature: manipulators, launch and recovery, salvage, subsea wells. *Mature* means less recent effort, not a technology that is ending: it marks where the field sits in the technology life cycle, from the fluid phase of many competing designs to the specific phase of incremental improvement (Abernathy & Utterback, 1978).
 
 ## C.5 PEST
 
@@ -151,7 +167,9 @@ Window **2010–2018** (grants decided, complete 5-year citation window). Firms:
 
 **Groups.** History 1990–2007; **train 2008–2012**; **test 2016–2019**; newest 2020–2022 (scored, no outcome yet). Train stops at 2012 so that its outcome is known at T = 2015 for the frozen-time check.
 
-**Ingredients.** The 12 ingredients of the course, all known at publication (no leakage): backward patent and non-patent citations (made by **all** publications of the family, not only EP ones), inventors, applicants, PCT, family size at publication, originality, subclasses, groups, new CPC pairs, academic applicant. Text surprise not used: it needs a GPU.
+**Ingredients.** The 12 ingredients of the course, all known at publication (no leakage): backward patent and non-patent citations (made by **all** publications of the family, not only EP ones), inventors, applicants, PCT, family size at publication, originality, subclasses, groups, new CPC pairs, academic applicant. Originality = 1 − Σⱼ *s*ⱼ², with *s*ⱼ the share of the cited patents in CPC subclass *j* (each cited patent split over its subclasses; missing with fewer than 2 cited patents). New CPC pair = 1 if the family combines two CPC main groups never combined before in the sector (first seen in its priority year). Text surprise not used: it needs a GPU.
+
+**Measures of the test.** Average precision (AP) = mean, over the highly cited families, of the precision of the ranking down to each of them; lift = AP ÷ base rate, so 1 = a random ranking; ROC AUC = probability that a random highly cited family ranks above a random other one; precision@100 = share of highly cited families among the 100 ranked first.
 
 **Weights learned on train.** An ingredient enters if its lift alone (average precision ÷ base rate) is ≥ 1.10; weight ∝ (lift − 1). Result: backward non-patent 0.19, inventors 0.17, backward patent 0.17, applicants 0.16, PCT 0.10, originality 0.10, family size 0.08, subclasses 0.02, groups 0.02. Family score = 100 · Σₖ wₖ · xₖ / x̄ₖ, where x̄ₖ is the mean of the ingredient **among families of the same group and filing route** (only in China / elsewhere): 72% of the families are filed only in China and score lower on office-dependent ingredients (search reports, family size), the same logic as the cohorts of Step 3. This comparison was added after a first run and adopted because the reason comes first and it improves the test (lift 1.32 vs 1.18); both versions are shown.
 
@@ -212,7 +230,7 @@ Prahalad & Hamel's three tests (1990) with the simplest measure for each: access
 
 ## G.3 Fit with the client
 
-Client portfolio = Fincantieri with WASS plus the four firms bought in July 2026, in all of PATSTAT: 117 families. **Closeness** = cosine similarity of the CPC-subclass profiles of client and candidate (0.49 for Saipem); **new to the client** = share of the candidate's families in subclasses where the client has none (39%). **AS-IS → TO-BE** (lecture; theory slides *Strategy*): for each subclass, x = maturity (relative recency in the sector, C.4), y = client's RTA (> 1 differentiating), arrow = RTA with Saipem's families added. The project slide puts appropriability on x; we use maturity because the data measure it, and treat appropriability through Teece (G.5). Saipem raises B63C (0.07 → 0.19) and B63G (0.34 → 0.55) and turns F16L from basic to differentiating (0 → 2.53).
+Client portfolio = Fincantieri with WASS plus the four firms bought in July 2026, in all of PATSTAT: 117 families. **Closeness** = cosine similarity of the CPC-subclass profiles of client and candidate, cos(*a*, *b*) = Σ *a*ᵢ*b*ᵢ / (‖*a*‖ ‖*b*‖) with *a*ᵢ, *b*ᵢ their families in subclass *i* (0.49 for Saipem; 1 = same profile, 0 = no subclass in common); **new to the client** = share of the candidate's families in subclasses where the client has none (39%). **AS-IS → TO-BE** (lecture; theory slides *Strategy*): for each subclass, x = maturity (relative recency in the sector, C.4), y = client's RTA (> 1 differentiating), arrow = RTA with Saipem's families added. The project slide puts appropriability on x; we use maturity because the data measure it, and treat appropriability through Teece (G.5). Saipem raises B63C (0.07 → 0.19) and B63G (0.34 → 0.55) and turns F16L from basic to differentiating (0 → 2.53).
 
 **Overlap** (Sears & Hoetker, 2014): acquirer overlap = share of the candidate's main groups where the client files (29%); target overlap = share of the client's sector groups where the candidate files (7%); both below the candidates' medians (33%, 11%). Reading: low conflict and room for new combinations, but low absorptive capacity (Cohen & Levinthal, 1990): the client must invest to learn, hence engineers from both sides.
 
