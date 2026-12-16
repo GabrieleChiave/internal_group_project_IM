@@ -120,7 +120,7 @@ Incumbent = first family in the sector before 2015, entrant from 2015 (11 §5.2)
 
 **Growth map** (11 §5.3, adapted): change of the share of sector families per CPC main group between 2013–2017 and 2018–2022 (groups with ≥ 30 recent families, without Y tagging and 2000-series codes, without the two groups that define the sector). We report the change of share and not the growth rate because the whole sector grows ×2.3 and almost every group grows. Vehicle types: among families with a B63G 2008/00x code, *unmanned* +7.5 pp, *remotely controlled* −7.3 pp, *tethered* −4.3 pp.
 
-**Innovation Maturity Matrix** (lecture *Patent intelligence*; WIPO, 2024, Appendix A.4). For each main group, recency R = Σᵢ wᵢ·i / (n·Σᵢ wᵢ) over the 20 complete years 2003–2022 (wᵢ = families of year *i*), divided by R of the whole sector; intensity = families in the window (≥ 50). The sector itself is younger than patenting in general (relative recency 1.26). Youngest groups: neural networks, image analysis, charging, wireless power, underwater communication; mature: manipulators, launch and recovery, salvage, subsea wells. *Mature* means less recent effort, not a technology that is ending (sailing-ship effect; Harley, 1971).
+**Innovation Maturity Matrix** (lecture *Patent intelligence*; WIPO, 2024, Appendix A.4). For each main group, recency R = Σᵢ wᵢ·i / (n·Σᵢ wᵢ) over the 20 complete years 2003–2022 (wᵢ = families of year *i*), divided by R of the whole sector; intensity = families in the window (≥ 50). The sector itself is younger than patenting in general (relative recency 1.26). Youngest groups: neural networks, image analysis, charging, wireless power, underwater communication; mature: manipulators, launch and recovery, salvage, subsea wells. *Mature* means less recent effort, not a technology that is ending.
 
 ## C.5 PEST
 
@@ -208,7 +208,7 @@ Prahalad & Hamel's three tests (1990) with the simplest measure for each: access
 
 **Revealed technological advantage** (Patel & Pavitt, 1997): RTA_f,c = (n_f,c / n_f) / (N_c / N), with *n* the families of the firm and *N* those of the sector; shown only where the firm has ≥ 3 families. Saipem: F16L (pipes laid and repaired under water) **19.0**, E21B (wells) **6.3**, B63B 2.0, B63G 1.9.
 
-**VRIO** (Barney, 1991; lecture *Step 6*, 7 Dec 2026), with thresholds fixed before the run: V = future score above the median; R = a specialised subclass where at most 5 of the other 39 quadrant firms are specialised; I = at most 5 sector firms filed in 2018–2022 in the combination of the pick's largest and most specialised subclasses (technology fusion); O = qualitative, with sources. Result: V yes; R yes in F16L and E21B (5 firms each; but 28 in B63G, the vehicle); **I no** (11 firms filed in both B63G and F16L, mostly offshore energy); O yes (Sonsub designs, builds and runs the Hydrone drones; Hydrone-R on Equinor's Njord field since 2019, extended to 2034; Hydrone-D selected by the Italian Navy). Reading: a **temporary advantage**, to be accessed through a contract rather than owned.
+**VRIO** (kick-off, Step 6; lecture *Step 6*, 7 Dec 2026), with thresholds fixed before the run: V = future score above the median; R = a specialised subclass where at most 5 of the other 39 quadrant firms are specialised; I = at most 5 sector firms filed in 2018–2022 in the combination of the pick's largest and most specialised subclasses (technology fusion); O = qualitative, with sources. Result: V yes; R yes in F16L and E21B (5 firms each; but 28 in B63G, the vehicle); **I no** (11 firms filed in both B63G and F16L, mostly offshore energy); O yes (Sonsub designs, builds and runs the Hydrone drones; Hydrone-R on Equinor's Njord field since 2019, extended to 2034; Hydrone-D selected by the Italian Navy). Reading: a **temporary advantage**, to be accessed through a contract rather than owned.
 
 ## G.3 Fit with the client
 
@@ -259,13 +259,11 @@ All four members labelled about 25 of the 100 families of the Step 0 validation 
 Abernathy, W. J., & Utterback, J. M. (1978). Patterns of industrial innovation. *Technology Review*, 80(7), 40–47.
 Arundel, A. (2001). The relative effectiveness of patents and secrecy for appropriation. *Research Policy*, 30(4), 611–624.
 Ascione, G. S., & Sterzi, V. (2024). A comparative analysis of embedding models for patent similarity. arXiv:2403.16630.
-Barney, J. (1991). Firm resources and sustained competitive advantage. *Journal of Management*, 17(1), 99–120.
 Bhaskaran, S. R., & Krishnan, V. (2009). Effort, revenue, and cost sharing mechanisms for collaborative new product development. *Management Science*, 55(7), 1152–1169.
 Cohen, W. M., & Levinthal, D. A. (1990). Absorptive capacity: A new perspective on learning and innovation. *Administrative Science Quarterly*, 35(1), 128–152.
 Cohen, W. M., Nelson, R. R., & Walsh, J. P. (2000). *Protecting their intellectual assets: Appropriability conditions and why U.S. manufacturing firms patent (or not)* (NBER Working Paper 7552).
 Cormack, G. V., Clarke, C. L. A., & Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. *Proceedings of SIGIR 2009*, 758–759.
 Dang, J., & Motohashi, K. (2015). Patent statistics: A good indicator for innovation in China? *China Economic Review*, 35, 137–155.
-Harley, C. K. (1971). The shift from sailing ships to steamships, 1850–1890. In D. N. McCloskey (Ed.), *Essays on a mature economy: Britain after 1840*. Methuen.
 Levin, R. C., Klevorick, A. K., Nelson, R. R., & Winter, S. G. (1987). Appropriating the returns from industrial research and development. *Brookings Papers on Economic Activity*, 1987(3), 783–831.
 Patel, P., & Pavitt, K. (1997). The technological competencies of the world's largest firms. *Research Policy*, 26(2), 141–156.
 Prahalad, C. K., & Hamel, G. (1990). The core competence of the corporation. *Harvard Business Review*, 68(3), 79–91.
