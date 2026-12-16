@@ -7,12 +7,11 @@ Kick-off, Step 0 "Clean":
     - time: earliest priority year;
     - truncation: the last ~3 years are incomplete because of the 18-month publication lag: flag them,
       do not read them as a decline;
-    - applicants: harmonised in Step 2 (notebook 11 §2), where they are downloaded and used.
+    - applicants: harmonised in Step 2, where they are downloaded and used.
 
-The rules are those of notebook 02 (`family_scope`, §6.1), applied here in pandas to the applications found
+The rules are those of notebook 02 (`family_scope`), applied here in pandas to the applications found
 by the query; notebook 02 applies them in the database to the complete families.
 
-How to read the comments: [COURSE nb §x] identical, [COURSE nb §x, adapted] changed as explained, [OURS] ours.
 """
 import numpy as np
 import pandas as pd
@@ -23,10 +22,10 @@ SOURCES = ["classes and keywords", "classes only", "keywords only"]
 
 
 # =====================================================================================================
-# Which block found each patent [OURS]
+# Which block found each patent
 # =====================================================================================================
 def source_label(df):
-    """[OURS] how a patent (or a family) was found: by the classes, by the keywords, or by both.
+    """how a patent (or a family) was found: by the classes, by the keywords, or by both.
     `df` has the boolean columns by_keywords, by_context_keywords, by_ipc, by_cpc."""
     by_classes = df["by_ipc"] | df["by_cpc"]
     by_words = df["by_keywords"] | df["by_context_keywords"]
@@ -34,7 +33,7 @@ def source_label(df):
 
 
 def add_block_flags(applications, block_ids):
-    """[OURS] one boolean column per block (by_keywords, ...) and the column `source`.
+    """one boolean column per block (by_keywords, ...) and the column `source`.
     `block_ids` is a dict {block name: set of appln_id}. Used for the diagnostics and for the precision
     of each block in the validation."""
     out = applications.copy()
@@ -48,19 +47,19 @@ def add_block_flags(applications, block_ids):
 # From applications to families
 # =====================================================================================================
 def families_from_applications(applications, cfg):
-    """[COURSE 02 §6.1 family_scope, adapted]: the same rules, applied in pandas to the applications of the query.
+    """the same rules, applied in pandas to the applications of the query.
         - ipr_type == IPR_TYPE                         (family_scope: .filter(ipr_type == IPR_TYPE))
         - one row per DOCDB family                     (family_scope: .group_by(docdb_family_id))
-        - year = min of FAMILY_TIME_COLUMN             (COURSE 02 §3: earliest priority year)
+        - year = min of FAMILY_TIME_COLUMN             (earliest priority year)
         - year between YEAR_MIN and YEAR_MAX           (family_scope: .having(year.between(...)))
-    [OURS] a family is found by a block if any of its applications is; offices and title kept for reading."""
+    a family is found by a block if any of its applications is; offices and title kept for reading."""
     year_min, year_max = cfg["years"]
     patents = applications[applications["ipr_type"] == cfg["ipr_type"]]
     families = (
         patents.groupby("docdb_family_id")
         .agg(
             year=(cfg["family_time_column"], "min"),
-            n_applications=("appln_id", "nunique"),                      # [COURSE 02 §2.2] applications of one family
+            n_applications=("appln_id", "nunique"),                      # applications of one family
             offices=("appln_auth", lambda s: " ".join(sorted(set(s)))),
             title=("appln_title", "first"),
             **{c: (c, "max") for c in FLAG_COLUMNS},
@@ -75,20 +74,20 @@ def families_from_applications(applications, cfg):
 # Truncation
 # =====================================================================================================
 def last_complete_year(cfg):
-    """[COURSE 02 §1] identical rule: LAST_COMPLETE_YEAR = YEAR_MAX - TRUNCATED_YEARS[FAMILY_TIME_COLUMN]."""
+    """LAST_COMPLETE_YEAR = YEAR_MAX - TRUNCATED_YEARS[FAMILY_TIME_COLUMN]."""
     return cfg["years"][1] - cfg["truncated_years"][cfg["family_time_column"]]
 
 
 def shade_truncated(ax, cfg):
-    """[COURSE 02 §6.3, adapted: the years come from the configuration instead of globals]
+    """
     Shade the incomplete (truncated) years on a time axis."""
     ax.axvspan(last_complete_year(cfg) + 0.5, cfg["years"][1] + 0.5, color="grey", alpha=0.15, lw=0,
                label="incomplete years")
 
 
 def families_per_year(families, cfg):
-    """[COURSE 02 §7 "Volume", adapted]: families per year, split by how they were found ([OURS]).
-    [OURS] years with no family are set to 0, otherwise a stacked area plot would interpolate across them."""
+    """families per year, split by how they were found.
+    years with no family are set to 0, otherwise a stacked area plot would interpolate across them."""
     year_min, year_max = cfg["years"]
     return (
         families.groupby(["year", "source"]).size().unstack(fill_value=0)

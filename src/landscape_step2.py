@@ -3,12 +3,8 @@ Team 39 · Underwater drones · Step 2 · competitive landscape (src/landscape_s
 concentration, incumbents and entrants, subfields, shortlist for Step 3; the names are also used by Steps 3-4.
 The "03_landscape.py" of the kick-off structure covers Steps 1-2: Step 1 is in src/landscape_step1.py.
 
-Most functions are those of notebook 11, moved here so that the notebook stays short and the code is tested once.
+Most functions are those of the course notebook, moved here so that the notebook stays short and the code is tested once.
 
-How to read the comments
-    [COURSE nb §x]           code taken from the course notebook nb, section x (identical unless stated)
-    [COURSE nb §x, adapted]  course code with a change, explained in the comment
-    [OURS]                   code written by us: the comment says why
 
 One change applies to all the course functions that used global constants (NAME_METHOD, SPLIT_YEAR...): in a module
 they are parameters, read by the notebook from config/step2.yaml.
@@ -22,9 +18,8 @@ from scipy import stats
 
 
 # =====================================================================================================
-# 1. Applicant names                                                              [COURSE 11 §2.2-2.3]
+# 1. Applicant names
 # =====================================================================================================
-# [COURSE 11 §2.2] identical
 LEGAL_FORMS = {
     "INC", "INCORPORATED", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "LIMITED", "LLC", "LP", "PLC",
     "GMBH", "AG", "KG", "MBH", "SE", "SA", "SAS", "SPA", "SRL", "BV", "NV", "AB", "AS", "ASA", "OY", "OYJ",
@@ -33,7 +28,7 @@ LEGAL_FORMS = {
 
 
 def clean_with_dictionary(name):
-    "[COURSE 11 §2.2] identical. Upper-case, keep letters and digits only, and drop legal-form words at the start and at the end."
+    "Upper-case, keep letters and digits only, and drop legal-form words at the start and at the end."
     words = re.sub(r"[^A-Z0-9 ]", " ", str(name).upper()).split()
     while words and words[-1] in LEGAL_FORMS:
         words.pop()
@@ -43,13 +38,13 @@ def clean_with_dictionary(name):
 
 
 def clean_with_cleanco(name):
-    "[COURSE 11 §2.2] identical. Remove legal forms with cleanco, then apply the same upper-case cleaning as method A."
-    from cleanco import basename          # [OURS] imported here: the package is installed by the notebook (%pip)
+    "Remove legal forms with cleanco, then apply the same upper-case cleaning as method A."
+    from cleanco import basename          # imported here: the package is installed by the notebook (%pip)
     return clean_with_dictionary(basename(str(name)))
 
 
 def applicant_type(psn_sector):
-    "[COURSE 11 §2.3] identical. Translate the PATSTAT psn_sector into the types used in the deck."
+    "Translate the PATSTAT psn_sector into the types used in the deck."
     s = str(psn_sector).upper()
     if "UNIVERSITY" in s:
         return "university"
@@ -65,8 +60,8 @@ def applicant_type(psn_sector):
 
 
 def consolidated_names(psn_names, method, table=None):
-    """[COURSE 11 §2.3, adapted: the method is a parameter instead of the global NAME_METHOD]
-    Dictionary {PATSTAT name: consolidated name}. [OURS] table: {PATSTAT name: applicant} made by `harmonise` (3.2) and
+    """
+    Dictionary {PATSTAT name: consolidated name}. table: {PATSTAT name: applicant} made by `harmonise` (3.2) and
     saved by notebook 02 in outputs/tables/step2_applicant_names.csv; a name missing from it keeps its cleaned name."""
     names = sorted(set(psn_names))
     if method == "dictionary":
@@ -75,16 +70,16 @@ def consolidated_names(psn_names, method, table=None):
         out = {n: clean_with_cleanco(n) for n in names}
     else:
         out = {n: n for n in names}                     # "psn": PATSTAT standardised names as they are
-    # [OURS] a name written only in Chinese, Japanese or Korean characters, or only of legal-form words, is cleaned to
+    # a name written only in Chinese, Japanese or Korean characters, or only of legal-form words, is cleaned to
     # "": without this line all those names would become ONE applicant (in our sector: 46 families)
     out = {n: c if c else str(n).strip().upper() for n, c in out.items()}
     table = table or {}
-    return {n: table.get(n, c) for n, c in out.items()}                             # [OURS]
+    return {n: table.get(n, c) for n, c in out.items()}
 
 
 # -----------------------------------------------------------------------------------------------------
-# [OURS] 1b. Harmonisation without hand-written spelling rules (3.1-3.3)
-# 11 §2.4 asks for a method that puts the names of one organisation together and keeps different organisations
+# 1b. Harmonisation without hand-written spelling rules (3.1-3.3)
+# the course asks for a method that puts the names of one organisation together and keeps different organisations
 # apart, measured on a gold standard. Ours has three parts, in this order:
 #   1. ownership: a name that contains the name of a firm owned by another one (WASS -> Fincantieri) goes to the owner.
 #      Who owns whom cannot be read from the names: these are facts, each with its source (config/step2_owners.csv);
@@ -113,7 +108,7 @@ STOP_AFTER = {"OF", "AND", "FOR"}
 
 
 def clean_name(name):
-    """[OURS] method B of 11 §2.2 (cleanco), with the fallback of consolidated_names for names cleaned to "". The name
+    """method B of the course (cleanco), with the fallback of consolidated_names for names cleaned to "". The name
     is first put in Unicode NFKC form, so that full-width letters (ＤＥＥＰＦＡＲ, common in CN, JP and KR records) become
     ordinary letters (DEEPFAR) and are not deleted by the cleaning."""
     import unicodedata
@@ -123,7 +118,7 @@ def clean_name(name):
 
 
 def generic_words(first_word_counts, min_names, inner_counts=None, min_inner=None, places=(), language=LANGUAGE_WORDS):
-    """[OURS] the generic words (section 1b, part 2): (a) words that start at least `min_names` PATSTAT names
+    """the generic words (section 1b, part 2): (a) words that start at least `min_names` PATSTAT names
     (first_word_counts: Series word -> names); (b) words that appear, not as first word, in at least `min_inner` names
     of the sector (inner_counts: Series word -> names); (c) `places`; (d) `language`."""
     out = set(first_word_counts.index[first_word_counts >= min_names]) | set(places) | set(language)
@@ -133,13 +128,13 @@ def generic_words(first_word_counts, min_names, inner_counts=None, min_inner=Non
 
 
 def inner_word_counts(clean_names):
-    "[OURS] for each word, in how many of the (cleaned) names it appears in a position other than the first."
+    "for each word, in how many of the (cleaned) names it appears in a position other than the first."
     from collections import Counter
     return pd.Series(Counter(w for c in set(clean_names) for w in set(c.split()[1:])), dtype=int)
 
 
 def chinese_cities():
-    """[OURS] the first word of the names of the Chinese cities of GeoNames (cities over 15,000 inhabitants, package
+    """the first word of the names of the Chinese cities of GeoNames (cities over 15,000 inhabitants, package
     geonamescache): HARBIN, YICHANG, GUILIN, ZHOUSHAN..."""
     import geonamescache                 # installed by the notebook (%pip), like cleanco
     cities = geonamescache.GeonamesCache().get_cities().values()
@@ -148,7 +143,7 @@ def chinese_cities():
 
 
 def brand_key(clean, generic, max_words=10):
-    """[OURS] the first word, plus the next ones while the word is generic (at most max_words words).
+    """the first word, plus the next ones while the word is generic (at most max_words words).
     'SONY PICTURES ENTERTAINMENT' -> 'SONY'; 'HARBIN ENGINEERING UNIVERSITY' -> 'HARBIN ENGINEERING' if HARBIN is generic."""
     words = clean.split()
     key = []
@@ -160,7 +155,7 @@ def brand_key(clean, generic, max_words=10):
 
 
 def load_owners(path):
-    """[OURS] config/step2_owners.csv: phrase, match (word | start), unless, owner, country, relation, source; one row
+    """config/step2_owners.csv: phrase, match (word | start), unless, owner, country, relation, source; one row
     per name. country: only where the owner's country differs from the one PATSTAT gives most often (owner_countries)."""
     try:
         df = pd.read_csv(path, keep_default_na=False)
@@ -170,7 +165,7 @@ def load_owners(path):
 
 
 def owner_countries(path):
-    """[OURS] {owner: country} from the rows of config/step2_owners.csv with a country. Used by prepare_applicants for
+    """{owner: country} from the rows of config/step2_owners.csv with a country. Used by prepare_applicants for
     groups whose families with a country in PATSTAT are mostly those of a foreign subsidiary (CRRC: the Chinese records
     often lack the country, those of its UK company SMD have it)."""
     o = pd.DataFrame(load_owners(path))
@@ -181,7 +176,7 @@ def owner_countries(path):
 
 
 def owner_of(clean, owners):
-    """[OURS] the owner of the first row of `owners` whose phrase is in the cleaned name, as whole words (match "word")
+    """the owner of the first row of `owners` whose phrase is in the cleaned name, as whole words (match "word")
     or at the start (match "start"), unless the name contains the words of `unless`; None if no row matches."""
     padded = f" {clean} "
     for o in owners:
@@ -195,7 +190,7 @@ def owner_of(clean, owners):
 
 
 def contained_name(clean, others):
-    """[OURS] the longest name of `others` (2 words or more, different from `clean`) contained in `clean` as whole words
+    """the longest name of `others` (2 words or more, different from `clean`) contained in `clean` as whole words
     and not followed by OF / AND / FOR; None if there is none."""
     words = clean.split()
     best = None
@@ -213,7 +208,7 @@ def contained_name(clean, others):
 
 
 def harmonise(psn_names, generic, owners=(), max_words=10, contain=True, weights=None, individuals=()):
-    """[OURS] one applicant for every PATSTAT name (parts 1-3 above). weights: {PATSTAT name: families}, used only to
+    """one applicant for every PATSTAT name (parts 1-3 above). weights: {PATSTAT name: families}, used only to
     name each group: the cleaned name with most families (then the shortest, then alphabetical). individuals: the
     PATSTAT names of persons (psn_sector INDIVIDUAL): they keep their cleaned name, because a surname is not a brand
     (WANG WEI and WANG LEI are two people).
@@ -247,7 +242,7 @@ def harmonise(psn_names, generic, owners=(), max_words=10, contain=True, weights
         inside = {c: contained_name(c, multi - persons) for c in free if c not in persons}
         inside = {c: b for c, b in inside.items() if b is not None}
         df["contains"] = df["cleaned"].map(inside)
-        # [OURS] followed to the end: the contained name may itself have moved (A contains B, B contains C)
+        # followed to the end: the contained name may itself have moved (A contains B, B contains C)
         def final(c, seen=()):
             b = inside.get(c)
             return app_of[c] if b is None or b in seen else final(b, seen + (c,))
@@ -260,7 +255,7 @@ def harmonise(psn_names, generic, owners=(), max_words=10, contain=True, weights
 
 
 def naming_table(path):
-    "[OURS] {PATSTAT name: applicant} from the table saved by notebook 02 (outputs/tables/step2_applicant_names.csv)."
+    "{PATSTAT name: applicant} from the table saved by notebook 02 (outputs/tables/step2_applicant_names.csv)."
     df = pd.read_csv(path, keep_default_na=False)
     return dict(zip(df["psn_name"], df["applicant"]))
 
@@ -269,11 +264,11 @@ NON_NATIONAL_OFFICES = {"WO", "EP", "EA", "AP", "OA", "GC"}      # PCT and regio
 
 
 def prepare_applicants(raw, method, table=None, country_fallback=True, countries=None):
-    """[COURSE 11 §2.3 prepare_applicants, adapted: naming as parameters; one type per applicant]
+    """
     From (unit_id, year, person) rows to one row per (unit_id, applicant) with type and country.
-    [OURS] country_fallback: an applicant that has no country on any of its families (frequent at CN, JP, KR: 10 §7.2)
+    country_fallback: an applicant that has no country on any of its families (frequent at CN, JP, KR)
     gets the national office where it filed, if it filed at one national office only; `ctry_source` says which.
-    [OURS] countries: {applicant: country} from the ownership facts (owner_countries), used before PATSTAT."""
+    countries: {applicant: country} from the ownership facts (owner_countries), used before PATSTAT."""
     df = raw.copy()
 
     # 1. the consolidated name of each applicant
@@ -281,7 +276,7 @@ def prepare_applicants(raw, method, table=None, country_fallback=True, countries
 
     # 2. the type of applicant
     df["type"] = df["psn_sector"].map(applicant_type)
-    # [OURS] one type per applicant: the most frequent known type among its PATSTAT names. After 3.2, one applicant
+    # one type per applicant: the most frequent known type among its PATSTAT names. After 3.2, one applicant
     # groups several names, and some of them (often Chinese institutes) have an empty psn_sector ("unknown")
     known_type = df[df["type"] != "unknown"].drop_duplicates(["unit_id", "applicant", "type"])
     main_type = known_type.groupby("applicant")["type"].agg(lambda t: t.value_counts().index[0])
@@ -291,14 +286,14 @@ def prepare_applicants(raw, method, table=None, country_fallback=True, countries
     df["ctry"] = df["ctry"].replace("", np.nan)
     known = df.dropna(subset=["ctry"]).drop_duplicates(["unit_id", "applicant", "ctry"])
     main_country = known.groupby("applicant")["ctry"].agg(lambda c: c.value_counts().index[0])
-    df["ctry_source"] = np.where(df["applicant"].isin(main_country.index), "PATSTAT", None)   # [OURS]
+    df["ctry_source"] = np.where(df["applicant"].isin(main_country.index), "PATSTAT", None)
     df["ctry"] = df["applicant"].map(main_country)
-    if countries:                                         # [OURS] the country of the owner, from its source
+    if countries:                                         # the country of the owner, from its source
         fact = df["applicant"].isin(set(countries))
         df.loc[fact, "ctry"] = df.loc[fact, "applicant"].map(countries)
         df.loc[fact, "ctry_source"] = "ownership fact"
 
-    # 3b. [OURS] fallback: the single national filing office of the applicants without any country
+    # 3b. fallback: the single national filing office of the applicants without any country
     if country_fallback and "appln_auth" in df:
         offices = (df.loc[df["ctry"].isna() & ~df["appln_auth"].isin(NON_NATIONAL_OFFICES)]
                      .groupby("applicant")["appln_auth"].agg(lambda s: set(s)))
@@ -312,7 +307,7 @@ def prepare_applicants(raw, method, table=None, country_fallback=True, countries
 
 
 def first_patent_ever(raw, first_patents, method, table=None):
-    """[COURSE 11 §5.0 cell after the queries, adapted: naming as parameters]
+    """
     First patent ever of each consolidated applicant: the earliest among the PATSTAT names it groups."""
     psn = raw[["psn_id", "psn_name"]].drop_duplicates().merge(first_patents, on="psn_id")
     psn["applicant"] = psn["psn_name"].map(consolidated_names(psn["psn_name"], method, table))
@@ -320,7 +315,7 @@ def first_patent_ever(raw, first_patents, method, table=None):
 
 
 def name_mapping(names_table, raw):
-    """[OURS] every PATSTAT name whose applicant differs from its cleaned name, with the part of 3.2 that moved it
+    """every PATSTAT name whose applicant differs from its cleaned name, with the part of 3.2 that moved it
     (ownership, brand key or containment) and its families: the table to read all the merges by hand."""
     fams = raw.groupby("psn_name")["unit_id"].nunique()
     out = names_table[names_table["applicant"] != names_table["cleaned"]].copy()
@@ -330,7 +325,7 @@ def name_mapping(names_table, raw):
 
 
 def merged_pairs(names_table):
-    """[OURS] every pair of different cleaned names that the method puts in the same applicant, leaving out the names
+    """every pair of different cleaned names that the method puts in the same applicant, leaving out the names
     moved by an ownership fact (they are checked by their source): the population of the precision sample (3.3)."""
     from itertools import combinations
     t = names_table[names_table["owner"].isna() | (names_table["owner"] == "")].drop_duplicates("cleaned")
@@ -339,7 +334,7 @@ def merged_pairs(names_table):
 
 
 def sample_pairs(pairs, n, seed=42):
-    """[OURS] a random sample of n pairs that is stable: each pair gets a pseudo-random number from its own two names
+    """a random sample of n pairs that is stable: each pair gets a pseudo-random number from its own two names
     (md5 of seed|name_a|name_b) and the n smallest are taken. A pair that comes or goes elsewhere in the population
     does not reshuffle the sample, so the labels written by hand stay valid when the data change a little."""
     import hashlib
@@ -348,7 +343,7 @@ def sample_pairs(pairs, n, seed=42):
 
 
 def precision_from_labels(sample, labels):
-    """[OURS] share of the sampled pairs labelled 1 (same organisation), with a 95% Wilson interval; pairs without a
+    """share of the sampled pairs labelled 1 (same organisation), with a 95% Wilson interval; pairs without a
     label are counted apart. labels: DataFrame name_a, name_b, label (1 same organisation, 0 different)."""
     labels = labels.reindex(columns=["name_a", "name_b", "label", "note"])
     lab = sample.merge(labels.drop_duplicates(["name_a", "name_b"]), on=["name_a", "name_b"], how="left")
@@ -363,7 +358,7 @@ def precision_from_labels(sample, labels):
 
 
 def cofiling_candidates(links, min_shared=3, top=40):
-    """[OURS] candidate ownership links that no name can show: pairs of applicants that file many families TOGETHER.
+    """candidate ownership links that no name can show: pairs of applicants that file many families TOGETHER.
     share = shared families / families of the smaller applicant (a subsidiary that files with its parent has a high
     share). A candidate is not a proof (universities and firms co-file in research partnerships): each one is
     confirmed with a public source before it goes into config/step2_owners.csv. Persons (type individual) are left out."""
@@ -384,7 +379,7 @@ def cofiling_candidates(links, min_shared=3, top=40):
 
 
 def name_disagreements(names_table, reference, raw, top=40):
-    """[OURS] the largest merges on which the algorithm and a reference grouping disagree: pairs of cleaned names put
+    """the largest merges on which the algorithm and a reference grouping disagree: pairs of cleaned names put
     together by one and kept apart by the other, by families. reference: {PATSTAT name: group}."""
     fams = raw.groupby("psn_name")["unit_id"].nunique()
     t = names_table.assign(ref=names_table["psn_name"].map(reference).fillna(names_table["cleaned"]),
@@ -405,10 +400,10 @@ def name_disagreements(names_table, reference, raw, top=40):
 
 
 def alias_candidates(names, min_similarity=0.8):
-    """[OURS] pairs of names among the largest applicants that start with the same word, or are very similar
+    """pairs of names among the largest applicants that start with the same word, or are very similar
     (difflib ratio): candidates to read by hand for config/applicant_aliases.csv or a new rule."""
     from difflib import SequenceMatcher
-    names = [n for n in names if n]                 # [OURS] an empty name is contained in every name
+    names = [n for n in names if n]                 # an empty name is contained in every name
     rows = []
     for i, a in enumerate(names):
         for b in names[i + 1:]:
@@ -420,14 +415,13 @@ def alias_candidates(names, min_similarity=0.8):
     return out.sort_values(["one contains the other", "similarity"], ascending=False)
 
 
-# [COURSE 11 §2.4] identical
 def pairs_inside(group_sizes):
     "Number of pairs of names inside groups of the given sizes: n(n-1)/2 for each group."
     return sum(comb(int(n), 2) for n in group_sizes)
 
 
 def precision_recall_f1(gold_groups, predicted_groups):
-    "[COURSE 11 §2.4] identical. Pairwise precision, recall and F1 of a predicted grouping against the gold groups."
+    "Pairwise precision, recall and F1 of a predicted grouping against the gold groups."
     df = pd.DataFrame({"gold": list(gold_groups), "pred": list(predicted_groups)})
     tp = pairs_inside(df.groupby(["gold", "pred"]).size())
     tp_fp = pairs_inside(df.groupby("pred").size())
@@ -439,29 +433,29 @@ def precision_recall_f1(gold_groups, predicted_groups):
 
 
 # =====================================================================================================
-# 2. Concentration                                                                 [COURSE 11 §3, §5.1]
+# 2. Concentration
 #    In the course "firms" and "patents"; here applicants and families.
 # =====================================================================================================
 def concentration_ratio(patents_per_firm, k):
-    "[COURSE 11 §3] identical. Share (%) of all patents held by the k largest firms."
+    "Share (%) of all patents held by the k largest firms."
     largest_first = np.sort(patents_per_firm)[::-1]
     return largest_first[:k].sum() / largest_first.sum() * 100
 
 
 def herfindahl(patents_per_firm):
-    "[COURSE 11 §3] identical. Sum of the squared shares of the firms."
+    "Sum of the squared shares of the firms."
     shares = np.asarray(patents_per_firm) / np.sum(patents_per_firm)
     return np.sum(shares ** 2)
 
 
 def coefficient_of_variation(patents_per_firm):
-    "[COURSE 11 §3] identical. Standard deviation of patents per firm divided by their mean."
+    "Standard deviation of patents per firm divided by their mean."
     x = np.asarray(patents_per_firm, dtype=float)
     return x.std(ddof=1) / x.mean()
 
 
 def lorenz_curve(patents_per_firm):
-    "[COURSE 11 §3] identical. Cumulative share of firms (smallest first) and cumulative share of their patents."
+    "Cumulative share of firms (smallest first) and cumulative share of their patents."
     x = np.sort(patents_per_firm)
     share_of_firms = np.arange(0, len(x) + 1) / len(x)
     share_of_patents = np.concatenate([[0], np.cumsum(x) / x.sum()])
@@ -469,7 +463,7 @@ def lorenz_curve(patents_per_firm):
 
 
 def gini(patents_per_firm):
-    "[COURSE 11 §3] identical. Area between the diagonal and the Lorenz curve, divided by the area below the diagonal."
+    "Area between the diagonal and the Lorenz curve, divided by the area below the diagonal."
     share_of_firms, share_of_patents = lorenz_curve(patents_per_firm)
     widths = np.diff(share_of_firms)
     heights = (share_of_patents[1:] + share_of_patents[:-1]) / 2
@@ -478,7 +472,7 @@ def gini(patents_per_firm):
 
 
 def lotka(patents_per_firm):
-    "[COURSE 11 §3] identical. Slope (and its p-value) of log(number of firms with n patents) on log(n)."
+    "Slope (and its p-value) of log(number of firms with n patents) on log(n)."
     f = pd.Series(patents_per_firm).value_counts().sort_index()
     if len(f) < 3:
         return np.nan, np.nan
@@ -487,7 +481,7 @@ def lotka(patents_per_firm):
 
 
 def six_measures(patents_per_firm):
-    "[COURSE 11 §3] identical. All the measures for one group of firms, as one row of a table."
+    "All the measures for one group of firms, as one row of a table."
     lotka_slope, lotka_pvalue = lotka(patents_per_firm)
     return {
         "firms": len(patents_per_firm),
@@ -504,7 +498,7 @@ def six_measures(patents_per_firm):
 
 
 def concentration_over_time(links, year_min, last_complete_year, window):
-    """[OURS, following COURSE 11 §5.1]: the course describes "HH, its numbers-equivalent (1/HH) and CR4 on windows
+    """the course describes "HH, its numbers-equivalent (1/HH) and CR4 on windows
     of WINDOW consecutive years" but has no code for it. Windows start at year_min and end at last_complete_year."""
     rows = []
     starts = range(last_complete_year - window + 1, year_min - 1, -window)          # aligned on the last complete year
@@ -522,7 +516,7 @@ def concentration_over_time(links, year_min, last_complete_year, window):
 
 
 def concentration_trend(over_time, min_families):
-    """[OURS] compare the last window with the first window that has at least min_families families
+    """compare the last window with the first window that has at least min_families families
     (the course rule: rising HH and CR4 = consolidation; falling HH = de-concentration)."""
     valid = over_time[over_time["families"] >= min_families]
     if len(valid) < 2:                                   # too few large windows: compare all of them
@@ -538,11 +532,10 @@ def concentration_trend(over_time, min_families):
 
 
 # =====================================================================================================
-# 3. Incumbents and entrants                                                          [COURSE 11 §5.2]
+# 3. Incumbents and entrants
 # =====================================================================================================
 def top_applicants_table(links, first_ever, split_year, young_firm_year=None):
-    """[COURSE 11 §5.2 "Top applicants"] identical table, with the split year as a parameter;
-    [OURS] a firm whose first patent ever is from young_firm_year on is typed "young firm (start-up proxy)"."""
+    """a firm whose first patent ever is from young_firm_year on is typed "young firm (start-up proxy)"."""
     by_applicant = links.groupby("applicant")
     top = pd.DataFrame({
         "type": by_applicant["type"].first(),
@@ -554,14 +547,16 @@ def top_applicants_table(links, first_ever, split_year, young_firm_year=None):
         "first patent ever": first_ever,
     }).dropna(subset=["families"]).fillna({f"families since {split_year}": 0})
     top["status"] = np.where(top["first year in the sector"] < split_year, "incumbent", "entrant")
-    if young_firm_year is not None:                                                   # [OURS]
+    if young_firm_year is not None:
         young = (top["type"] == "firm") & (top["first patent ever"] >= young_firm_year)
         top.loc[young, "type"] = "young firm (start-up proxy)"
     return top.sort_values("families", ascending=False)
 
 
 def entry_exit_table(links, first_ever, last_complete_year):
-    """[COURSE 11 §5.2 "Entry and exit, year by year"] identical computation, with the last complete year as a parameter."""
+    """Entries and exits per year: active applicants, those new to the sector, those new to patenting and those
+    filing their last family. The rate of disappearance is left blank for the last three complete years, where a
+    last family may not be the last one."""
     by_applicant = links.groupby("applicant")
     first_year = by_applicant["year"].min()
     last_year = by_applicant["year"].max()
@@ -586,7 +581,7 @@ def entry_exit_table(links, first_ever, last_complete_year):
 
 
 def country_shares(links, periods, top=8):
-    """[OURS] share (%) of the families of each period with at least one applicant of the country (by owner,
+    """share (%) of the families of each period with at least one applicant of the country (by owner,
     while Step 1 counts by filing office). periods = {label: (first year, last year)}."""
     out = {}
     for label, (a, b) in periods.items():
@@ -598,7 +593,7 @@ def country_shares(links, periods, top=8):
 
 
 def watch_list_table(links, top_applicants, watch_list, split_year):
-    """[OURS] the client and its peers: for each player (a regular expression on the consolidated names), its families
+    """the client and its peers: for each player (a regular expression on the consolidated names), its families
     (counted once even if the player has several names), recent families, first year and best rank."""
     rows = []
     for player, pattern in watch_list.items():
@@ -614,7 +609,7 @@ def watch_list_table(links, top_applicants, watch_list, split_year):
 
 def screen_players(top_applicants, links, family_offices, split_year, types, min_families, min_since_split,
                    restricted_countries=(), client=None, already_acquired=None):
-    """[OURS] kick-off, Step 2: "screen the players worth scoring". Keeps the applicants of the given types with enough
+    """kick-off, Step 2: "screen the players worth scoring". Keeps the applicants of the given types with enough
     families, still active after split_year, and adds two first signals for Step 3: the share of recent families
     (momentum) and the share of families filed at two or more offices (international reach). Applicants of the
     restricted countries are kept and marked "deal feasible for the client: no". The client (regex on the name) is
@@ -637,30 +632,30 @@ def screen_players(top_applicants, links, family_offices, split_year, types, min
 
 
 # =====================================================================================================
-# 4. Subfields                                                                       [COURSE 11 §5.3]
+# 4. Subfields
 # =====================================================================================================
 def subfield(cpc):
-    "[COURSE 11 §5.3] identical. CPC group with the first two digits after the slash: H01M8/1004 -> H01M8/10."
+    "CPC group with the first two digits after the slash: H01M8/1004 -> H01M8/10."
     main_group, subgroup = cpc.split("/")
     return f"{main_group}/{subgroup[:2]}"
 
 
 def main_group(cpc):
-    "[OURS] CPC main group: B63G8/001 -> B63G8 (the level we use: our query has few, narrow codes)."
+    "CPC main group: B63G8/001 -> B63G8 (the level we use: our query has few, narrow codes)."
     return cpc.split("/")[0]
 
 
 def is_tagging_or_indexing(cpc):
-    """[OURS] Y-section tagging codes (Y02...) and 2000-series indexing codes (e.g. B63G2008, G06T2207) describe
+    """Y-section tagging codes (Y02...) and 2000-series indexing codes (e.g. B63G2008, G06T2207) describe
     aspects, not technologies: left out of the main-group subfields."""
     group_number = re.match(r"^[A-HY]\d{2}[A-Z](\d+)", cpc)
     return cpc.startswith("Y") or (group_number is not None and int(group_number.group(1)) >= 2000)
 
 
 def subfield_growth(family_cpc, family_year, past, recent, level="main group", prefixes=None, min_recent=0):
-    """[COURSE 11 §5.3, adapted]: families of each subfield in two periods and their growth, as in the course.
+    """families of each subfield in two periods and their growth, as in the course.
     Changes: the level is a parameter ("subfield" = course rule, "main group", "full" = whole symbol); `prefixes`
-    restricts the codes (the course keeps the sector's CPC prefixes); [OURS] the share of the families of the period
+    restricts the codes (the course keeps the sector's CPC prefixes); the share of the families of the period
     and its change (pp). The denominator is the universe of families in `family_year` (a Series family -> year)."""
     df = family_cpc[["unit_id", "cpc"]].copy()
     if prefixes is not None:
@@ -692,7 +687,7 @@ MATURITY_QUADRANTS = {(True, True): "current hot topic", (False, True): "emergin
 
 
 def recency(counts_by_year, years):
-    """[OURS, from the lecture "Patent intelligence": WIPO (2024), Appendix A.4] R = sum_i(w_i * i) / (n * sum_i w_i), with
+    """R = sum_i(w_i * i) / (n * sum_i w_i), with
     i = 1 for the first year of `years` and n the number of years; w_i = families of year i. R is the mean position of the
     filings in the window, divided by n: higher = more of the filings are recent."""
     first, last = years
@@ -703,7 +698,7 @@ def recency(counts_by_year, years):
 
 
 def maturity_matrix(family_cpc, family_year, years, min_families, level="main group"):
-    """[OURS, WIPO (2024) Innovation Maturity Matrix applied to the subfields of the sector] For each CPC main group:
+    """For each CPC main group:
     families in `years` (innovation intensity) and relative recency = R of the group / R of all the sector's families
     (1 = as recent as the sector). Quadrants: intensity above the median of the groups shown, recency above 1.
     Groups with fewer than `min_families` families in the window are left out (their recency is noise)."""

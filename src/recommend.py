@@ -1,8 +1,8 @@
 """Step 6 · Strategic analysis: the core competences of the candidates and their fit with the client.
 
-All [OURS]: the course gives the questions (kick-off, Step 6) but no code. Each function is one measure named in the
+The course gives the questions of this step (kick-off, Step 6) but no code, so all these functions are ours. Each function is one measure named in the
 kick-off, kept as simple as possible:
-- access to many markets: breadth of CPC classes, offices per family (as globalization in notebook 40 §7.1);
+- access to many markets: breadth of CPC classes, offices per family (as globalization in the course);
 - hard to imitate: revealed technological advantage (Patel & Pavitt, 1997), citations received, persistence;
 - fit with the client (Teece, 1986): how close and how new the candidate's technologies are to the client's portfolio.
 """
@@ -74,7 +74,7 @@ def citing_firms(fcit, fam_firm, families, firm_names):
 # --- Step 6 tools of the lecture "Matching the client's needs" (7 Dec 2026): VRIO, AS-IS -> TO-BE, overlap, risks ---
 
 def firms_active_in(codes, fam_firm, family_year, code_list, years, exclude=()):
-    """[OURS, VRIO "imitability"] Firms with at least one family in `years` in EACH of the codes of `code_list` (not
+    """Firms with at least one family in `years` in EACH of the codes of `code_list` (not
     necessarily the same family): how many firms already work on the same technologies, or on the same combination."""
     in_years = family_year[family_year.between(*years)].index
     firms = None
@@ -86,7 +86,7 @@ def firms_active_in(codes, fam_firm, family_year, code_list, years, exclude=()):
 
 
 def exploration_share(codes, families, family_year, window):
-    """[OURS, ambidexterity] Share of the portfolio's families in `window` with at least one code never used in the
+    """Share of the portfolio's families in `window` with at least one code never used in the
     portfolio's earlier families (priority year before the window): exploring new technologies vs exploiting known ones.
     NaN if the portfolio has no family in the window."""
     years = family_year.reindex(pd.Index(families)).dropna()
@@ -100,7 +100,7 @@ def exploration_share(codes, families, family_year, window):
 
 
 def overlap(a, b):
-    """[OURS, overlap of Sears & Hoetker (2014), as suggested in the lecture] Share of the codes of `a` where `b` also
+    """Share of the codes of `a` where `b` also
     files (0-1). overlap(target, acquirer): the acquirer knows what the target knows; overlap(acquirer, target): the
     target knows what the acquirer knows. NaN if `a` is empty."""
     a, b = set(a), set(b)
@@ -116,7 +116,7 @@ OVERLAP_READING = {  # (acquirer knows much of the target's, target knows much o
 
 
 def fto_holders(groups, members, fam_firm, family_year, target_groups, exclude_firms, offices, since):
-    """[OURS, freedom-to-operate screen] Families of the sector in `target_groups`, with priority year >= `since` (still
+    """Families of the sector in `target_groups`, with priority year >= `since` (still
     within a 20-year patent term) and at least one member filed at one of `offices`, not filed by `exclude_firms`.
     Returns (number of such families, families per firm). A screen of who could block a product, not a legal opinion."""
     fams = set(groups.loc[groups["code"].isin(target_groups), "unit_id"])

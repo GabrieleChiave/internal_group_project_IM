@@ -8,8 +8,17 @@ Team 39 · Underwater drones · client: Fincantieri. One list for the whole repo
 
 ## Course material (Innovation Management, Politecnico di Torino, A.Y. 2026/27)
 
+Course repository: <https://github.com/GabrieleChiave/innovation-management-datascience26>.
+
 - Kick-off of the Project Work (*PW 0 · Kick-off*), with the six steps and the evaluation criteria.
-- Course notebooks (tutorials 0–5: data collection, competitive landscape, patent attributes, present value score, predicting future value), cited in the code as `[COURSE nb §x]`.
+- Course notebooks used by our code (the notebooks, the comments in `src/` and the technical appendix say "as in the course"):
+  - `tutorial_0/01_patstat_basics.ipynb`: query builders (keywords, IPC, CPC), `UNION` of blocks, Patent SBERT (Step 0);
+  - `tutorial_0/02_step1_general_description.ipynb`: scopes, fractional counting, configuration constants (Steps 0–1);
+  - `tutorial_1/10_patent_attributes.ipynb`: patent attributes, countries of applicants (Steps 1–2);
+  - `tutorial_1/11_competitive_landscape.ipynb`: name harmonisation and gold standard, concentration, incumbents and entrants, subfields (Step 2);
+  - `tutorial_2/21_encoding_patent_text.ipynb`: semantic check of the query, `evaluate_query` (Step 0);
+  - `tutorial_4/40_present_value_score.ipynb`: volume, influence, success, globalization, aggregation and robustness (Step 3);
+  - `tutorial_5/50_predicting_future_value.ipynb`: ingredients, target, recipe, firm aggregation and `draw_quadrant` (Steps 4–5).
 - Lectures: *Patent intelligence and landscaping*; *IPR strategic choices*; *Knowledge spillovers*; *Patent valuation*; *Predicting future value*; *Step 6 · Matching the client's needs* (7 Dec 2026).
 - M. Cantamessa, *Innovation management – Fundamentals* (Part 1) and *Innovation Management – Strategy* (Part 2), slides.
 

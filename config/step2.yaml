@@ -8,26 +8,26 @@
 # =====================================================================================================
 
 # -----------------------------------------------------------------------------------------------------
-# Parameters of notebook 11 §1 (same names and meaning)
+# Parameters of the course Step 2 notebook (same names and meaning)
 # -----------------------------------------------------------------------------------------------------
-name_method: cleanco      # 11 §2.2: "psn" | "dictionary" (method A) | "cleanco" (method B). cleanco also removes legal forms
+name_method: cleanco      # "psn" | "dictionary" (method A) | "cleanco" (method B). cleanco also removes legal forms
                           # written with dots (S.p.A., N.V.); on the course gold standard A and B are equivalent (3.1)
-split_year: 2015          # 11 §1, same value: incumbents file their first family in the sector before 2015, entrants from 2015
-window: 3                 # 11 §1, same value: years per window when following concentration over time
-top_n: 20                 # 11 §1 uses 15; 20 to see the first firms behind the Chinese universities (5.1)
-period_years: 5           # 11 §5.3: two periods of 5 years for the growth of the subfields
+split_year: 2015          # same value as the course: incumbents file their first family in the sector before 2015, entrants from 2015
+window: 3                 # same value as the course: years per window when following concentration over time
+top_n: 20                 # the course uses 15; 20 to see the first firms behind the Chinese universities (5.1)
+period_years: 5           # two periods of 5 years for the growth of the subfields
 
 # -----------------------------------------------------------------------------------------------------
-# Our parameters [OURS]
+# Our parameters
 # -----------------------------------------------------------------------------------------------------
 gold_standard_file: ../innovation-management-datascience26/tutorial_1/PATSTAT_500_label_datav4.csv
-                          # the course gold standard (11 §2.4), read from a clone of the course repository next to ours
+                          # the course gold standard, read from a clone of the course repository next to ours
 
 trend_min_families: 100   # (4.2) the trend of concentration starts from the first window with at least 100 families:
                           # the windows of the 1990s have 35-120 families, and one applicant moves the HHI by hundreds of points
 
-country_fallback: true    # (3.2) 11 §2.3 gives each applicant its most frequent known country over all its families
-                          # (as 10 §7.2 advises). For applicants with no country in any family (frequent at CN, JP, KR),
+country_fallback: true    # (3.2) the course gives each applicant its most frequent known country over all its families
+                          # (as the course advises). For applicants with no country in any family (frequent at CN, JP, KR),
                           # take the national filing office of their families, if they filed at one national office only.
 
 young_firm_year: 2012     # (5.1) PATSTAT has no start-up flag: a firm whose first patent ever (any field) is from 2012 on,
@@ -48,7 +48,7 @@ vehicle_type_codes:       # (6.1) indexing codes under B63G 8/001: the vehicle t
   B63G2008/008: docking stations for unmanned underwater vessels
 
 # -----------------------------------------------------------------------------------------------------
-# Applicant names (3.1-3.3) [OURS]. 11 §2.4 asks for a method that groups the names of one organisation, measured on a
+# Applicant names (3.1-3.3). The course asks for a method that groups the names of one organisation, measured on a
 # gold standard. Ours (src/landscape_step2.py, section 1b) has no hand-written spelling rules:
 #   1. ownership: who owns whom cannot be read from names. owners_file lists the names of firms owned by another group
 #      (WASS -> Fincantieri), with the source of each fact;
@@ -84,7 +84,7 @@ applicant_names_file: outputs/tables/step2_applicant_names.csv
                           # (3.2) PATSTAT name -> applicant, written by notebook 02 and read by notebooks 03, 04 and 06
 
 # -----------------------------------------------------------------------------------------------------
-# The client and its peers (5.2) [OURS]: regular expressions on the consolidated applicant names
+# The client and its peers (5.2): regular expressions on the consolidated applicant names
 # -----------------------------------------------------------------------------------------------------
 watch_list:
   Fincantieri (with WASS): '^FINCANTIERI'
@@ -104,7 +104,7 @@ watch_list:
   Hanwha (with DSME): '^HANWHA$'
   HD Hyundai: '^HD HYUNDAI$'
 
-# [OURS] 5.2b: the client and its 2026 targets in ALL of PATSTAT (patents of invention, same years), to tell whether
+# 5.2b: the client and its 2026 targets in ALL of PATSTAT (patents of invention, same years), to tell whether
 # they do not patent at all or patent outside the scope of the sector. SQL LIKE patterns on psn_name (upper case).
 client_check:
   Fincantieri (with WASS): ['FINCANTIERI%', 'WASS SUBMARINE%', 'WHITEHEAD SISTEMI%', 'WHITEHEAD ALENIA%']
@@ -114,7 +114,7 @@ client_check:
   Defcomm: ['DEFCOMM%']
 
 # -----------------------------------------------------------------------------------------------------
-# Players worth scoring (5.5) [OURS]. Kick-off, Step 2: "screen the players worth scoring". The client is a buyer,
+# Players worth scoring (5.5). Kick-off, Step 2: "screen the players worth scoring". The client is a buyer,
 # so the shortlist keeps the applicants it could acquire or partner with.
 # -----------------------------------------------------------------------------------------------------
 screen:
@@ -123,10 +123,10 @@ screen:
   min_families: 5              # at least 5 families in the sector, 1990-2025
   min_families_since_split: 1  # still active in the sector after split_year
   top: 40                      # rows saved for Step 3
-  # [OURS] the firms saved for Step 3 are the first `top` by families from split_year to the last
+  # the firms saved for Step 3 are the first `top` by families from split_year to the last
   # complete year (2015-2022), not by families 1990-2025: the screen looks for who patents today (the emerging players
   # of the client's third question), with the two years already used in the project: split_year (incumbents vs
-  # entrants, 11 §1) and the last complete year (YEAR_MAX - 3, Steps 1, 4 and 6). Ties: more families in total first.
+  # entrants) and the last complete year (YEAR_MAX - 3, Steps 1, 4 and 6). Ties: more families in total first.
   # The run with the families 1990-2025 is kept in the history (commit f6113e0).
   rank_by_recent: true
   restricted_countries: [CN, RU]
