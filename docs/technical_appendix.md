@@ -7,7 +7,7 @@ subtitle: "Innovation Management · A.Y. 2026/27 · Politecnico di Torino · Pro
 **Repository** <https://github.com/GabrieleChiave/internal_group_project_IM> · tag `v1.0-submission`, commit [hash]\
 **Data** PATSTAT Global on the EPO Technology Intelligence Platform (TIP), environment PROD, runs of 27 November – 15 December 2026.
 
-This appendix holds what the deck does not show: how the data were built, the formulas and thresholds, why each choice was made (and where it departs from the course notebooks), the checks of robustness, and the limits. Every number comes from a notebook of the repository and is saved in `outputs/tables/stepN_key_results.csv`; § refers to the sections of the notebooks. The detailed working notes of each step are in `docs/appendix_step0.md` … `appendix_step6.md`.
+This appendix holds what the deck does not show: how the data were built, the formulas and thresholds, why each choice was made (and where it departs from the course notebooks), the checks of robustness, and the limits. Every number comes from a notebook of the repository and is saved in `outputs/tables/stepN_key_results.csv`; § refers to the sections of our notebooks. The detailed working notes of each step are in `docs/appendix_step0.md` … `appendix_step6.md`.
 
 | Deck slides | Appendix section | Notebook |
 |---|---|---|
@@ -22,7 +22,7 @@ This appendix holds what the deck does not show: how the data were built, the fo
 
 **Scope.** Unmanned underwater vehicles (AUVs, ROVs, gliders, bio-inspired, hybrid and resident vehicles) and the equipment designed for them (docking, launch and recovery, tether management, navigation and control). Out of scope: manned submarines, torpedoes (CPC F42B 19), divers' equipment, swimming-pool cleaners, surface drones.
 
-**Query** (same structure as the course example on AI patents, notebook 01 §5): UD = (keywords ∪ keywords in context ∪ IPC ∪ CPC) \\ exclusions. All terms and codes are in `config/step0.yaml`.
+**Query** (same structure as the course example on AI patents): UD = (keywords ∪ keywords in context ∪ IPC ∪ CPC) \\ exclusions. All terms and codes are in `config/step0.yaml`.
 
 | Block | Content | Applications | Only this block |
 |---|---|---|---|
@@ -32,17 +32,17 @@ This appendix holds what the deck does not show: how the data were built, the fo
 | CPC | B63G 2008/00x, B63C 11/42, G05D 1/0692, G05D 2109/38 | 7,926 | 4,673 |
 | Exclusion | CPC E04H 4/16 (pool cleaners) | −283 | |
 
-**Counting rules** (kick-off, Step 0 "Clean"; notebook 02 §1): unit = DOCDB family; year = earliest priority year; window 1990–2025; patents of invention only (`ipr_type = 'PI'`); last complete year 2022 (18-month publication lag; 2023–2025 shaded, never read as a decline). Result: 21,993 applications → **13,513 families**, found by keywords only (71%), classes only (16%), both (14%).
+**Counting rules** (kick-off, Step 0 "Clean"): unit = DOCDB family; year = earliest priority year; window 1990–2025; patents of invention only (`ipr_type = 'PI'`); last complete year 2022 (18-month publication lag; 2023–2025 shaded, never read as a decline). Result: 21,993 applications → **13,513 families**, found by keywords only (71%), classes only (16%), both (14%).
 
 **Choices revised by the validation.** "uuv" moved to keywords in context (3 of 6 false positives of the first sample were Finnish words); "auv" must start a word (it matched *Beauveria*, *sauvegarde*); B63G 8/001 dropped as a stand-alone code (alone it adds 1,717 applications, only 26% drones in a labelled sample of 50); three keywords added from the semantic check (*underwater cleaning robot*, *underwater working robot*, *underwater operated vehicle*); no broader CPC code added (the most specific candidate code already fails the precision test).
 
 ## A.2 Extraction and cleaning
 
-Queries in `src/extract.py` (SQLAlchemy, built with the course builders of notebook 01 §5.2), combined with a SQL `UNION` and filtered with `NOT IN` for the exclusion; long id lists downloaded in chunks of 5,000. `src/clean.py` applies the rules of notebook 02 §6.1 (patents of invention, family, priority year, window). Only the queries are committed; extracts go to `data/` (excluded by `.gitignore`). The query logic was unit-tested on a small fake PATSTAT (sqlite) with constructed cases, and the cleaning functions reproduce the draft notebook exactly on 3,000 random applications.
+Queries in `src/extract.py` (SQLAlchemy, built with the query builders of the course), combined with a SQL `UNION` and filtered with `NOT IN` for the exclusion; long id lists downloaded in chunks of 5,000. `src/clean.py` applies the counting rules of the course (patents of invention, family, priority year, window). Only the queries are committed; extracts go to `data/` (excluded by `.gitignore`). The query logic was unit-tested on a small fake PATSTAT (sqlite) with constructed cases, and the cleaning functions reproduce the draft notebook exactly on 3,000 random applications.
 
 ## A.3 Validation
 
-**Precision on a hand-labelled sample.** 100 families drawn at random (seed 42), about 25 labelled by each member on title and abstract, three levels: 2 core (a UUV or a component designed for one), 1 uses a UUV, 0 not relevant (ours; the course uses a binary truth, notebook 21 §9). Labels: 74 × 2, 14 × 1, 12 × 0.
+**Precision on a hand-labelled sample.** 100 families drawn at random (seed 42), about 25 labelled by each member on title and abstract, three levels: 2 core (a UUV or a component designed for one), 1 uses a UUV, 0 not relevant (ours; the course uses a binary truth). Labels: 74 × 2, 14 × 1, 12 × 0.
 
 | | Precision strict (label 2) | Precision broad (label ≥ 1) | Recall in the sample (strict) |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Queries in `src/extract.py` (SQLAlchemy, built with the course builders of noteb
 
 ± is the 95% margin (normal approximation, n = 100). The keywords carry the recall; both blocks have similar precision. The 12 non-relevant families have no common pattern large enough for a further exclusion.
 
-**Semantic check (Patent SBERT-adapt-ub; Ascione & Sterzi, 2024; notebooks 01 §6, 21 §9).** (i) Similarity to a description of the sector separates the hand labels (mean 0.78 core, 0.74 uses, 0.64 not relevant) but with overlap: used as a check, not a filter. (ii) Recall: a pool of 3,900 English-abstract families of neighbouring marine CPC groups (300 a year, 2010–2022, fixed seed) scored by similarity to the 73 core families of the sample; a semantic query of the same size agrees with ours at F1 0.468; its phrases gave the three added keywords. **Reproducibility fix:** the course builds the pool from the first rows of an unordered `LIMIT` query, which change between runs; we read all ids of each year, sort them and sample with the fixed seed.
+**Semantic check (Patent SBERT-adapt-ub; Ascione & Sterzi, 2024).** (i) Similarity to a description of the sector separates the hand labels (mean 0.78 core, 0.74 uses, 0.64 not relevant) but with overlap: used as a check, not a filter. (ii) Recall: a pool of 3,900 English-abstract families of neighbouring marine CPC groups (300 a year, 2010–2022, fixed seed) scored by similarity to the 73 core families of the sample; a semantic query of the same size agrees with ours at F1 0.468; its phrases gave the three added keywords. **Reproducibility fix:** the course builds the pool from the first rows of an unordered `LIMIT` query, which change between runs; we read all ids of each year, sort them and sample with the fixed seed.
 
 **Languages.** PATSTAT keeps one title and abstract per application, in English when available. Families with no English text are found only by the codes; we estimate that about 270 families (≈2% of the sector), mostly single-office filings in Germany, Japan and Korea, are missed. Accepted and declared.
 
@@ -77,28 +77,28 @@ Queries in `src/extract.py` (SQLAlchemy, built with the course builders of noteb
 
 \* decided cohorts only. **Reading.** Inventions are usually granted but protected in few countries, mostly China, where filing subsidies raise counts more than quality (Dang & Motohashi, 2015). Outside China, families are international and granted more often. Several of the best-known makers file little (Kongsberg 14 families in the sector, Saab 13, Leonardo 1, the client 1): the field is **partly secrecy-heavy**, as expected for defence and dual-use products (Levin et al., 1987; Cohen, Nelson & Walsh, 2000). Patents show only part of the activity, and appropriability is weak, which matters for the form of the deal (G.5).
 
-**Country coverage.** Only 33% of the families have an applicant country in PATSTAT, and Chinese records are the most incomplete. The deck therefore uses the country shares of Step 2, where each applicant takes its most frequent country across all its records (notebook 11) and, failing that, the country of its single national filing office: 84% of the 2020–2022 families then have a Chinese applicant.
+**Country coverage.** Only 33% of the families have an applicant country in PATSTAT, and Chinese records are the most incomplete. The deck therefore uses the country shares of Step 2, where each applicant takes its most frequent country across all its records (as in the course) and, failing that, the country of its single national filing office: 84% of the 2020–2022 families then have a Chinese applicant.
 
 # C. Competitive landscape (Step 2)
 
 ## C.1 Applicant names
 
-**Goal.** One applicant per organisation at **group level** (who controls the patents today), tested as notebook 11 §2.4 asks: on the course gold standard and on our sector.
+**Goal.** One applicant per organisation at **group level** (who controls the patents today), tested as the course asks: on the course gold standard and on our sector.
 
-**Method** (`harmonise` in `src/landscape_step2.py`). Each PATSTAT name is cleaned with cleanco (method B of 11 §2.2, after Unicode NFKC), then: (1) **ownership facts** (`config/step2_owners.csv`: 51 links such as WASS → Fincantieri, Atlas Elektronik → thyssenkrupp, each with a public source); (2) **brand key**: the first word plus the following words while they are *generic*, i.e. a word that starts ≥ 3,000 PATSTAT names, appears inside ≥ 3 sector names, is a Chinese city (GeoNames), or is a function word; (3) **containment**: a name containing another sector name of ≥ 2 words joins it, followed to the end of the chain; (4) individuals keep their own name. The two thresholds are the pair of a grid (1,000–10,000 × 3–20) with the best mean F1 on the two references. No rule on spelling is written by hand.
+**Method** (`harmonise` in `src/landscape_step2.py`). Each PATSTAT name is cleaned with cleanco (method B of the course, after Unicode NFKC), then: (1) **ownership facts** (`config/step2_owners.csv`: 51 links such as WASS → Fincantieri, Atlas Elektronik → thyssenkrupp, each with a public source); (2) **brand key**: the first word plus the following words while they are *generic*, i.e. a word that starts ≥ 3,000 PATSTAT names, appears inside ≥ 3 sector names, is a Chinese city (GeoNames), or is a function word; (3) **containment**: a name containing another sector name of ≥ 2 words joins it, followed to the end of the chain; (4) individuals keep their own name. The two thresholds are the pair of a grid (1,000–10,000 × 3–20) with the best mean F1 on the two references. No rule on spelling is written by hand.
 
 | Method | F1 on the course gold standard | Recall of the hand merges in the sector |
 |---|---|---|
-| A dictionary / B cleanco (11 §2.2) | 0.004 / 0.005 | 0.61 / 0.63 |
+| A dictionary / B cleanco (course) | 0.004 / 0.005 | 0.61 / 0.63 |
 | First word after B | 0.942 | 0.82 (precision 0.008: merges by city) |
-| OECD HAN (10 §7.1) | – | 0.41 |
+| OECD HAN | – | 0.41 |
 | **Ours** | **0.937** | **0.97** |
 
 **Precision** on 100 merged pairs drawn by a fixed hash and labelled by hand: **0.87 (95% Wilson interval 0.79–0.92)**; errors are organisations sharing a city and a type, a former parent, or a surname. Pairs that file most families together (`step2_cofiling_candidates.csv`) revealed links no name shows (TKMS → thyssenkrupp; the Chinese names of Saudi Aramco and Boeing), added with a source.
 
 ## C.2 Concentration
 
-The six measures of notebook 11 §3 on families (a family with two applicants counts for both): CR*k* = share of the *k* largest; HHI = Σ *s*ᵢ² × 10,000 with *s*ᵢ the share of applicant *i*; 1/HH = equivalent number of equal applicants; Gini; Lotka. Over time on 3-year windows (described in 11 §5.1, code ours), read from the first window with ≥ 100 families. HHI thresholds of the US Merger Guidelines (1,000 / 1,800) as a reference only: they are for market shares, not patent shares.
+The six measures of the course on families (a family with two applicants counts for both): CR*k* = share of the *k* largest; HHI = Σ *s*ᵢ² × 10,000 with *s*ᵢ the share of applicant *i*; 1/HH = equivalent number of equal applicants; Gini; Lotka. Over time on 3-year windows (described in the course, code ours), read from the first window with ≥ 100 families. HHI thresholds of the US Merger Guidelines (1,000 / 1,800) as a reference only: they are for market shares, not patent shares.
 
 | 1990–2022, 11,250 families | All applicants | Firms only |
 |---|---|---|
@@ -110,7 +110,7 @@ Trend: HHI 79 (1999–2001) → 123 (2020–2022), peak 146 in 2014–2016 when 
 
 ## C.3 Players, entrants and the shortlist
 
-Incumbent = first family in the sector before 2015, entrant from 2015 (11 §5.2). *Young firm* (start-up proxy, ours) = a firm whose first patent ever, in any field, is from 2012 on: PATSTAT has no founding year. Top 20 applicants: 15 Chinese, 13 universities. Entrants: 32.8% of the families of 2018–2022 have an applicant new to the sector; 533 applicants filed their first patent ever there. Universities are kept in the tables as research partners but not scored as deal targets.
+Incumbent = first family in the sector before 2015, entrant from 2015. *Young firm* (start-up proxy, ours) = a firm whose first patent ever, in any field, is from 2012 on: PATSTAT has no founding year. Top 20 applicants: 15 Chinese, 13 universities. Entrants: 32.8% of the families of 2018–2022 have an applicant new to the sector; 533 applicants filed their first patent ever there. Universities are kept in the tables as research partners but not scored as deal targets.
 
 **Screen (ours; kick-off "screen the players worth scoring").** Firms and young firms with ≥ 5 families in the sector and ≥ 1 after 2015: **158 firms**. The 40 kept for scoring are the first **by families 2015–2022** (the 40th has 9), so that the list follows recent activity, in line with the client's question on *emerging* players; with all families 1990–2025, 9 firms would change (an earlier run, kept in the history at commit `f6113e0`). Firms of China and Russia stay in the analysis as competitors but are marked *deal feasible: no* (EU sanctions; export controls on dual-use technology): 19 of the 40 are feasible. The client is left out; the firms it agreed to buy in July 2026 are kept and marked.
 
@@ -118,9 +118,9 @@ Incumbent = first family in the sector before 2015, entrant from 2015 (11 §5.2)
 
 ## C.4 Segments
 
-**Growth map** (11 §5.3, adapted): change of the share of sector families per CPC main group between 2013–2017 and 2018–2022 (groups with ≥ 30 recent families, without Y tagging and 2000-series codes, without the two groups that define the sector). We report the change of share and not the growth rate because the whole sector grows ×2.3 and almost every group grows. Vehicle types: among families with a B63G 2008/00x code, *unmanned* +7.5 pp, *remotely controlled* −7.3 pp, *tethered* −4.3 pp.
+**Growth map** (course method, adapted): change of the share of sector families per CPC main group between 2013–2017 and 2018–2022 (groups with ≥ 30 recent families, without Y tagging and 2000-series codes, without the two groups that define the sector). We report the change of share and not the growth rate because the whole sector grows ×2.3 and almost every group grows. Vehicle types: among families with a B63G 2008/00x code, *unmanned* +7.5 pp, *remotely controlled* −7.3 pp, *tethered* −4.3 pp.
 
-**Innovation Maturity Matrix** (lecture *Patent intelligence*; WIPO, 2024, Appendix A.4). For each main group, recency R = Σᵢ wᵢ·i / (n·Σᵢ wᵢ) over the 20 complete years 2003–2022 (wᵢ = families of year *i*), divided by R of the whole sector; intensity = families in the window (≥ 50). The sector itself is younger than patenting in general (relative recency 1.26). Youngest groups: neural networks, image analysis, charging, wireless power, underwater communication; mature: manipulators, launch and recovery, salvage, subsea wells. *Mature* means less recent effort, not a technology that is ending (sailing-ship effect; Harley, 1971).
+**Innovation Maturity Matrix** (lecture *Patent intelligence*; WIPO, 2024, Appendix A.4). For each main group, recency R = Σᵢ wᵢ·i / (n·Σᵢ wᵢ) over the 20 complete years 2003–2022 (wᵢ = families of year *i*), divided by R of the whole sector; intensity = families in the window (≥ 50). The sector itself is younger than patenting in general (relative recency 1.26). Youngest groups: neural networks, image analysis, charging, wireless power, underwater communication; mature: manipulators, launch and recovery, salvage, subsea wells. *Mature* means less recent effort, not a technology that is ending.
 
 ## C.5 PEST
 
@@ -128,16 +128,16 @@ Incumbent = first family in the sector before 2015, entrant from 2015 (11 §5.2)
 
 # D. Present score (Step 3)
 
-Course reference: notebook 40. Window **2010–2018** (grants decided, complete 5-year citation window). Firms: the 40 of the shortlist with **≥ 5 families in the window** (the course uses 10, the Clarivate volume gate scaled to one sector; our sector is small, 1,685 company families in the window, so we use the same minimum as the Step 2 screen): **28 firms scored**. With the gate at 10, 22 firms are scored and Saipem is a Visionary below the gate (commit `04ca25a`): the gate does not change the pick.
+Window **2010–2018** (grants decided, complete 5-year citation window). Firms: the 40 of the shortlist with **≥ 5 families in the window** (the course uses 10, the Clarivate volume gate scaled to one sector; our sector is small, 1,685 company families in the window, so we use the same minimum as the Step 2 screen): **28 firms scored**. With the gate at 10, 22 firms are scored and Saipem is a Visionary below the gate (commit `04ca25a`): the gate does not change the pick.
 
-| Indicator | Definition | Departure from notebook 40, and why |
+| Indicator | Definition | Departure from the course, and why |
 |---|---|---|
 | Volume | share of the window's families; change of share 2015–18 vs 2010–14 | – |
 | Influence | 5-year forward family citations ÷ mean of the **CPC subclass × priority year** cohort (year only if the cohort has < 20 families) | course divides by the year mean; our families span many subclasses (kick-off rule) |
-| Success | grant rate **across offices** (40 §6.2) | EP grant rate as basic in the course; most firms file few EP applications (13 of 28 have ≥ 5) |
-| Globalization | offices per family | EP validated states (40 §7.2) dropped: few granted EP patents |
+| Success | grant rate **across offices** | EP grant rate as basic in the course; most firms file few EP applications (13 of 28 have ≥ 5) |
+| Globalization | offices per family | EP validated states dropped: few granted EP patents |
 
-**Aggregation: reciprocal rank fusion** (Cormack et al., 2009; notebook 40): score = 100 · Σₖ wₖ (c + 1)/(c + rankₖ), with *c* = number of firms, so 100 = first on every indicator. Chosen over the weighted mean of normalised values because volume is very skewed and the mean lets size decide (Spearman between the two: 0.95). **Weights** (team choice): influence 0.30, globalization 0.30, success 0.20, volume 0.20; influence and globalization weigh most because impact and protected markets matter to an exporting client, and volume less because many defence firms keep inventions secret (Arundel, 2001).
+**Aggregation: reciprocal rank fusion** (Cormack et al., 2009): score = 100 · Σₖ wₖ (c + 1)/(c + rankₖ), with *c* = number of firms, so 100 = first on every indicator. Chosen over the weighted mean of normalised values because volume is very skewed and the mean lets size decide (Spearman between the two: 0.95). **Weights** (team choice): influence 0.30, globalization 0.30, success 0.20, volume 0.20; influence and globalization weigh most because impact and protected markets matter to an exporting client, and volume less because many defence firms keep inventions secret (Arundel, 2001).
 
 **Checks.** Families filed only in China have the same normalised influence as the others (1.00 vs 1.00): Chinese-only filing does not bias influence here. Robustness (§9): Spearman with our ranking 0.99 for the course weights, 0.97 equal weights, 0.83–0.90 dropping volume, success or globalization, **0.72 without influence** (the ranking rests mainly on influence). Refinements (§10): blocking patents 0.99; quadrilateral families instead of offices 0.87; EP success 0.93.
 
@@ -145,13 +145,13 @@ Course reference: notebook 40. Window **2010–2018** (grants decided, complete 
 
 # E. Future score (Step 4)
 
-Course reference: notebook 50. **Rule-based recipe** (50 §5.2) tested like a supervised model (50 §6.6): simple to explain to the client, and the test shows whether it works.
+**Rule-based recipe** tested like a supervised model: simple to explain to the client, and the test shows whether it works.
 
 **Target.** A family is *highly cited* if it is in the top 20% of its priority year by citations within 3 years (and > 0). Base rate: 16.7% (train), 18.3% (test).
 
 **Groups.** History 1990–2007; **train 2008–2012**; **test 2016–2019**; newest 2020–2022 (scored, no outcome yet). Train stops at 2012 so that its outcome is known at T = 2015 for the frozen-time check.
 
-**Ingredients.** The 12 of 50 §4.1–4.5 and §4.7, all known at publication (no leakage): backward patent and non-patent citations (made by **all** publications of the family, not only EP ones), inventors, applicants, PCT, family size at publication, originality, subclasses, groups, new CPC pairs, academic applicant. Text surprise (§4.6) not used: it needs a GPU.
+**Ingredients.** The 12 ingredients of the course, all known at publication (no leakage): backward patent and non-patent citations (made by **all** publications of the family, not only EP ones), inventors, applicants, PCT, family size at publication, originality, subclasses, groups, new CPC pairs, academic applicant. Text surprise not used: it needs a GPU.
 
 **Weights learned on train.** An ingredient enters if its lift alone (average precision ÷ base rate) is ≥ 1.10; weight ∝ (lift − 1). Result: backward non-patent 0.19, inventors 0.17, backward patent 0.17, applicants 0.16, PCT 0.10, originality 0.10, family size 0.08, subclasses 0.02, groups 0.02. Family score = 100 · Σₖ wₖ · xₖ / x̄ₖ, where x̄ₖ is the mean of the ingredient **among families of the same group and filing route** (only in China / elsewhere): 72% of the families are filed only in China and score lower on office-dependent ingredients (search reports, family size), the same logic as the cohorts of Step 3. This comparison was added after a first run and adopted because the reason comes first and it improves the test (lift 1.32 vs 1.18); both versions are shown.
 
@@ -170,9 +170,9 @@ Course reference: notebook 50. **Rule-based recipe** (50 §5.2) tested like a su
 
 # F. Magic Quadrant (Step 5)
 
-Course reference: notebook 50 §8.1. y = present score, x = future score; **cuts at the medians** of the 28 firms scored on both axes (present 70.8, future 79.8); only scored firms are drawn (`.dropna()` as in the course); the 12 below the Step 3 gate are listed under the plot with their future score (all Chinese or Russian except Equinor). Readings (course): Visionary not a large group → *acquisition target?*; Challenger or large Visionary → *partner?*; Leaders and Niche players → no reading. **Large groups** (`large_groups` in the config): too large or too strategic for their state for Fincantieri (revenue €9.2bn, 2025) to buy, with sources. Bubble size = families in the sector; hollow marker = < 3 newest families; grey = not feasible. Present and future agree little (Spearman 0.30): the two axes say different things.
+y = present score, x = future score; **cuts at the medians** of the 28 firms scored on both axes (present 70.8, future 79.8); only scored firms are drawn (`.dropna()` as in the course); the 12 below the Step 3 gate are listed under the plot with their future score (all Chinese or Russian except Equinor). Readings (course): Visionary not a large group → *acquisition target?*; Challenger or large Visionary → *partner?*; Leaders and Niche players → no reading. **Large groups** (`large_groups` in the config): too large or too strategic for their state for Fincantieri (revenue €9.2bn, 2025) to buy, with sources. Bubble size = families in the sector; hollow marker = < 3 newest families; grey = not feasible. Present and future agree little (Spearman 0.30): the two axes say different things.
 
-**Stability (ours, built on 40 §9).** Each firm is redrawn with the 8 weightings of Step 3 × the 2 versions of Step 4 (16 quadrants); stable if it keeps its quadrant in ≥ 75%. **21 of 28 stable; Saipem 88%**. Not stable: Kongsberg Maritime and State Grid (62%, else Visionary), Exail, LIG Nex1, Hangzhou Changdong (50%), Naval Group (38%), CNOOC (31%).
+**Stability (ours, built on the robustness check of Step 3).** Each firm is redrawn with the 8 weightings of Step 3 × the 2 versions of Step 4 (16 quadrants); stable if it keeps its quadrant in ≥ 75%. **21 of 28 stable; Saipem 88%**. Not stable: Kongsberg Maritime and State Grid (62%, else Visionary), Exail, LIG Nex1, Hangzhou Changdong (50%), Naval Group (38%), CNOOC (31%).
 
 | Quadrant | Feasible | Not feasible |
 |---|---|---|
@@ -208,7 +208,7 @@ Prahalad & Hamel's three tests (1990) with the simplest measure for each: access
 
 **Revealed technological advantage** (Patel & Pavitt, 1997): RTA_f,c = (n_f,c / n_f) / (N_c / N), with *n* the families of the firm and *N* those of the sector; shown only where the firm has ≥ 3 families. Saipem: F16L (pipes laid and repaired under water) **19.0**, E21B (wells) **6.3**, B63B 2.0, B63G 1.9.
 
-**VRIO** (Barney, 1991; lecture *Step 6*, 7 Dec 2026), with thresholds fixed before the run: V = future score above the median; R = a specialised subclass where at most 5 of the other 39 quadrant firms are specialised; I = at most 5 sector firms filed in 2018–2022 in the combination of the pick's largest and most specialised subclasses (technology fusion); O = qualitative, with sources. Result: V yes; R yes in F16L and E21B (5 firms each; but 28 in B63G, the vehicle); **I no** (11 firms filed in both B63G and F16L, mostly offshore energy); O yes (Sonsub designs, builds and runs the Hydrone drones; Hydrone-R on Equinor's Njord field since 2019, extended to 2034; Hydrone-D selected by the Italian Navy). Reading: a **temporary advantage**, to be accessed through a contract rather than owned.
+**VRIO** (kick-off, Step 6; lecture *Step 6*, 7 Dec 2026), with thresholds fixed before the run: V = future score above the median; R = a specialised subclass where at most 5 of the other 39 quadrant firms are specialised; I = at most 5 sector firms filed in 2018–2022 in the combination of the pick's largest and most specialised subclasses (technology fusion); O = qualitative, with sources. Result: V yes; R yes in F16L and E21B (5 firms each; but 28 in B63G, the vehicle); **I no** (11 firms filed in both B63G and F16L, mostly offshore energy); O yes (Sonsub designs, builds and runs the Hydrone drones; Hydrone-R on Equinor's Njord field since 2019, extended to 2034; Hydrone-D selected by the Italian Navy). Reading: a **temporary advantage**, to be accessed through a contract rather than owned.
 
 ## G.3 Fit with the client
 
@@ -253,19 +253,17 @@ All four members labelled about 25 of the 100 families of the Step 0 validation 
 
 # J. References
 
-**Data and course material.** European Patent Office, *PATSTAT Global*, on the Technology Intelligence Platform, PROD, Nov–Dec 2026. Politecnico di Torino, Innovation Management 2026/27: Project Work kick-off; course notebooks (tutorials 0–5), cited as `[COURSE nb §x]`; lectures *Patent intelligence and landscaping*, *Patent valuation*, *Predicting future value*, *Step 6 · Matching the client's needs* (7 Dec 2026); M. Cantamessa, *Innovation management – Fundamentals* and *Strategy* (slides).
+**Data and course material.** European Patent Office, *PATSTAT Global*, on the Technology Intelligence Platform, PROD, Nov–Dec 2026. Politecnico di Torino, Innovation Management 2026/27: Project Work kick-off; course notebooks (tutorials 0–5); lectures *Patent intelligence and landscaping*, *Patent valuation*, *Predicting future value*, *Step 6 · Matching the client's needs* (7 Dec 2026); M. Cantamessa, *Innovation management – Fundamentals* and *Strategy* (slides).
 
 **Literature.**
 Abernathy, W. J., & Utterback, J. M. (1978). Patterns of industrial innovation. *Technology Review*, 80(7), 40–47.
 Arundel, A. (2001). The relative effectiveness of patents and secrecy for appropriation. *Research Policy*, 30(4), 611–624.
 Ascione, G. S., & Sterzi, V. (2024). A comparative analysis of embedding models for patent similarity. arXiv:2403.16630.
-Barney, J. (1991). Firm resources and sustained competitive advantage. *Journal of Management*, 17(1), 99–120.
 Bhaskaran, S. R., & Krishnan, V. (2009). Effort, revenue, and cost sharing mechanisms for collaborative new product development. *Management Science*, 55(7), 1152–1169.
 Cohen, W. M., & Levinthal, D. A. (1990). Absorptive capacity: A new perspective on learning and innovation. *Administrative Science Quarterly*, 35(1), 128–152.
 Cohen, W. M., Nelson, R. R., & Walsh, J. P. (2000). *Protecting their intellectual assets: Appropriability conditions and why U.S. manufacturing firms patent (or not)* (NBER Working Paper 7552).
 Cormack, G. V., Clarke, C. L. A., & Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. *Proceedings of SIGIR 2009*, 758–759.
 Dang, J., & Motohashi, K. (2015). Patent statistics: A good indicator for innovation in China? *China Economic Review*, 35, 137–155.
-Harley, C. K. (1971). The shift from sailing ships to steamships, 1850–1890. In D. N. McCloskey (Ed.), *Essays on a mature economy: Britain after 1840*. Methuen.
 Levin, R. C., Klevorick, A. K., Nelson, R. R., & Winter, S. G. (1987). Appropriating the returns from industrial research and development. *Brookings Papers on Economic Activity*, 1987(3), 783–831.
 Patel, P., & Pavitt, K. (1997). The technological competencies of the world's largest firms. *Research Policy*, 26(2), 141–156.
 Prahalad, C. K., & Hamel, G. (1990). The core competence of the corporation. *Harvard Business Review*, 68(3), 79–91.

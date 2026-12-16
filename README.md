@@ -126,7 +126,6 @@ python -m pytest tests/
 ## Notes
 
 - **Data.** Bulk PATSTAT extracts are not committed (`data/` is in `.gitignore`); the repository holds the queries, the settings, the hand labels and the results. No credentials are stored.
-- **Code tags.** Comments mark the origin of the code: `[COURSE nb §x]` taken from the course notebook *nb* ([innovation-management-datascience26](https://github.com/graziasveva/innovation-management-datascience26)), `[COURSE nb §x, adapted]` changed, with the reason, `[OURS]` written by the team, with the reason.
 - **Submitted version.** Tag `v1.0-submission`; its commit hash is on the title slide of the deck.
 
 ## Team
