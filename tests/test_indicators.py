@@ -1,6 +1,6 @@
 """
-Unit tests of the indicators, in the order of the steps (Step 1 has no function of its own to test: its counts are
-SQL queries run on TIP).
+Unit tests of the indicators
+Step 1 has no function of its own to test: its counts are SQL queries run on TIP.
 Each test builds a tiny table whose result can be computed by hand and checks that the function of src/ returns it.
 """
 
@@ -16,9 +16,8 @@ from src import recommend as R
 from src import score as S
 
 
-# ====================================================================================================
+
 # Step 0 · families and truncation (src/clean.py)
-# ====================================================================================================
 CFG = {"years": [1990, 2025], "truncated_years": {"earliest_filing_year": 3}, "family_time_column": "earliest_filing_year",
        "ipr_type": "PI"}
 
@@ -50,10 +49,8 @@ def test_families_from_applications():
     assert row["source"] == "classes and keywords"    # one application by keywords, one by CPC
 
 
-# ====================================================================================================
-# Step 2 · applicant names (src/landscape_step2.py, section 1)
-# ====================================================================================================
 
+# Step 2 · applicant names (src/landscape_step2.py, section 1)
 GENERIC = {"HARBIN", "TIANJIN", "UNIVERSITY", "OF", "INSTITUTE", "QINGDAO", "CHINA"}
 
 OWNERS = [
@@ -83,7 +80,7 @@ def test_owner_of():
     assert L.owner_of("SWASS SYSTEMS", OWNERS) is None                       # whole words only
     assert L.owner_of("NO 710 RESEARCH INSTITUTE OF CSIC", OWNERS) == "CSSC"
     assert L.owner_of("HARBIN ENGINEERING UNIVERSITY CSIC LAB", OWNERS) is None   # "unless"
-    assert L.owner_of("ACME WASS", OWNERS) is None                           # "start": only at the start
+    assert L.owner_of("ACME WASS", OWNERS) is None          # "start": only at the start
 
 
 # containment: a name that contains another sector name joins it, unless followed by OF
@@ -122,7 +119,7 @@ def test_harmonise():
 # persons keep their own name: a shared surname does not merge them
 def test_harmonise_individuals():
     t = L.harmonise(["WANG WEI", "WANG LEI", "WANGSU TECH"], set(), individuals={"WANG WEI", "WANG LEI"})
-    assert t["applicant"].nunique() == 3                                     # a surname is not a brand
+    assert t["applicant"].nunique() == 3     # a surname is not a brand
 
 
 # containment is followed to the end of the chain (A in B, B in C: A goes to C)
@@ -188,10 +185,8 @@ def test_prepare_applicants_country_from_ownership_fact(tmp_path):
     assert set(links["ctry"]) == {"CN"} and set(links["ctry_source"]) == {"ownership fact"}
 
 
-# ====================================================================================================
-# Step 2 · concentration (src/landscape_step2.py, section 2)
-# ====================================================================================================
 
+# Step 2 · concentration (src/landscape_step2.py)
 
 # Herfindahl index HH = sum of squared shares
 def test_herfindahl():
@@ -224,10 +219,8 @@ def test_concentration_trend():
     assert L.concentration_trend(over_time, 100)[3].startswith("mixed")
 
 
-# ====================================================================================================
-# Step 2 · subfields and Innovation Maturity Matrix (src/landscape_step2.py, section 4)
-# ====================================================================================================
 
+# Step 2 · subfields and Innovation Maturity Matrix (src/landscape_step2.py)
 
 # Y tagging codes and 2000-series indexing codes are recognised and left out
 def test_is_tagging_or_indexing():
@@ -260,10 +253,8 @@ def test_maturity_matrix():
     assert table.loc["A01B1", "quadrant"] == "modest development"
 
 
-# ====================================================================================================
-# Step 3 · present score (src/score.py)
-# ====================================================================================================
 
+# Step 3 · present score (src/score.py)
 
 # influence normalised by the mean of the cohort, with missing values and zero means handled
 def test_normalise_by_cohort():
@@ -321,10 +312,8 @@ def test_combine_and_rank():
         S.combine(table, w, "median", rrf_c=60)
 
 
-# ====================================================================================================
-# Step 4 · future score (src/future.py)
-# ====================================================================================================
 
+# Step 4 · future score (src/future.py)
 
 # originality = 1 - sum of squared shares of the subclasses of the cited patents
 def test_originality():
@@ -363,10 +352,8 @@ def test_ratio_to_mean():
     assert F.ratio_to_mean(t, {"a": 1, "b": 1}).tolist() == pytest.approx([75.0, 125.0])
 
 
-# ====================================================================================================
-# Step 5 · quadrant (src/quadrant.py)
-# ====================================================================================================
 
+# Step 5 · quadrant (src/quadrant.py)
 
 # quadrant of a firm from its position against the two medians
 @pytest.mark.parametrize("x, y, expected", [(2, 2, "Leaders"), (0, 2, "Challengers"),
@@ -384,10 +371,8 @@ def test_reading():
     assert Q.reading("Leaders", large=False, feasible="no") == "not feasible for the client"
 
 
-# ====================================================================================================
-# Step 6 · core competences and fit (src/recommend.py)
-# ====================================================================================================
 
+# Step 6 · core competences and fit (src/recommend.py)
 
 # revealed technological advantage: share of the firm in a code divided by the share of the sector
 def test_rta():
