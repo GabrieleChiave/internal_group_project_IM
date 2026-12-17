@@ -24,10 +24,8 @@ Course repository: <https://github.com/graziasveva/innovation-management-datasci
 
 ## Literature
 
-- Abernathy, W. J. & Utterback, J. M. (1978). Patterns of industrial innovation. *Technology Review*, 80(7), 40–47.
 - Arundel, A. (2001). The relative effectiveness of patents and secrecy for appropriation. *Research Policy*, 30(4), 611–624.
 - Ascione, G. S. & Sterzi, V. (2024). A comparative analysis of embedding models for patent similarity. arXiv:2403.16630.
-- Bhaskaran, S. R. & Krishnan, V. (2009). Effort, revenue, and cost sharing mechanisms for collaborative new product development. *Management Science*, 55(7), 1152–1169.
 - Brockhoff, K. (1992). Instruments for patent data analyses in business firms. *Technovation*, 12(1), 41–58.
 - Cohen, W. M. & Levinthal, D. A. (1990). Absorptive capacity: a new perspective on learning and innovation. *Administrative Science Quarterly*, 35(1), 128–152.
 - Cohen, W. M., Nelson, R. R. & Walsh, J. P. (2000). Protecting their intellectual assets: appropriability conditions and why U.S. manufacturing firms patent (or not). NBER Working Paper 7552.
@@ -41,13 +39,12 @@ Course repository: <https://github.com/graziasveva/innovation-management-datasci
 - Hall, B. H., Jaffe, A. B. & Trajtenberg, M. (2005). Market value and patent citations. *RAND Journal of Economics*, 36(1), 16–38.
 - Harhoff, D., Scherer, F. M. & Vopel, K. (2003). Citations, family size, opposition and the value of patent rights. *Research Policy*, 32(8), 1343–1363.
 - Lerner, J. (1994). The importance of patent scope: an empirical analysis. *RAND Journal of Economics*, 25(2), 319–333.
-- Levin, R. C., Klevorick, A. K., Nelson, R. R. & Winter, S. G. (1987). Appropriating the returns from industrial research and development. *Brookings Papers on Economic Activity*, 1987(3), 783–831.
 - Liston-Heyes, C. & Pilkington, A. (2004). Inventive concentration in the production of green technology: a comparative analysis of fuel cell patents. *Science and Public Policy*, 31(1), 15–25.
 - Patel, P. & Pavitt, K. (1997). The technological competencies of the world's largest firms: complex and path-dependent, but not much variety. *Research Policy*, 26(2), 141–156.
 - Prahalad, C. K. & Hamel, G. (1990). The core competence of the corporation. *Harvard Business Review*, 68(3), 79–91.
-- Sears, J. & Hoetker, G. (2014). Technological overlap, technological capabilities, and resource recombination in technological acquisitions. *Strategic Management Journal*, 35(1), 48–67.
 - Teece, D. J. (1986). Profiting from technological innovation: implications for integration, collaboration, licensing and public policy. *Research Policy*, 15(6), 285–305.
 - Trajtenberg, M., Henderson, R. & Jaffe, A. (1997). University versus corporate patents: a window on the basicness of invention. *Economics of Innovation and New Technology*, 5(1), 19–50.
+- Utterback, J. M. & Abernathy, W. J. (1975). A dynamic model of process and product innovation. *Omega*, 3(6), 639–656.
 - U.S. Department of Justice & Federal Trade Commission (2023). *Merger Guidelines*, 18 December 2023.
 - Verhoeven, D., Bakker, J. & Veugelers, R. (2016). Measuring technological novelty with patent-based indicators. *Research Policy*, 45(3), 707–723.
 - WIPO (2024). *Mapping Innovations: Patents and the Sustainable Development Goals*. Geneva: World Intellectual Property Organization (Appendix A.4: Innovation Maturity Matrix).
