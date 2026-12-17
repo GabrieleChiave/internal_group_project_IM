@@ -1,4 +1,6 @@
 """
+Unit tests of the indicators, in the order of the steps (Step 1 has no function of its own to test: its counts are
+SQL queries run on TIP).
 Each test builds a tiny table whose result can be computed by hand and checks that the function of src/ returns it.
 """
 
@@ -14,17 +16,20 @@ from src import recommend as R
 from src import score as S
 
 
-
+# ====================================================================================================
 # Step 0 · families and truncation (src/clean.py)
+# ====================================================================================================
 CFG = {"years": [1990, 2025], "truncated_years": {"earliest_filing_year": 3}, "family_time_column": "earliest_filing_year",
        "ipr_type": "PI"}
 
 
+# the last complete year = last year of the window minus the truncated years
 def test_last_complete_year():
     # LAST_COMPLETE_YEAR = YEAR_MAX - TRUNCATED_YEARS = 2025 - 3
     assert clean.last_complete_year(CFG) == 2022
 
 
+# applications -> families: only patents of invention in the window, dated by the earliest priority year
 def test_families_from_applications():
     apps = pd.DataFrame({
         "appln_id": [1, 2, 3, 4],
@@ -45,25 +50,170 @@ def test_families_from_applications():
     assert row["source"] == "classes and keywords"    # one application by keywords, one by CPC
 
 
+# ====================================================================================================
+# Step 2 · applicant names (src/landscape_step2.py, section 1)
+# ====================================================================================================
 
-# Step 2 · concentration (src/landscape_step2.py)
+GENERIC = {"HARBIN", "TIANJIN", "UNIVERSITY", "OF", "INSTITUTE", "QINGDAO", "CHINA"}
+
+OWNERS = [
+    {"phrase": "FINCANTIERI", "match": "word", "unless": "", "owner": "FINCANTIERI (WITH WASS)"},
+    {"phrase": "WASS", "match": "start", "unless": "", "owner": "FINCANTIERI (WITH WASS)"},
+    {"phrase": "CSIC", "match": "word", "unless": "UNIVERSITY", "owner": "CSSC"},
+]
+
+
+# name cleaning: full-width letters and legal forms give the same cleaned name
+def test_clean_name_full_width():
+    assert L.clean_name("株式会社ＦＵＬＬＤＥＰＴＨ") == L.clean_name("FULLDEPTH CO LTD") == "FULLDEPTH"
+
+
+# brand key: the first word, plus the following words while they are generic
+def test_brand_key():
+    assert L.brand_key("SONY PICTURES ENTERTAINMENT", GENERIC) == "SONY"
+    assert L.brand_key("HARBIN ENGINEERING UNIVERSITY", GENERIC) == "HARBIN ENGINEERING"
+    assert L.brand_key("HARBIN INSTITUTE OF TECHNOLOGY", GENERIC) == "HARBIN INSTITUTE OF TECHNOLOGY"
+    assert L.brand_key("HARBIN INSTITUTE OF TECHNOLOGY", GENERIC, max_words=3) == "HARBIN INSTITUTE OF"
+    assert L.brand_key("CHINA", GENERIC) == "CHINA"
+
+
+# ownership facts: a phrase matches whole words, only at the start if asked, and not with an "unless" word
+def test_owner_of():
+    assert L.owner_of("WASS SUBMARINE SYSTEMS", OWNERS) == "FINCANTIERI (WITH WASS)"
+    assert L.owner_of("SWASS SYSTEMS", OWNERS) is None                       # whole words only
+    assert L.owner_of("NO 710 RESEARCH INSTITUTE OF CSIC", OWNERS) == "CSSC"
+    assert L.owner_of("HARBIN ENGINEERING UNIVERSITY CSIC LAB", OWNERS) is None   # "unless"
+    assert L.owner_of("ACME WASS", OWNERS) is None                           # "start": only at the start
+
+
+# containment: a name that contains another sector name joins it, unless followed by OF
+def test_contained_name():
+    others = {"HARBIN ENGINEERING UNIVERSITY", "TIANJIN UNIVERSITY"}
+    assert L.contained_name("QINGDAO CENTER OF HARBIN ENGINEERING UNIVERSITY", others) == "HARBIN ENGINEERING UNIVERSITY"
+    assert L.contained_name("TIANJIN UNIVERSITY OF TECHNOLOGY", others) is None    # followed by OF
+    assert L.contained_name("TIANJIN UNIVERSITY", others) is None                  # not the name itself
+
+
+# generic words: frequent first words, frequent inner words, places and function words
+def test_generic_words():
+    first = pd.Series({"SHANGHAI": 5000, "SONY": 900})
+    inner = pd.Series({"OCEAN": 12, "SONY": 1})
+    g = L.generic_words(first, 3000, inner, 5, places={"GUILIN"}, language={"OF"})
+    assert g == {"SHANGHAI", "OCEAN", "GUILIN", "OF"}
+    assert L.inner_word_counts(["A OCEAN B", "C OCEAN", "OCEAN D"])["OCEAN"] == 2      # not as first word
+
+
+# harmonisation of a small set of names, scored against a gold standard with F1 = 1
+def test_harmonise():
+    names = ["SONY CORP", "SONY EUROPE GMBH", "HARBIN ENGINEERING UNIVERSITY", "HARBIN INSTITUTE OF TECHNOLOGY",
+             "QINGDAO CENTER OF HARBIN ENGINEERING UNIVERSITY", "TIANJIN UNIVERSITY", "TIANJIN UNIVERSITY OF TECHNOLOGY",
+             "WASS SUBMARINE SYSTEMS SRL", "FINCANTIERI SPA"]
+    t = L.harmonise(names, GENERIC, OWNERS, weights={"SONY CORP": 5, "SONY EUROPE GMBH": 1}).set_index("psn_name")["applicant"]
+    assert t["SONY CORP"] == t["SONY EUROPE GMBH"] == "SONY"                 # the name with most families
+    assert t["HARBIN ENGINEERING UNIVERSITY"] != t["HARBIN INSTITUTE OF TECHNOLOGY"]
+    assert t["QINGDAO CENTER OF HARBIN ENGINEERING UNIVERSITY"] == "HARBIN ENGINEERING UNIVERSITY"
+    assert t["TIANJIN UNIVERSITY"] != t["TIANJIN UNIVERSITY OF TECHNOLOGY"]
+    assert t["WASS SUBMARINE SYSTEMS SRL"] == t["FINCANTIERI SPA"] == "FINCANTIERI (WITH WASS)"
+    # the gold standard of the course is scored with the same function
+    gold = pd.Series([1, 1, 2, 3, 2, 4, 5, 6, 6])
+    assert L.precision_recall_f1(gold, t.reindex(names).to_numpy())["F1"] == 1.0
+
+
+# persons keep their own name: a shared surname does not merge them
+def test_harmonise_individuals():
+    t = L.harmonise(["WANG WEI", "WANG LEI", "WANGSU TECH"], set(), individuals={"WANG WEI", "WANG LEI"})
+    assert t["applicant"].nunique() == 3                                     # a surname is not a brand
+
+
+# containment is followed to the end of the chain (A in B, B in C: A goes to C)
+def test_harmonise_containment_followed_to_the_end():
+    # A contains B, B contains C: A ends with C (not with B); a group named after a moved name follows it
+    generic = {"SYSTEMS", "INFORMATION", "AND", "ELECTRONIC", "INTEGRATION"} | GENERIC
+    names = ["BAE SYSTEMS", "BAE SYSTEMS INFORMATION AND ELECTRONIC", "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS"]
+    t = L.harmonise(names, generic | {"BAE"}).set_index("psn_name")["applicant"]
+    assert set(t) == {"BAE SYSTEMS"}
+
+
+# pairwise precision, recall and F1 of a grouping against a gold standard
+def test_precision_recall_f1():
+    # gold: {a, b} {c}; prediction puts all three together: 1 true pair of 3 predicted pairs
+    out = L.precision_recall_f1(["g1", "g1", "g2"], ["p", "p", "p"])
+    assert out["precision"] == pytest.approx(1 / 3)
+    assert out["recall"] == pytest.approx(1.0)
+
+
+# precision of the merges: pairs to label, precision and its 95% Wilson interval
+def test_merged_pairs_and_precision():
+    t = pd.DataFrame({"cleaned": ["SONY", "SONY EUROPE", "SONY PICTURES", "WASS", "FINCANTIERI"],
+                      "owner": [None, None, None, "F", "F"], "applicant": ["SONY"] * 3 + ["F", "F"]})
+    pairs = L.merged_pairs(t)
+    assert len(pairs) == 3                                                 # owned names left out
+    labels = pd.DataFrame({"name_a": ["SONY", "SONY"], "name_b": ["SONY EUROPE", "SONY PICTURES"], "label": [1, 0]})
+    res, _ = L.precision_from_labels(pairs, labels)
+    assert res["labelled"] == 2 and res["to label"] == 1 and res["precision"] == 0.5
+    assert 0 < res["95% low"] < 0.5 < res["95% high"] < 1
+
+
+# the sample of pairs to label does not change when pairs outside it are removed
+def test_sample_pairs_is_stable():
+    pairs = pd.DataFrame({"applicant": "X", "name_a": [f"A{i}" for i in range(50)], "name_b": [f"B{i}" for i in range(50)]})
+    s1 = L.sample_pairs(pairs, 10)
+    s2 = L.sample_pairs(pairs.drop(index=[i for i in range(50) if f"A{i}" not in set(s1["name_a"])][:5]), 10)
+    assert list(s1["name_a"]) == list(s2["name_a"])          # removing pairs outside the sample changes nothing
+
+
+# ownership candidates: pairs of applicants that file many families together, persons excluded
+def test_cofiling_candidates():
+    links = pd.DataFrame({"unit_id": [1, 1, 2, 2, 3, 3, 4], "applicant": ["P", "S", "P", "S", "P", "S", "P"]})
+    c = L.cofiling_candidates(links, min_shared=3)
+    assert c.loc[0, "first"] == "P" and c.loc[0, "second"] == "S"
+    assert c.loc[0, "shared families"] == 3 and c.loc[0, "share of the smaller"] == 1.0
+    typed = links.assign(type=["firm", "individual"] * 3 + ["firm"])
+    assert L.cofiling_candidates(typed, min_shared=3).empty                  # inventors are not owners
+
+
+# country of an applicant: from the ownership fact when there is one, else from PATSTAT
+def test_prepare_applicants_country_from_ownership_fact(tmp_path):
+    raw = pd.DataFrame({"unit_id": [1, 2, 3], "year": 2020, "psn_id": [1, 2, 3],
+                        "psn_name": ["CRRC TIMES ELECTRIC", "CRRC TIMES ELECTRIC", "SOIL MACHINE DYNAMICS"],
+                        "psn_sector": "COMPANY", "ctry": ["", "", "GB"], "appln_auth": ["CN", "CN", "GB"]})
+    table = {n: "CRRC (WITH SMD)" for n in raw["psn_name"]}
+    no_fact = L.prepare_applicants(raw, "cleanco", table)
+    assert set(no_fact["ctry"]) == {"GB"}                     # the only known country in PATSTAT is the subsidiary's
+    f = tmp_path / "owners.csv"
+    f.write_text("phrase,match,unless,owner,country,relation,source\nCRRC,word,,CRRC (WITH SMD),CN,group,x\n"
+                 "HUANENG,word,,CHINA HUANENG GROUP,,group,x\n")
+    assert L.owner_countries(f) == {"CRRC (WITH SMD)": "CN"}
+    links = L.prepare_applicants(raw, "cleanco", table, countries=L.owner_countries(f))
+    assert set(links["ctry"]) == {"CN"} and set(links["ctry_source"]) == {"ownership fact"}
+
+
+# ====================================================================================================
+# Step 2 · concentration (src/landscape_step2.py, section 2)
+# ====================================================================================================
+
+
+# Herfindahl index HH = sum of squared shares
 def test_herfindahl():
     assert L.herfindahl([50, 50]) == pytest.approx(0.5)
     assert L.herfindahl([1, 1, 1, 1]) == pytest.approx(0.25)
     assert L.herfindahl([7]) == pytest.approx(1.0)        # monopoly
 
 
+# CR4 = share of the four largest applicants
 def test_concentration_ratio():
     # sorted 5, 5, 4, 3, 2, 1: the four largest hold 17 of 20
     assert L.concentration_ratio([5, 4, 3, 2, 1, 5], 4) == pytest.approx(85.0)
 
 
+# Gini coefficient from the Lorenz curve
 def test_gini():
     assert L.gini([3, 3, 3, 3]) == pytest.approx(0.0)           # perfect equality
     # Lorenz curve 0, 0, 0, 0, 1: area below it 0.125, Gini = (0.5 - 0.125) / 0.5
     assert L.gini([0, 0, 0, 10]) == pytest.approx(0.75)
 
 
+# trend of concentration over windows: small first windows skipped, course rule on HH and CR4
 def test_concentration_trend():
     over_time = pd.DataFrame({"families": [50, 200, 400], "HH": [0.30, 0.01, 0.02], "CR4 (%)": [60, 10, 20]},
                              index=["w1", "w2", "w3"])
@@ -74,19 +224,19 @@ def test_concentration_trend():
     assert L.concentration_trend(over_time, 100)[3].startswith("mixed")
 
 
-def test_precision_recall_f1():
-    # gold: {a, b} {c}; prediction puts all three together: 1 true pair of 3 predicted pairs
-    out = L.precision_recall_f1(["g1", "g1", "g2"], ["p", "p", "p"])
-    assert out["precision"] == pytest.approx(1 / 3)
-    assert out["recall"] == pytest.approx(1.0)
+# ====================================================================================================
+# Step 2 · subfields and Innovation Maturity Matrix (src/landscape_step2.py, section 4)
+# ====================================================================================================
 
 
+# Y tagging codes and 2000-series indexing codes are recognised and left out
 def test_is_tagging_or_indexing():
     assert L.is_tagging_or_indexing("Y02A90/30")
     assert L.is_tagging_or_indexing("B63G2008/002")
     assert not L.is_tagging_or_indexing("B63G8/001")
 
-#trajectories: Innovation Maturity Matrix (WIPO 2024, lecture "Patent intelligence")
+
+# recency of a subfield: weighted mean position of its families in the window
 def test_recency():
     # 3 years; all filings in year 3: R = 3 / 3 = 1; all in year 1: 1/3; spread evenly: (1+2+3) / (3*3) = 2/3
     assert L.recency({2020: 5}, (2018, 2020)) == pytest.approx(1.0)
@@ -95,6 +245,7 @@ def test_recency():
     assert np.isnan(L.recency({2010: 4}, (2018, 2020)))      # nothing in the window
 
 
+# Innovation Maturity Matrix: relative recency, intensity and the four quadrants
 def test_maturity_matrix():
     # group A: 4 families, all old; group B: 4 families, all recent; group C: 1 family (below min_families)
     family_year = pd.Series({1: 2018, 2: 2018, 3: 2018, 4: 2018, 5: 2020, 6: 2020, 7: 2020, 8: 2020, 9: 2019})
@@ -109,8 +260,12 @@ def test_maturity_matrix():
     assert table.loc["A01B1", "quadrant"] == "modest development"
 
 
-
+# ====================================================================================================
 # Step 3 · present score (src/score.py)
+# ====================================================================================================
+
+
+# influence normalised by the mean of the cohort, with missing values and zero means handled
 def test_normalise_by_cohort():
     values = pd.Series([1.0, 3.0, 2.0, 2.0, np.nan, 0.0, 0.0])
     cohort = pd.Series(["a", "a", "b", "b", "b", "c", "c"])
@@ -120,12 +275,14 @@ def test_normalise_by_cohort():
     assert out.iloc[5:].tolist() == [0.0, 0.0]     # cohort with mean 0: 0, not a division by zero
 
 
+# a cohort too small falls back to the priority year alone
 def test_cohort_keys_fall_back_to_year():
     families = pd.DataFrame({"cpc4": ["B63G"] * 3 + ["G01S"], "priority_year": [2015] * 4})
     keys = S.cohort_keys(families, min_cohort=3)
     assert keys.tolist() == ["B63G 2015"] * 3 + ["all 2015"]
 
 
+# forward citations counted within w years, missing if the window is not complete
 def test_forward_citations_window():
     families = pd.DataFrame({"docdb_family_id": [1, 2], "first_publn_year": [2015, 2023]})
     fcit = pd.DataFrame({"cited_family": [1, 1, 1], "citing_family": [7, 8, 9], "lag": [1, 5, 6]})
@@ -134,6 +291,7 @@ def test_forward_citations_window():
     assert np.isnan(fwd.iloc[1])   # 2023 + 5 > 2025: window not complete
 
 
+# national applications, grant rate and number of offices per family
 def test_success_and_globalization():
     members = pd.DataFrame({"docdb_family_id": [1, 1, 1, 1], "appln_auth": ["US", "EP", "WO", "DE"],
                             "appln_kind": ["A", "A", "W", "T"], "granted": ["Y", "N", "N", "Y"]})
@@ -143,6 +301,14 @@ def test_success_and_globalization():
     assert S.offices_per_family(national).loc[1] == 2
 
 
+# change of share: second half of the window minus the first half, in percentage points
+def test_change_of_share():
+    share = pd.DataFrame({"X": [0.10, 0.10, 0.20, 0.20]}, index=[2010, 2011, 2012, 2013])
+    # mean 2012-2013 minus mean 2010-2011, in percentage points
+    assert S.change_of_share(share, (2010, 2013), 2011)["X"] == pytest.approx(10.0)
+
+
+# aggregation of the indicators (reciprocal rank fusion and mean) and the final ranking
 def test_combine_and_rank():
     table = pd.DataFrame({"a": [3.0, 2.0, 1.0], "b": [30.0, 20.0, 10.0]}, index=["X", "Y", "Z"])
     w = {"a": 1, "b": 1}
@@ -155,14 +321,12 @@ def test_combine_and_rank():
         S.combine(table, w, "median", rrf_c=60)
 
 
-def test_change_of_share():
-    share = pd.DataFrame({"X": [0.10, 0.10, 0.20, 0.20]}, index=[2010, 2011, 2012, 2013])
-    # mean 2012-2013 minus mean 2010-2011, in percentage points
-    assert S.change_of_share(share, (2010, 2013), 2011)["X"] == pytest.approx(10.0)
-
-
-
+# ====================================================================================================
 # Step 4 · future score (src/future.py)
+# ====================================================================================================
+
+
+# originality = 1 - sum of squared shares of the subclasses of the cited patents
 def test_originality():
     bw_pat = pd.DataFrame({"docdb_family_id": [1, 1, 2, 2, 3], "cited_pat_publn_id": [11, 12, 11, 13, 11]})
     cited_cpc = pd.DataFrame({"cited_pat_publn_id": [11, 12, 13], "cpc": ["B63G8/00", "B63G9/00", "G01S15/00"]})
@@ -172,6 +336,7 @@ def test_originality():
     assert np.isnan(o.loc[3])     # fewer than 2 cited patents
 
 
+# new CPC pairs: first time two main groups are combined, and across sections
 def test_recombination():
     tech = pd.DataFrame({"docdb_family_id": [1, 1, 2, 2, 3, 3],
                          "group": ["B63G8", "G01S15", "B63G8", "G01S15", "B63G8", "B63C11"],
@@ -182,6 +347,7 @@ def test_recombination():
     assert new_far.to_dict() == {1: 1, 2: 0, 3: 0}      # family 3's new pair is inside section B
 
 
+# target: highly cited = top share of its priority year within h years, unknown if the window is not complete
 def test_target():
     year = pd.Series({1: 2015, 2: 2015, 3: 2015, 4: 2015, 5: 2024})
     fcit = pd.DataFrame({"cited_family": [1, 1, 1, 2], "citing_family": [7, 8, 9, 7], "citing_year": [2016, 2017, 2017, 2016]})
@@ -191,13 +357,18 @@ def test_target():
     assert np.isnan(y.loc[5])      # 2024 + 3 > 2025: target unknown
 
 
+# family score: each ingredient divided by its mean, weighted, 100 = average family
 def test_ratio_to_mean():
     t = pd.DataFrame({"a": [1.0, 3.0], "b": [2.0, 2.0]})
     assert F.ratio_to_mean(t, {"a": 1, "b": 1}).tolist() == pytest.approx([75.0, 125.0])
 
 
-
+# ====================================================================================================
 # Step 5 · quadrant (src/quadrant.py)
+# ====================================================================================================
+
+
+# quadrant of a firm from its position against the two medians
 @pytest.mark.parametrize("x, y, expected", [(2, 2, "Leaders"), (0, 2, "Challengers"),
                                             (2, 0, "Visionaries"), (0, 0, "Niche players"),
                                             (1, 1, "Niche players")])   # on the median = not above it
@@ -205,6 +376,7 @@ def test_quadrant(x, y, expected):
     assert Q.quadrant(x, y, xm=1, ym=1) == expected
 
 
+# reading of a quadrant: acquisition target, partner or not feasible
 def test_reading():
     assert Q.reading("Visionaries", large=False, feasible="yes") == "acquisition target?"
     assert Q.reading("Visionaries", large=True, feasible="yes") == "partner?"
@@ -212,8 +384,12 @@ def test_reading():
     assert Q.reading("Leaders", large=False, feasible="no") == "not feasible for the client"
 
 
-
+# ====================================================================================================
 # Step 6 · core competences and fit (src/recommend.py)
+# ====================================================================================================
+
+
+# revealed technological advantage: share of the firm in a code divided by the share of the sector
 def test_rta():
     firm = pd.Series({"B63G": 5, "G01S": 5})
     sector = pd.Series({"B63G": 10, "G01S": 50})
@@ -222,25 +398,27 @@ def test_rta():
     assert out["G01S"] == pytest.approx(1.0)
 
 
+# cosine similarity of two portfolios: 1 = same profile, 0 = no code in common
 def test_cosine():
     a = pd.Series({"B63G": 2, "G01S": 1})
     assert R.cosine(a, a * 3) == pytest.approx(1.0)
     assert R.cosine(pd.Series({"B63G": 1}), pd.Series({"H04B": 1})) == pytest.approx(0.0)
 
 
+# share of the firm's families in codes that are new to the client
 def test_new_to_client():
     firm = pd.Series({"B63G": 3, "H04B": 1})
     client = pd.Series({"B63G": 10, "H04B": 1})         # H04B below min_client_families: new to the client
     assert R.new_to_client(firm, client, min_client_families=2) == pytest.approx(0.25)
 
 
+# persistence: share of the years since entry with at least one family
 def test_persistence():
     assert R.persistence([2010, 2012, 2012], last_year=2012) == pytest.approx(2 / 3)
     assert np.isnan(R.persistence([2024], last_year=2022))
 
 
-# VRIO, ambidexterity, overlap, freedom to operate ---
-
+# a toy sector shared by the next tests: five families of three firms in four codes
 def _step6_toy():
     codes = pd.DataFrame({"unit_id": [1, 1, 2, 3, 4, 5], "code": ["B63G", "F16L", "B63G", "F16L", "B63G", "H04B"]})
     fam_firm = pd.DataFrame({"docdb_family_id": [1, 2, 3, 4, 5], "firm": ["PICK", "A", "A", "B", "PICK"]})
@@ -248,6 +426,7 @@ def _step6_toy():
     return codes, fam_firm, family_year
 
 
+# firms active in a set of codes in a period (imitability in VRIO)
 def test_firms_active_in():
     codes, fam_firm, family_year = _step6_toy()
     # in 2020-2022: B63G by A (2) and B (4); F16L by A (3): the combination only by A; the pick excluded
@@ -256,6 +435,7 @@ def test_firms_active_in():
     assert R.firms_active_in(codes, fam_firm, family_year, ["F16L"], (2010, 2016), exclude=["PICK"]) == []
 
 
+# exploration: share of recent families with at least one code new to the portfolio
 def test_exploration_share():
     codes, _, family_year = _step6_toy()
     # the pick: family 1 (2015: B63G, F16L) before the window, family 5 (2021: H04B, new) in it -> 1.0
@@ -269,6 +449,7 @@ def test_exploration_share():
     assert np.isnan(R.exploration_share(codes, [1], family_year, (2020, 2022)))
 
 
+# technological overlap between target and acquirer, in both directions
 def test_overlap():
     target, acquirer = {"B63G8", "F16L1", "B63C11", "B63B27"}, {"B63G8", "F42B19"}
     assert R.overlap(target, acquirer) == pytest.approx(0.25)   # the acquirer files in 1 of the target's 4 groups
@@ -277,6 +458,7 @@ def test_overlap():
     assert len(R.OVERLAP_READING) == 4
 
 
+# freedom to operate: families of other firms in the pick's groups, recent and filed at EP or US
 def test_fto_holders():
     groups = pd.DataFrame({"unit_id": [1, 2, 3, 4, 5], "code": ["B63G8", "B63G8", "B63G8", "F16L1", "B63G8"]})
     members = pd.DataFrame({"docdb_family_id": [1, 2, 3, 4, 5], "appln_auth": ["EP", "CN", "US", "EP", "EP"]})
@@ -285,117 +467,3 @@ def test_fto_holders():
     n, holders = R.fto_holders(groups, members, fam_firm, family_year, ["B63G8"], ["PICK"], ["EP", "US"], 2003)
     # family 1 is the pick's, 2 is CN only, 4 is another group, 5 is too old: only family 3 (firm B)
     assert n == 1 and holders.to_dict() == {"B": 1}
-
-
-# ---- applicant names without hand-written spelling rules (src/landscape_step2.py, section 1b) ----
-GENERIC = {"HARBIN", "TIANJIN", "UNIVERSITY", "OF", "INSTITUTE", "QINGDAO", "CHINA"}
-OWNERS = [
-    {"phrase": "FINCANTIERI", "match": "word", "unless": "", "owner": "FINCANTIERI (WITH WASS)"},
-    {"phrase": "WASS", "match": "start", "unless": "", "owner": "FINCANTIERI (WITH WASS)"},
-    {"phrase": "CSIC", "match": "word", "unless": "UNIVERSITY", "owner": "CSSC"},
-]
-
-
-def test_brand_key():
-    assert L.brand_key("SONY PICTURES ENTERTAINMENT", GENERIC) == "SONY"
-    assert L.brand_key("HARBIN ENGINEERING UNIVERSITY", GENERIC) == "HARBIN ENGINEERING"
-    assert L.brand_key("HARBIN INSTITUTE OF TECHNOLOGY", GENERIC) == "HARBIN INSTITUTE OF TECHNOLOGY"
-    assert L.brand_key("HARBIN INSTITUTE OF TECHNOLOGY", GENERIC, max_words=3) == "HARBIN INSTITUTE OF"
-    assert L.brand_key("CHINA", GENERIC) == "CHINA"
-
-
-def test_owner_of():
-    assert L.owner_of("WASS SUBMARINE SYSTEMS", OWNERS) == "FINCANTIERI (WITH WASS)"
-    assert L.owner_of("SWASS SYSTEMS", OWNERS) is None                       # whole words only
-    assert L.owner_of("NO 710 RESEARCH INSTITUTE OF CSIC", OWNERS) == "CSSC"
-    assert L.owner_of("HARBIN ENGINEERING UNIVERSITY CSIC LAB", OWNERS) is None   # "unless"
-    assert L.owner_of("ACME WASS", OWNERS) is None                           # "start": only at the start
-
-
-def test_contained_name():
-    others = {"HARBIN ENGINEERING UNIVERSITY", "TIANJIN UNIVERSITY"}
-    assert L.contained_name("QINGDAO CENTER OF HARBIN ENGINEERING UNIVERSITY", others) == "HARBIN ENGINEERING UNIVERSITY"
-    assert L.contained_name("TIANJIN UNIVERSITY OF TECHNOLOGY", others) is None    # followed by OF
-    assert L.contained_name("TIANJIN UNIVERSITY", others) is None                  # not the name itself
-
-
-def test_harmonise():
-    names = ["SONY CORP", "SONY EUROPE GMBH", "HARBIN ENGINEERING UNIVERSITY", "HARBIN INSTITUTE OF TECHNOLOGY",
-             "QINGDAO CENTER OF HARBIN ENGINEERING UNIVERSITY", "TIANJIN UNIVERSITY", "TIANJIN UNIVERSITY OF TECHNOLOGY",
-             "WASS SUBMARINE SYSTEMS SRL", "FINCANTIERI SPA"]
-    t = L.harmonise(names, GENERIC, OWNERS, weights={"SONY CORP": 5, "SONY EUROPE GMBH": 1}).set_index("psn_name")["applicant"]
-    assert t["SONY CORP"] == t["SONY EUROPE GMBH"] == "SONY"                 # the name with most families
-    assert t["HARBIN ENGINEERING UNIVERSITY"] != t["HARBIN INSTITUTE OF TECHNOLOGY"]
-    assert t["QINGDAO CENTER OF HARBIN ENGINEERING UNIVERSITY"] == "HARBIN ENGINEERING UNIVERSITY"
-    assert t["TIANJIN UNIVERSITY"] != t["TIANJIN UNIVERSITY OF TECHNOLOGY"]
-    assert t["WASS SUBMARINE SYSTEMS SRL"] == t["FINCANTIERI SPA"] == "FINCANTIERI (WITH WASS)"
-    # the gold standard of 11 §2.4 is scored on the same function
-    gold = pd.Series([1, 1, 2, 3, 2, 4, 5, 6, 6])
-    assert L.precision_recall_f1(gold, t.reindex(names).to_numpy())["F1"] == 1.0
-
-
-def test_harmonise_individuals():
-    t = L.harmonise(["WANG WEI", "WANG LEI", "WANGSU TECH"], set(), individuals={"WANG WEI", "WANG LEI"})
-    assert t["applicant"].nunique() == 3                                     # a surname is not a brand
-
-
-def test_generic_words():
-    first = pd.Series({"SHANGHAI": 5000, "SONY": 900})
-    inner = pd.Series({"OCEAN": 12, "SONY": 1})
-    g = L.generic_words(first, 3000, inner, 5, places={"GUILIN"}, language={"OF"})
-    assert g == {"SHANGHAI", "OCEAN", "GUILIN", "OF"}
-    assert L.inner_word_counts(["A OCEAN B", "C OCEAN", "OCEAN D"])["OCEAN"] == 2      # not as first word
-
-
-def test_merged_pairs_and_precision():
-    t = pd.DataFrame({"cleaned": ["SONY", "SONY EUROPE", "SONY PICTURES", "WASS", "FINCANTIERI"],
-                      "owner": [None, None, None, "F", "F"], "applicant": ["SONY"] * 3 + ["F", "F"]})
-    pairs = L.merged_pairs(t)
-    assert len(pairs) == 3                                                 # owned names left out
-    labels = pd.DataFrame({"name_a": ["SONY", "SONY"], "name_b": ["SONY EUROPE", "SONY PICTURES"], "label": [1, 0]})
-    res, _ = L.precision_from_labels(pairs, labels)
-    assert res["labelled"] == 2 and res["to label"] == 1 and res["precision"] == 0.5
-    assert 0 < res["95% low"] < 0.5 < res["95% high"] < 1
-
-
-def test_cofiling_candidates():
-    links = pd.DataFrame({"unit_id": [1, 1, 2, 2, 3, 3, 4], "applicant": ["P", "S", "P", "S", "P", "S", "P"]})
-    c = L.cofiling_candidates(links, min_shared=3)
-    assert c.loc[0, "first"] == "P" and c.loc[0, "second"] == "S"
-    assert c.loc[0, "shared families"] == 3 and c.loc[0, "share of the smaller"] == 1.0
-    typed = links.assign(type=["firm", "individual"] * 3 + ["firm"])
-    assert L.cofiling_candidates(typed, min_shared=3).empty                  # inventors are not owners
-
-
-def test_harmonise_containment_followed_to_the_end():
-    # A contains B, B contains C: A ends with C (not with B); a group named after a moved name follows it
-    generic = {"SYSTEMS", "INFORMATION", "AND", "ELECTRONIC", "INTEGRATION"} | GENERIC
-    names = ["BAE SYSTEMS", "BAE SYSTEMS INFORMATION AND ELECTRONIC", "BAE SYSTEMS INFORMATION AND ELECTRONIC SYSTEMS"]
-    t = L.harmonise(names, generic | {"BAE"}).set_index("psn_name")["applicant"]
-    assert set(t) == {"BAE SYSTEMS"}
-
-
-def test_sample_pairs_is_stable():
-    pairs = pd.DataFrame({"applicant": "X", "name_a": [f"A{i}" for i in range(50)], "name_b": [f"B{i}" for i in range(50)]})
-    s1 = L.sample_pairs(pairs, 10)
-    s2 = L.sample_pairs(pairs.drop(index=[i for i in range(50) if f"A{i}" not in set(s1["name_a"])][:5]), 10)
-    assert list(s1["name_a"]) == list(s2["name_a"])          # removing pairs outside the sample changes nothing
-
-
-def test_clean_name_full_width():
-    assert L.clean_name("株式会社ＦＵＬＬＤＥＰＴＨ") == L.clean_name("FULLDEPTH CO LTD") == "FULLDEPTH"
-
-
-def test_prepare_applicants_country_from_ownership_fact(tmp_path):
-    raw = pd.DataFrame({"unit_id": [1, 2, 3], "year": 2020, "psn_id": [1, 2, 3],
-                        "psn_name": ["CRRC TIMES ELECTRIC", "CRRC TIMES ELECTRIC", "SOIL MACHINE DYNAMICS"],
-                        "psn_sector": "COMPANY", "ctry": ["", "", "GB"], "appln_auth": ["CN", "CN", "GB"]})
-    table = {n: "CRRC (WITH SMD)" for n in raw["psn_name"]}
-    no_fact = L.prepare_applicants(raw, "cleanco", table)
-    assert set(no_fact["ctry"]) == {"GB"}                     # the only known country in PATSTAT is the subsidiary's
-    f = tmp_path / "owners.csv"
-    f.write_text("phrase,match,unless,owner,country,relation,source\nCRRC,word,,CRRC (WITH SMD),CN,group,x\n"
-                 "HUANENG,word,,CHINA HUANENG GROUP,,group,x\n")
-    assert L.owner_countries(f) == {"CRRC (WITH SMD)": "CN"}
-    links = L.prepare_applicants(raw, "cleanco", table, countries=L.owner_countries(f))
-    assert set(links["ctry"]) == {"CN"} and set(links["ctry_source"]) == {"ownership fact"}
