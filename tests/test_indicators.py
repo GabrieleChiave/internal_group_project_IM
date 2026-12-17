@@ -1,12 +1,7 @@
 """
-Team 39 · Underwater drones · unit tests of the indicators (kick-off, "The code": "tests/ unit tests for indicators").
-
 Each test builds a tiny table whose result can be computed by hand and checks that the function of src/ returns it.
-They need no PATSTAT connection (the modules that import epo.tipdata are not tested here), so they run anywhere:
-
-    pip install -r requirements.txt
-    python -m pytest tests/
 """
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -19,15 +14,14 @@ from src import recommend as R
 from src import score as S
 
 
-# =====================================================================================================
+
 # Step 0 · families and truncation (src/clean.py)
-# =====================================================================================================
 CFG = {"years": [1990, 2025], "truncated_years": {"earliest_filing_year": 3}, "family_time_column": "earliest_filing_year",
        "ipr_type": "PI"}
 
 
 def test_last_complete_year():
-    # 02 §1: LAST_COMPLETE_YEAR = YEAR_MAX - TRUNCATED_YEARS = 2025 - 3
+    # LAST_COMPLETE_YEAR = YEAR_MAX - TRUNCATED_YEARS = 2025 - 3
     assert clean.last_complete_year(CFG) == 2022
 
 
@@ -35,7 +29,7 @@ def test_families_from_applications():
     apps = pd.DataFrame({
         "appln_id": [1, 2, 3, 4],
         "docdb_family_id": [10, 10, 20, 30],
-        "ipr_type": ["PI", "PI", "UM", "PI"],                  # family 20 is a utility model: dropped
+        "ipr_type": ["PI", "PI", "UM", "PI"],         # family 20 is a utility model: dropped
         "earliest_filing_year": [2015, 2013, 2016, 1985],       # family 30 is before the window: dropped
         "appln_auth": ["US", "EP", "CN", "JP"],
         "appln_title": ["a", "b", "c", "d"],
@@ -45,19 +39,18 @@ def test_families_from_applications():
     fam = clean.families_from_applications(apps, CFG)
     assert fam["docdb_family_id"].tolist() == [10]
     row = fam.iloc[0]
-    assert row["year"] == 2013                                  # family year = earliest priority year
+    assert row["year"] == 2013                # family year = earliest priority year
     assert row["n_applications"] == 2
     assert row["offices"] == "EP US"
-    assert row["source"] == "classes and keywords"             # one application by keywords, one by CPC
+    assert row["source"] == "classes and keywords"    # one application by keywords, one by CPC
 
 
-# =====================================================================================================
-# Step 2 · concentration (src/landscape_step2.py, course notebook 11 §3)
-# =====================================================================================================
+
+# Step 2 · concentration (src/landscape_step2.py)
 def test_herfindahl():
     assert L.herfindahl([50, 50]) == pytest.approx(0.5)
     assert L.herfindahl([1, 1, 1, 1]) == pytest.approx(0.25)
-    assert L.herfindahl([7]) == pytest.approx(1.0)              # monopoly
+    assert L.herfindahl([7]) == pytest.approx(1.0)        # monopoly
 
 
 def test_concentration_ratio():
@@ -75,7 +68,7 @@ def test_concentration_trend():
     over_time = pd.DataFrame({"families": [50, 200, 400], "HH": [0.30, 0.01, 0.02], "CR4 (%)": [60, 10, 20]},
                              index=["w1", "w2", "w3"])
     start, _, _, trend = L.concentration_trend(over_time, min_families=100)
-    assert start == "w2"                                        # the small first window is skipped
+    assert start == "w2"       # the small first window is skipped
     assert trend == "consolidating"
     over_time.loc["w3", "CR4 (%)"] = 5
     assert L.concentration_trend(over_time, 100)[3].startswith("mixed")
@@ -93,17 +86,38 @@ def test_is_tagging_or_indexing():
     assert L.is_tagging_or_indexing("B63G2008/002")
     assert not L.is_tagging_or_indexing("B63G8/001")
 
+#trajectories: Innovation Maturity Matrix (WIPO 2024, lecture "Patent intelligence")
+def test_recency():
+    # 3 years; all filings in year 3: R = 3 / 3 = 1; all in year 1: 1/3; spread evenly: (1+2+3) / (3*3) = 2/3
+    assert L.recency({2020: 5}, (2018, 2020)) == pytest.approx(1.0)
+    assert L.recency({2018: 5}, (2018, 2020)) == pytest.approx(1 / 3)
+    assert L.recency({2018: 1, 2019: 1, 2020: 1}, (2018, 2020)) == pytest.approx(2 / 3)
+    assert np.isnan(L.recency({2010: 4}, (2018, 2020)))      # nothing in the window
 
-# =====================================================================================================
-# Step 3 · present score (src/score.py, course notebook 40)
-# =====================================================================================================
+
+def test_maturity_matrix():
+    # group A: 4 families, all old; group B: 4 families, all recent; group C: 1 family (below min_families)
+    family_year = pd.Series({1: 2018, 2: 2018, 3: 2018, 4: 2018, 5: 2020, 6: 2020, 7: 2020, 8: 2020, 9: 2019})
+    family_cpc = pd.DataFrame({"unit_id": [1, 2, 3, 4, 5, 6, 7, 8, 9, 5],
+                               "cpc": ["A01B1/00"] * 4 + ["B63G8/00"] * 4 + ["G01S15/00", "Y02A90/30"]})
+    table, r_sector = L.maturity_matrix(family_cpc, family_year, (2018, 2020), min_families=2)
+    assert r_sector == pytest.approx((4 * 1 + 1 * 2 + 4 * 3) / (3 * 9))
+    assert list(table.index) == ["B63G8", "A01B1"]           # G01S15 left out, Y tagging code ignored
+    assert table.loc["B63G8", "relative recency"] > 1 > table.loc["A01B1", "relative recency"]
+    # equal sizes: neither is above the median, so the recent one is "emerging", the old one "modest development"
+    assert table.loc["B63G8", "quadrant"] == "emerging interest"
+    assert table.loc["A01B1", "quadrant"] == "modest development"
+
+
+
+# Step 3 · present score (src/score.py)
 def test_normalise_by_cohort():
     values = pd.Series([1.0, 3.0, 2.0, 2.0, np.nan, 0.0, 0.0])
     cohort = pd.Series(["a", "a", "b", "b", "b", "c", "c"])
     out = S.normalise_by_cohort(values, cohort)
     assert out.iloc[:4].tolist() == pytest.approx([0.5, 1.5, 1.0, 1.0])
-    assert np.isnan(out.iloc[4])                                # missing stays missing
-    assert out.iloc[5:].tolist() == [0.0, 0.0]                  # cohort with mean 0: 0, not a division by zero
+    assert np.isnan(out.iloc[4])        # missing stays missing
+    assert out.iloc[5:].tolist() == [0.0, 0.0]     # cohort with mean 0: 0, not a division by zero
 
 
 def test_cohort_keys_fall_back_to_year():
@@ -116,8 +130,8 @@ def test_forward_citations_window():
     families = pd.DataFrame({"docdb_family_id": [1, 2], "first_publn_year": [2015, 2023]})
     fcit = pd.DataFrame({"cited_family": [1, 1, 1], "citing_family": [7, 8, 9], "lag": [1, 5, 6]})
     fwd = S.forward_citations(fcit, families, w=5, last_year=2025)
-    assert fwd.iloc[0] == 2                                     # the citation 6 years later is outside the window
-    assert np.isnan(fwd.iloc[1])                                # 2023 + 5 > 2025: window not complete
+    assert fwd.iloc[0] == 2        # the citation 6 years later is outside the window
+    assert np.isnan(fwd.iloc[1])   # 2023 + 5 > 2025: window not complete
 
 
 def test_success_and_globalization():
@@ -147,16 +161,15 @@ def test_change_of_share():
     assert S.change_of_share(share, (2010, 2013), 2011)["X"] == pytest.approx(10.0)
 
 
-# =====================================================================================================
-# Step 4 · future score (src/future.py, course notebook 50)
-# =====================================================================================================
+
+# Step 4 · future score (src/future.py)
 def test_originality():
     bw_pat = pd.DataFrame({"docdb_family_id": [1, 1, 2, 2, 3], "cited_pat_publn_id": [11, 12, 11, 13, 11]})
     cited_cpc = pd.DataFrame({"cited_pat_publn_id": [11, 12, 13], "cpc": ["B63G8/00", "B63G9/00", "G01S15/00"]})
     o = F.originality(bw_pat, cited_cpc)
-    assert o.loc[1] == pytest.approx(0.0)                       # both cited patents in B63G
-    assert o.loc[2] == pytest.approx(0.5)                       # 1 - (0.5² + 0.5²)
-    assert np.isnan(o.loc[3])                                   # fewer than 2 cited patents
+    assert o.loc[1] == pytest.approx(0.0)    # both cited patents in B63G
+    assert o.loc[2] == pytest.approx(0.5)    # 1 - (0.5^2 + 0.5^2)
+    assert np.isnan(o.loc[3])     # fewer than 2 cited patents
 
 
 def test_recombination():
@@ -165,8 +178,8 @@ def test_recombination():
                          "section": ["B", "G", "B", "G", "B", "B"]})
     year = pd.Series({1: 2010, 2: 2012, 3: 2012})
     _, new_pair, new_far = F.recombination(tech, year)
-    assert new_pair.to_dict() == {1: 1, 2: 0, 3: 1}             # family 2 repeats a pair first seen in 2010
-    assert new_far.to_dict() == {1: 1, 2: 0, 3: 0}              # family 3's new pair is inside section B
+    assert new_pair.to_dict() == {1: 1, 2: 0, 3: 1}     # family 2 repeats a pair first seen in 2010
+    assert new_far.to_dict() == {1: 1, 2: 0, 3: 0}      # family 3's new pair is inside section B
 
 
 def test_target():
@@ -175,7 +188,7 @@ def test_target():
     fwd, y, _ = F.target(fcit, year, h=3, last_year=2025, top_share=0.25)
     assert fwd.loc[1] == 3 and fwd.loc[3] == 0
     assert y.loc[1] == 1 and y.loc[2] == 0 and y.loc[3] == 0
-    assert np.isnan(y.loc[5])                                   # 2024 + 3 > 2025: target unknown
+    assert np.isnan(y.loc[5])      # 2024 + 3 > 2025: target unknown
 
 
 def test_ratio_to_mean():
@@ -183,9 +196,8 @@ def test_ratio_to_mean():
     assert F.ratio_to_mean(t, {"a": 1, "b": 1}).tolist() == pytest.approx([75.0, 125.0])
 
 
-# =====================================================================================================
+
 # Step 5 · quadrant (src/quadrant.py)
-# =====================================================================================================
 @pytest.mark.parametrize("x, y, expected", [(2, 2, "Leaders"), (0, 2, "Challengers"),
                                             (2, 0, "Visionaries"), (0, 0, "Niche players"),
                                             (1, 1, "Niche players")])   # on the median = not above it
@@ -200,14 +212,13 @@ def test_reading():
     assert Q.reading("Leaders", large=False, feasible="no") == "not feasible for the client"
 
 
-# =====================================================================================================
+
 # Step 6 · core competences and fit (src/recommend.py)
-# =====================================================================================================
 def test_rta():
     firm = pd.Series({"B63G": 5, "G01S": 5})
     sector = pd.Series({"B63G": 10, "G01S": 50})
     out = R.rta(firm, 10, sector, 100)
-    assert out["B63G"] == pytest.approx(5.0)                    # 50% of the firm vs 10% of the sector
+    assert out["B63G"] == pytest.approx(5.0)      # 50% of the firm vs 10% of the sector
     assert out["G01S"] == pytest.approx(1.0)
 
 
@@ -219,7 +230,7 @@ def test_cosine():
 
 def test_new_to_client():
     firm = pd.Series({"B63G": 3, "H04B": 1})
-    client = pd.Series({"B63G": 10, "H04B": 1})                 # H04B below min_client_families: new to the client
+    client = pd.Series({"B63G": 10, "H04B": 1})         # H04B below min_client_families: new to the client
     assert R.new_to_client(firm, client, min_client_families=2) == pytest.approx(0.25)
 
 
@@ -228,32 +239,7 @@ def test_persistence():
     assert np.isnan(R.persistence([2024], last_year=2022))
 
 
-# =====================================================================================================
-# Step 2 · trajectories: Innovation Maturity Matrix (WIPO 2024, lecture "Patent intelligence")
-# =====================================================================================================
-def test_recency():
-    # 3 years; all filings in year 3: R = 3 / 3 = 1; all in year 1: 1/3; spread evenly: (1+2+3) / (3*3) = 2/3
-    assert L.recency({2020: 5}, (2018, 2020)) == pytest.approx(1.0)
-    assert L.recency({2018: 5}, (2018, 2020)) == pytest.approx(1 / 3)
-    assert L.recency({2018: 1, 2019: 1, 2020: 1}, (2018, 2020)) == pytest.approx(2 / 3)
-    assert np.isnan(L.recency({2010: 4}, (2018, 2020)))      # nothing in the window
-
-
-def test_maturity_matrix():
-    # group A: 4 families, all old; group B: 4 families, all recent; group C: 1 family (below min_families)
-    family_year = pd.Series({1: 2018, 2: 2018, 3: 2018, 4: 2018, 5: 2020, 6: 2020, 7: 2020, 8: 2020, 9: 2019})
-    family_cpc = pd.DataFrame({"unit_id": [1, 2, 3, 4, 5, 6, 7, 8, 9, 5],
-                               "cpc": ["A01B1/00"] * 4 + ["B63G8/00"] * 4 + ["G01S15/00", "Y02A90/30"]})
-    table, r_sector = L.maturity_matrix(family_cpc, family_year, (2018, 2020), min_families=2)
-    assert r_sector == pytest.approx((4 * 1 + 1 * 2 + 4 * 3) / (3 * 9))
-    assert list(table.index) == ["B63G8", "A01B1"]           # G01S15 left out, Y tagging code ignored
-    assert table.loc["B63G8", "relative recency"] > 1 > table.loc["A01B1", "relative recency"]
-    # equal sizes: neither is above the median, so the recent one is "emerging", the old one "modest development"
-    assert table.loc["B63G8", "quadrant"] == "emerging interest"
-    assert table.loc["A01B1", "quadrant"] == "modest development"
-
-
-# --- Step 6: VRIO, ambidexterity, overlap, freedom to operate ---
+# VRIO, ambidexterity, overlap, freedom to operate ---
 
 def _step6_toy():
     codes = pd.DataFrame({"unit_id": [1, 1, 2, 3, 4, 5], "code": ["B63G", "F16L", "B63G", "F16L", "B63G", "H04B"]})
