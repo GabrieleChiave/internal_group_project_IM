@@ -120,7 +120,7 @@ Each step also writes `stepN_key_results.csv`, the numbers it quotes; the deck a
 
 ## C.2 Concentration
 
-The six measures of the course on families (a family with two applicants counts for both): CR*k* = share of the *k* largest; HHI = Σ *s*ᵢ² × 10,000 with *s*ᵢ the share of applicant *i*; 1/HH = equivalent number of equal applicants; Gini = 1 − 2 × (area under the Lorenz curve of families per applicant), 0 = all equal, 1 = one applicant holds everything; Lotka = slope *b* of log(number of applicants with *n* families) on log(*n*), the steeper (more negative) the more the field is made of occasional filers. Over time on 3-year windows (described in the course, code ours), read from the first window with ≥ 100 families. HHI thresholds of the US Merger Guidelines (1,000 / 1,800) as a reference only: they are for market shares, not patent shares.
+The six measures of the course on families (a family with two applicants counts for both): CR*k* = share of the *k* largest; HHI = Σ *s*ᵢ² × 10,000 with *s*ᵢ the share of applicant *i*; 1/HH = equivalent number of equal applicants; Gini = 1 − 2 × (area under the Lorenz curve of families per applicant), 0 = all equal, 1 = one applicant holds everything; Lotka = slope *b* of log(number of applicants with *n* families) on log(*n*), the steeper (more negative) the more the field is made of occasional filers. Over time on 3-year windows (described in the course, code ours), read from the first window with ≥ 100 families.
 
 | 1990–2022, 11,250 families | All applicants | Firms only |
 |---|---|---|
@@ -252,15 +252,15 @@ Prahalad & Hamel's three tests (1990) with the simplest measure for each: access
 
 ## G.3 Fit with the client
 
-Client portfolio = Fincantieri with WASS plus the four firms bought in July 2026, in all of PATSTAT: 117 families. **Closeness** = cosine similarity of the CPC-subclass profiles of client and candidate, cos(*a*, *b*) = Σ *a*ᵢ*b*ᵢ / (‖*a*‖ ‖*b*‖) with *a*ᵢ, *b*ᵢ their families in subclass *i* (0.49 for Saipem; 1 = same profile, 0 = no subclass in common); **new to the client** = share of the candidate's families in subclasses where the client has none (39%). **AS-IS → TO-BE** (lecture; theory slides *Strategy*): for each subclass, x = maturity (relative recency in the sector, C.4), y = client's RTA (> 1 differentiating), arrow = RTA with Saipem's families added. The project slide puts appropriability on x; we use maturity because the data measure it, and treat appropriability through Teece (G.5). Saipem raises B63C (0.07 → 0.19) and B63G (0.34 → 0.55) and turns F16L from basic to differentiating (0 → 2.53).
+Client portfolio = Fincantieri with WASS plus the four firms bought in July 2026, in all of PATSTAT: 117 families. **Closeness** = cosine similarity of the CPC-subclass profiles of client and candidate, cos(*a*, *b*) = Σ *a*ᵢ*b*ᵢ / (‖*a*‖ ‖*b*‖) with *a*ᵢ, *b*ᵢ their families in subclass *i* (0.49 for Saipem; 1 = same profile, 0 = no subclass in common); **new to the client** = share of the candidate's families in subclasses where the client has none (39%). **AS-IS → TO-BE** (lecture *Step 6*): for each subclass, x = maturity (relative recency in the sector, C.4), y = client's RTA (> 1 differentiating), arrow = RTA with Saipem's families added. The project slide puts appropriability on x; we use maturity because the data measure it, and treat appropriability through Teece (G.5). Saipem raises B63C (0.07 → 0.19) and B63G (0.34 → 0.55) and turns F16L from basic to differentiating (0 → 2.53).
 
 ![Figure 12. AS-IS → TO-BE: the client's position in each subclass (bubble, y = its RTA) against the maturity of the subclass (x); the arrows show the position with Saipem's families added.](../outputs/figures/step6_as_is_to_be.png)
 
-**Overlap** (lecture slides *Innovation Management – Strategy*): acquirer overlap = share of the candidate's main groups where the client files (29%); target overlap = share of the client's sector groups where the candidate files (7%); both below the candidates' medians (33%, 11%). Reading: low conflict and room for new combinations, but low absorptive capacity (Cohen & Levinthal, 1990): the client must invest to learn, hence engineers from both sides.
+**Overlap** (lecture *Step 6*): acquirer overlap = share of the candidate's main groups where the client files (29%); target overlap = share of the client's sector groups where the candidate files (7%); both below the candidates' medians (33%, 11%). Reading: low conflict and room for new combinations, but low absorptive capacity (Cohen & Levinthal, 1990): the client must invest to learn, hence engineers from both sides.
 
 ## G.4 Form of the deal
 
-Strategic stance: the client's underwater defence (WASS, submarines) is **core**; resident drones for subsea infrastructure are **non-core and specialised** today, becoming strategic with WSense and Next Geosolutions. Lecture rule: *core is owned, specialised is shared, generic is bought*. Appropriability is weak (B), so value goes to the holder of specialised complementary assets (Teece, 1986): the client's shipyards, naval customers and underwater hub. Saipem is larger than the client and its advantage is temporary. Hence an **alliance with co-development** (innovation sharing with joint effort on a product whose specification is still open; lecture slides *Strategy*), a **joint offer to the Italian Navy**, and a joint venture later if the field becomes core.
+Strategic stance: the client's underwater defence (WASS, submarines) is **core**; resident drones for subsea infrastructure are **non-core and specialised** today, becoming strategic with WSense and Next Geosolutions. Lecture rule: *core is owned, specialised is shared, generic is bought*. Appropriability is weak (B), so value goes to the holder of specialised complementary assets (Teece, 1986): the client's shipyards, naval customers and underwater hub. Saipem is larger than the client and its advantage is temporary. Hence an **alliance with co-development** (both firms put engineers on a product whose specification is still open), a **joint offer to the Italian Navy**, and a joint venture later if the field becomes core.
 
 ## G.5 Risks
 
@@ -295,7 +295,7 @@ All four members labelled about 25 of the 100 families of the Step 0 validation 
 
 # J. References
 
-**Data and course material.** European Patent Office, *PATSTAT Global*, on the Technology Intelligence Platform, PROD, Nov–Dec 2026. Politecnico di Torino, Innovation Management 2026/27: Project Work kick-off; course notebooks (tutorials 0–5); lectures *Patent intelligence and landscaping*, *Patent valuation*, *Predicting future value*, *Step 6 · Matching the client's needs* (7 Dec 2026); M. Cantamessa, *Innovation management – Fundamentals* and *Strategy* (slides).
+**Data and course material.** European Patent Office, *PATSTAT Global*, on the Technology Intelligence Platform, PROD, Nov–Dec 2026. Politecnico di Torino, Innovation Management 2026/27: Project Work kick-off; course notebooks (tutorials 0–5); lectures *Patent intelligence and landscaping*, *Patent valuation*, *Predicting future value*, *Step 6 · Matching the client's needs* (7 Dec 2026).
 
 **Literature.**
 Arundel, A. (2001). The relative effectiveness of patents and secrecy for appropriation. *Research Policy*, 30(4), 611–624.
@@ -308,7 +308,6 @@ Patel, P., & Pavitt, K. (1997). The technological competencies of the world's la
 Prahalad, C. K., & Hamel, G. (1990). The core competence of the corporation. *Harvard Business Review*, 68(3), 79–91.
 Teece, D. J. (1986). Profiting from technological innovation. *Research Policy*, 15(6), 285–305.
 Utterback, J. M., & Abernathy, W. J. (1975). A dynamic model of process and product innovation. *Omega*, 3(6), 639–656.
-U.S. Department of Justice & Federal Trade Commission. (2023). *Merger guidelines*.
 WIPO. (2024). *Mapping innovations: Patents and the Sustainable Development Goals*. World Intellectual Property Organization.
 
 The other works cited in the notebooks are in `docs/references.md`; the web sources for 2024–2026 facts (deals, policies, markets) are listed with their links in `docs/step2_pest.md` and `docs/appendix_step6.md` (C).
