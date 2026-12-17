@@ -97,7 +97,7 @@ Each step also writes `stepN_key_results.csv`, the numbers it quotes; the deck a
 | … filed outside China | 34.2% | 43.9% | 2.5 | 76.9% |
 | Ships and marine technology | 17.7% | 25.8% | 1.9 | 65.2% |
 
-\* decided cohorts only. **Reading.** Inventions are usually granted but protected in few countries, mostly China, where filing subsidies raise counts more than quality (Dang & Motohashi, 2015). Outside China, families are international and granted more often. Several of the best-known makers file little (Kongsberg 14 families in the sector, Saab 13, Leonardo 1, the client 1): the field is **partly secrecy-heavy**, as expected for defence and dual-use products (Levin et al., 1987; Cohen, Nelson & Walsh, 2000). Patents show only part of the activity, and appropriability is weak, which matters for the form of the deal (G.5).
+\* decided cohorts only. **Reading.** Inventions are usually granted but protected in few countries, mostly China, where filing subsidies raise counts more than quality (Dang & Motohashi, 2015). Outside China, families are international and granted more often. Several of the best-known makers file little (Kongsberg 14 families in the sector, Saab 13, Leonardo 1, the client 1): the field is **partly secrecy-heavy**, as expected for defence and dual-use products (Cohen, Nelson & Walsh, 2000). Patents show only part of the activity, and appropriability is weak, which matters for the form of the deal (G.5).
 
 **Country coverage.** Only 33% of the families have an applicant country in PATSTAT, and Chinese records are the most incomplete. The deck therefore uses the country shares of Step 2, where each applicant takes its most frequent country across all its records (as in the course) and, failing that, the country of its single national filing office: 84% of the 2020–2022 families then have a Chinese applicant.
 
@@ -120,7 +120,7 @@ Each step also writes `stepN_key_results.csv`, the numbers it quotes; the deck a
 
 ## C.2 Concentration
 
-The six measures of the course on families (a family with two applicants counts for both): CR*k* = share of the *k* largest; HHI = Σ *s*ᵢ² × 10,000 with *s*ᵢ the share of applicant *i*; 1/HH = equivalent number of equal applicants; Gini = 1 − 2 × (area under the Lorenz curve of families per applicant), 0 = all equal, 1 = one applicant holds everything; Lotka = slope *b* of log(number of applicants with *n* families) on log(*n*), the steeper (more negative) the more the field is made of occasional filers. Over time on 3-year windows (described in the course, code ours), read from the first window with ≥ 100 families. HHI thresholds of the US Merger Guidelines (1,000 / 1,800) as a reference only: they are for market shares, not patent shares.
+The six measures of the course on families (a family with two applicants counts for both): CR*k* = share of the *k* largest; HHI = Σ *s*ᵢ² × 10,000 with *s*ᵢ the share of applicant *i*; 1/HH = equivalent number of equal applicants; Gini = 1 − 2 × (area under the Lorenz curve of families per applicant), 0 = all equal, 1 = one applicant holds everything; Lotka = slope *b* of log(number of applicants with *n* families) on log(*n*), the steeper (more negative) the more the field is made of occasional filers. Over time on 3-year windows (described in the course, code ours), read from the first window with ≥ 100 families.
 
 | 1990–2022, 11,250 families | All applicants | Firms only |
 |---|---|---|
@@ -146,7 +146,7 @@ Incumbent = first family in the sector before 2015, entrant from 2015. *Young fi
 
 ![Figure 5. Growth map of the CPC main groups: change of share 2013–2017 → 2018–2022 (y) against size today (x). Above zero: segments gaining share.](../outputs/figures/step2_subfield_growth_map.png)
 
-**Innovation Maturity Matrix** (lecture *Patent intelligence*; WIPO, 2024, Appendix A.4). For each main group, recency R = Σᵢ wᵢ·i / (n·Σᵢ wᵢ) over the 20 complete years 2003–2022 (wᵢ = families of year *i*), divided by R of the whole sector; intensity = families in the window (≥ 50). The sector itself is younger than patenting in general (relative recency 1.26). Youngest groups: neural networks, image analysis, charging, wireless power, underwater communication; mature: manipulators, launch and recovery, salvage, subsea wells. *Mature* means less recent effort, not a technology that is ending: it marks where the field sits in the technology life cycle, from the fluid phase of many competing designs to the specific phase of incremental improvement (Abernathy & Utterback, 1978).
+**Innovation Maturity Matrix** (lecture *Patent intelligence*; WIPO, 2024, Appendix A.4). For each main group, recency R = Σᵢ wᵢ·i / (n·Σᵢ wᵢ) over the 20 complete years 2003–2022 (wᵢ = families of year *i*), divided by R of the whole sector; intensity = families in the window (≥ 50). The sector itself is younger than patenting in general (relative recency 1.26). Youngest groups: neural networks, image analysis, charging, wireless power, underwater communication; mature: manipulators, launch and recovery, salvage, subsea wells. *Mature* means less recent effort, not a technology that is ending: it marks where the field sits in the technology life cycle, from the fluid phase of many competing designs to the specific phase of incremental improvement (Utterback & Abernathy, 1975).
 
 ![Figure 6. Innovation Maturity Matrix: relative recency (x, > 1 younger than the sector) and intensity (y). Right: current hot topics and emerging interest; left: mature fields.](../outputs/figures/step2_maturity_matrix.png)
 
@@ -252,15 +252,15 @@ Prahalad & Hamel's three tests (1990) with the simplest measure for each: access
 
 ## G.3 Fit with the client
 
-Client portfolio = Fincantieri with WASS plus the four firms bought in July 2026, in all of PATSTAT: 117 families. **Closeness** = cosine similarity of the CPC-subclass profiles of client and candidate, cos(*a*, *b*) = Σ *a*ᵢ*b*ᵢ / (‖*a*‖ ‖*b*‖) with *a*ᵢ, *b*ᵢ their families in subclass *i* (0.49 for Saipem; 1 = same profile, 0 = no subclass in common); **new to the client** = share of the candidate's families in subclasses where the client has none (39%). **AS-IS → TO-BE** (lecture; theory slides *Strategy*): for each subclass, x = maturity (relative recency in the sector, C.4), y = client's RTA (> 1 differentiating), arrow = RTA with Saipem's families added. The project slide puts appropriability on x; we use maturity because the data measure it, and treat appropriability through Teece (G.5). Saipem raises B63C (0.07 → 0.19) and B63G (0.34 → 0.55) and turns F16L from basic to differentiating (0 → 2.53).
+Client portfolio = Fincantieri with WASS plus the four firms bought in July 2026, in all of PATSTAT: 117 families. **Closeness** = cosine similarity of the CPC-subclass profiles of client and candidate, cos(*a*, *b*) = Σ *a*ᵢ*b*ᵢ / (‖*a*‖ ‖*b*‖) with *a*ᵢ, *b*ᵢ their families in subclass *i* (0.49 for Saipem; 1 = same profile, 0 = no subclass in common); **new to the client** = share of the candidate's families in subclasses where the client has none (39%). **AS-IS → TO-BE** (lecture *Step 6*): for each subclass, x = maturity (relative recency in the sector, C.4), y = client's RTA (> 1 differentiating), arrow = RTA with Saipem's families added. The project slide puts appropriability on x; we use maturity because the data measure it, and treat appropriability through Teece (G.5). Saipem raises B63C (0.07 → 0.19) and B63G (0.34 → 0.55) and turns F16L from basic to differentiating (0 → 2.53).
 
 ![Figure 12. AS-IS → TO-BE: the client's position in each subclass (bubble, y = its RTA) against the maturity of the subclass (x); the arrows show the position with Saipem's families added.](../outputs/figures/step6_as_is_to_be.png)
 
-**Overlap** (Sears & Hoetker, 2014): acquirer overlap = share of the candidate's main groups where the client files (29%); target overlap = share of the client's sector groups where the candidate files (7%); both below the candidates' medians (33%, 11%). Reading: low conflict and room for new combinations, but low absorptive capacity (Cohen & Levinthal, 1990): the client must invest to learn, hence engineers from both sides.
+**Overlap** (lecture *Step 6*): acquirer overlap = share of the candidate's main groups where the client files (29%); target overlap = share of the client's sector groups where the candidate files (7%); both below the candidates' medians (33%, 11%). Reading: low conflict and room for new combinations, but low absorptive capacity (Cohen & Levinthal, 1990): the client must invest to learn, hence engineers from both sides.
 
 ## G.4 Form of the deal
 
-Strategic stance: the client's underwater defence (WASS, submarines) is **core**; resident drones for subsea infrastructure are **non-core and specialised** today, becoming strategic with WSense and Next Geosolutions. Lecture rule: *core is owned, specialised is shared, generic is bought*. Appropriability is weak (B), so value goes to the holder of specialised complementary assets (Teece, 1986): the client's shipyards, naval customers and underwater hub. Saipem is larger than the client and its advantage is temporary. Hence an **alliance with co-development** (innovation sharing with joint effort on a product whose specification is still open; Bhaskaran & Krishnan, 2009), a **joint offer to the Italian Navy**, and a joint venture later if the field becomes core.
+Strategic stance: the client's underwater defence (WASS, submarines) is **core**; resident drones for subsea infrastructure are **non-core and specialised** today, becoming strategic with WSense and Next Geosolutions. Lecture rule: *core is owned, specialised is shared, generic is bought*. Appropriability is weak (B), so value goes to the holder of specialised complementary assets (Teece, 1986): the client's shipyards, naval customers and underwater hub. Saipem is larger than the client and its advantage is temporary. Hence an **alliance with co-development** (both firms put engineers on a product whose specification is still open), a **joint offer to the Italian Navy**, and a joint venture later if the field becomes core.
 
 ## G.5 Risks
 
@@ -295,23 +295,19 @@ All four members labelled about 25 of the 100 families of the Step 0 validation 
 
 # J. References
 
-**Data and course material.** European Patent Office, *PATSTAT Global*, on the Technology Intelligence Platform, PROD, Nov–Dec 2026. Politecnico di Torino, Innovation Management 2026/27: Project Work kick-off; course notebooks (tutorials 0–5); lectures *Patent intelligence and landscaping*, *Patent valuation*, *Predicting future value*, *Step 6 · Matching the client's needs* (7 Dec 2026); M. Cantamessa, *Innovation management – Fundamentals* and *Strategy* (slides).
+**Data and course material.** European Patent Office, *PATSTAT Global*, on the Technology Intelligence Platform, PROD, Nov–Dec 2026. Politecnico di Torino, Innovation Management 2026/27: Project Work kick-off; course notebooks (tutorials 0–5); lectures *Patent intelligence and landscaping*, *Patent valuation*, *Predicting future value*, *Step 6 · Matching the client's needs* (7 Dec 2026).
 
 **Literature.**
-Abernathy, W. J., & Utterback, J. M. (1978). Patterns of industrial innovation. *Technology Review*, 80(7), 40–47.
 Arundel, A. (2001). The relative effectiveness of patents and secrecy for appropriation. *Research Policy*, 30(4), 611–624.
 Ascione, G. S., & Sterzi, V. (2024). A comparative analysis of embedding models for patent similarity. arXiv:2403.16630.
-Bhaskaran, S. R., & Krishnan, V. (2009). Effort, revenue, and cost sharing mechanisms for collaborative new product development. *Management Science*, 55(7), 1152–1169.
 Cohen, W. M., & Levinthal, D. A. (1990). Absorptive capacity: A new perspective on learning and innovation. *Administrative Science Quarterly*, 35(1), 128–152.
 Cohen, W. M., Nelson, R. R., & Walsh, J. P. (2000). *Protecting their intellectual assets: Appropriability conditions and why U.S. manufacturing firms patent (or not)* (NBER Working Paper 7552).
 Cormack, G. V., Clarke, C. L. A., & Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. *Proceedings of SIGIR 2009*, 758–759.
 Dang, J., & Motohashi, K. (2015). Patent statistics: A good indicator for innovation in China? *China Economic Review*, 35, 137–155.
-Levin, R. C., Klevorick, A. K., Nelson, R. R., & Winter, S. G. (1987). Appropriating the returns from industrial research and development. *Brookings Papers on Economic Activity*, 1987(3), 783–831.
 Patel, P., & Pavitt, K. (1997). The technological competencies of the world's largest firms. *Research Policy*, 26(2), 141–156.
 Prahalad, C. K., & Hamel, G. (1990). The core competence of the corporation. *Harvard Business Review*, 68(3), 79–91.
-Sears, J., & Hoetker, G. (2014). Technological overlap, technological capabilities, and resource recombination in technological acquisitions. *Strategic Management Journal*, 35(1), 48–67.
 Teece, D. J. (1986). Profiting from technological innovation. *Research Policy*, 15(6), 285–305.
-U.S. Department of Justice & Federal Trade Commission. (2023). *Merger guidelines*.
+Utterback, J. M., & Abernathy, W. J. (1975). A dynamic model of process and product innovation. *Omega*, 3(6), 639–656.
 WIPO. (2024). *Mapping innovations: Patents and the Sustainable Development Goals*. World Intellectual Property Organization.
 
 The other works cited in the notebooks are in `docs/references.md`; the web sources for 2024–2026 facts (deals, policies, markets) are listed with their links in `docs/step2_pest.md` and `docs/appendix_step6.md` (C).
