@@ -142,4 +142,4 @@ python -m pytest tests/
 
 Chiaverina Gabriele (s360701) · Golkar Khouzani Negin (s359010) · Lanzoni Raiteri Maurizio (s353995) · Ulas Zeynep Sude (s364189)
 
-The contribution of each member and the statement on the use of generative AI are in Section I of the [technical appendix](docs/technical_appendix.md).
+The statement on the use of generative AI is in Section I of the [technical appendix](docs/technical_appendix.md).

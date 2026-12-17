@@ -278,20 +278,9 @@ Also: a young, thin base (6 newest families); the merger may absorb Saipem's man
 - **Step 6.** VRIO thresholds, links of CPC groups to products and the strategic stance are team judgements; deal status changes fast (sources as of December 2026); all measures are inside the sector except the client's portfolio.
 - **Truncation.** All measures stop at 2022.
 
-# I. Statements
+# I. Use of generative AI
 
-**Contribution statement.**
-
-| Member | Contribution |
-|---|---|
-| Chiaverina Gabriele (s360701) | [to be completed by the team] |
-| Golkar Khouzani Negin (s359010) | [to be completed by the team] |
-| Lanzoni Raiteri Maurizio (s353995) | [to be completed by the team] |
-| Ulas Zeynep Sude (s364189) | [to be completed by the team] |
-
-All four members labelled about 25 of the 100 families of the Step 0 validation sample.
-
-**Use of generative AI.** A generative-AI assistant (Claude, Anthropic) was used to draft code adapted from the course notebooks, to propose first labels for the hand-labelled samples, to collect web sources for the PEST analysis and the deal status, to draft this appendix, the deck and the pitch, and to review the repository for consistency. The team chose the sector definition, the weights, the thresholds, the pick and the form of the deal, reviewed every label (5 of 100 changed in Step 0), checked every source, and every number comes from the code run on TIP.
+A generative-AI assistant (Claude, Anthropic) was used to draft code adapted from the course notebooks, to propose first labels for the hand-labelled samples, to collect web sources for the PEST analysis and the deal status, to draft this appendix, the deck and the pitch, and to review the repository for consistency. The team chose the sector definition, the weights, the thresholds, the pick and the form of the deal, reviewed every label (5 of 100 changed in Step 0), checked every source, and every number comes from the code run on TIP.
 
 # J. References
 
