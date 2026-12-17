@@ -1,12 +1,8 @@
 """
-Team 39 · Underwater drones · Step 2 · extraction: the applicants, the CPC codes and the first patent ever
-of the applicants of the sector families.
+Step 2, extraction: the applicants, the CPC codes and the first patent ever of the applicants of the sector families.
 
-The course notebook builds the sector families inside the query (a subquery `families` with CPC codes or keywords) and
-then joins them to the persons and to the CPC codes. We already have the families from Step 0, so every query here
-takes a **list of family ids** and is run in chunks of 5,000 ids with `src.extract.df_in_chunks` (the loop of the course,
-cell "first patent ever"). The year of each family (earliest priority year) is added in pandas from Step 0.
-
+We already have the families from Step 0, so every query here takes a list of family ids and is run in chunks of 5,000 ids with `src.extract.df_in_chunks`. 
+The year of each family (earliest priority year) is added in pandas from Step 0.
 """
 from sqlalchemy import func, or_
 
@@ -74,7 +70,7 @@ def first_patent_query(db, psn_ids, year_max):
 def applicant_families_query(db, like_patterns, year_min, year_max, ipr="PI"):
     """the families, in all of PATSTAT, of the applicants whose standardised name matches one of the SQL LIKE
     patterns: patents of invention (ipr_type `ipr`, from config/step0.yaml) with earliest priority year in [year_min, year_max], as in Step 0.
-    Used for the client and its targets (5.2b): are they absent from the sector or from patenting?"""
+    Used for the client and its targets: are they absent from the sector or from patenting?"""
     return (
         db.query(
             TLS206_PERSON.psn_name,

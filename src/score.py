@@ -1,27 +1,22 @@
 """
-Team 39 · Underwater drones · Step 3 · present score: the indicators of the course notebook as functions.
-
-Notebook 40 computes the indicators inline, on global variables (`families`, `fam_firm`, `TOP`, `fcit`...). Here the
-same code takes them as arguments, so that the notebook stays short and the indicators can be tested. The formulas
-are the course's unless a comment says otherwise.
+Step 3, present score: the indicators of the course notebook as functions.
 
 Data used by the functions
     families   one row per family of the window: docdb_family_id, priority_year, first_publn_year, cpc4, cohort
-    fam_firm   one row per (family, firm) of the window, companies only (the course: full counting)
-    top        the list of scored firms (the course TOP)
+    fam_firm   one row per (family, firm) of the window, companies only
+    top        the list of scored firms
 
 """
 import numpy as np
 import pandas as pd
 
-# colours of the course charts
+# colours 
 NAVY, ORANGE, BLUE, GREY, MID, LIGHT = "#002B49", "#EF7B00", "#4F7CA3", "#4A5A6A", "#8A9AAB", "#D9E1E8"
 LINES = [NAVY, ORANGE, BLUE, "#7A9A3A", "#A23B72", MID]
 
 
-# =====================================================================================================
+
 # 0. Families: subclass and cohort
-# =====================================================================================================
 def family_subclass(family_cpc):
     """the field of a family = the most frequent CPC subclass among its codes. The course
     reads the EP applications of one CPC group; we read all the codes of the family (Step 2, family_cpc), without the
@@ -32,8 +27,8 @@ def family_subclass(family_cpc):
 
 
 def cohort_keys(families, min_cohort):
-    """kick-off, Step 3: normalise within the "same CPC subclass x priority-year cohort". The course uses the
-    priority year only, because its sample is one CPC group; our sector spans several subclasses (B63C, B63G, G05D,
+    """
+    Our sector spans several subclasses (B63C, B63G, G05D,
     G01S...). A cohort with fewer than min_cohort families, or a family without CPC, falls back to the year alone."""
     key = families["cpc4"].fillna("no CPC") + " " + families["priority_year"].astype(str)
     size = key.map(key.value_counts())
@@ -41,9 +36,8 @@ def cohort_keys(families, min_cohort):
     return key.where((size >= min_cohort) & families["cpc4"].notna(), year_only)
 
 
-# =====================================================================================================
+
 # 1. Per-firm aggregation and charts
-# =====================================================================================================
 def per_firm(fam_firm, families, column, top, how="mean"):
     """aggregate a column of `families` over the
     families of each scored firm."""
@@ -70,9 +64,8 @@ def firm_bars(values, top, short, title, xlabel, fmt="{:.2f}", ref=None, ref_lab
     return fig
 
 
-# =====================================================================================================
+
 # 2. Volume
-# =====================================================================================================
 def yearly_shares(fam_firm_all, families_all, top):
     """share of the sector's families of each firm, year by year."""
     yearly = (fam_firm_all.merge(families_all[["docdb_family_id", "priority_year"]], on="docdb_family_id")
@@ -88,9 +81,8 @@ def change_of_share(share, window, mid_year):
     return ((in_window.loc[mid_year + 1:].mean() - in_window.loc[:mid_year].mean()) * 100).rename("volume_change")
 
 
-# =====================================================================================================
+
 # 3. Influence
-# =====================================================================================================
 def forward_citations(fcit, families, w, last_year):
     """citations received within w years of
     the first publication; missing if the window is not complete in the PATSTAT edition."""
@@ -115,9 +107,8 @@ def blocking_families(families, xi_counts, cohort, top_share):
     return xi, ((xi >= threshold) & (xi > 0)).astype(int)
 
 
-# =====================================================================================================
+
 # 4. Success and globalization
-# =====================================================================================================
 def national_applications(members):
     """national applications = no PCT requests (WO), no translations of EP patents (kind T)."""
     return members[(members.appln_auth != "WO") & (members.appln_kind != "T")]
@@ -138,9 +129,8 @@ def quadrilateral(national, quad):
     return national.groupby("docdb_family_id").appln_auth.apply(lambda offices: set(quad).issubset(set(offices)))
 
 
-# =====================================================================================================
+
 # 5. From indicators to one ranking
-# =====================================================================================================
 def combine(table, weights, method, rrf_c):
     """One score per firm, higher = better. 'mean': 100 = average firm. 'rrf': 100 = first on every indicator."""
     w = pd.Series(weights, dtype=float)

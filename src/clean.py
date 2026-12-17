@@ -1,8 +1,5 @@
 """
-Team 39 · Underwater drones · Step 0 · cleaning (the "02_clean.py" of the kick-off structure:
-"families, applicants, dates").
-
-Kick-off, Step 0 "Clean":
+Step 0 "Clean"  ("families, applicants, dates"):
     - unit of analysis: the DOCDB family, so each invention is counted once;
     - time: earliest priority year;
     - truncation: the last ~3 years are incomplete because of the 18-month publication lag: flag them,
@@ -10,8 +7,7 @@ Kick-off, Step 0 "Clean":
     - applicants: harmonised in Step 2, where they are downloaded and used.
 
 The rules are those of notebook 02 (`family_scope`), applied here in pandas to the applications found
-by the query; notebook 02 applies them in the database to the complete families.
-
+by the query;
 """
 import numpy as np
 import pandas as pd
@@ -21,9 +17,8 @@ FLAG_COLUMNS = [f"by_{name}" for name in BLOCK_NAMES]
 SOURCES = ["classes and keywords", "classes only", "keywords only"]
 
 
-# =====================================================================================================
+
 # Which block found each patent
-# =====================================================================================================
 def source_label(df):
     """how a patent (or a family) was found: by the classes, by the keywords, or by both.
     `df` has the boolean columns by_keywords, by_context_keywords, by_ipc, by_cpc."""
@@ -43,11 +38,10 @@ def add_block_flags(applications, block_ids):
     return out
 
 
-# =====================================================================================================
+
 # From applications to families
-# =====================================================================================================
 def families_from_applications(applications, cfg):
-    """the same rules, applied in pandas to the applications of the query.
+    """Applied in pandas to the applications of the query.
         - ipr_type == IPR_TYPE                         (family_scope: .filter(ipr_type == IPR_TYPE))
         - one row per DOCDB family                     (family_scope: .group_by(docdb_family_id))
         - year = min of FAMILY_TIME_COLUMN             (earliest priority year)
@@ -70,9 +64,8 @@ def families_from_applications(applications, cfg):
     return families[families["year"].between(year_min, year_max)].reset_index(drop=True)
 
 
-# =====================================================================================================
+
 # Truncation
-# =====================================================================================================
 def last_complete_year(cfg):
     """LAST_COMPLETE_YEAR = YEAR_MAX - TRUNCATED_YEARS[FAMILY_TIME_COLUMN]."""
     return cfg["years"][1] - cfg["truncated_years"][cfg["family_time_column"]]

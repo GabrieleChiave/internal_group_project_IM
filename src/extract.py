@@ -1,21 +1,14 @@
 """
-Team 39 · Underwater drones · Step 0 · extraction (the "01_extract.py" of the kick-off structure:
-"SQL queries run on TIP").
+Step 0, extraction.
 
 The search strategy follows the AI example of the course (AI = Keywords ∪ IPC ∪ CPC):
 
     UD = (keywords ∪ keywords in context ∪ IPC ∪ CPC) \\ exclusions
 
-All the sector-specific choices are read from config/step0.yaml (kick-off: "Config, not hard-coding").
-
+All the sector-specific choices are read from config/step0.yaml.
 
 One change applies to every query builder taken from the course: in the notebooks `db` and the lists of
 terms/codes are global variables; in a module they are passed as parameters.
-
-Usage on TIP (from a notebook in notebooks/):
-    from src.extract import load_config, sector_query
-    cfg = load_config()
-    q = sector_query(db, cfg, TLS201_APPLN.appln_id)
 """
 from pathlib import Path
 
@@ -32,9 +25,8 @@ from epo.tipdata.patstat.database.models import (
 )
 
 
-# =====================================================================================================
+
 # Configuration
-# =====================================================================================================
 def project_root():
     """the repository folder: the parent of notebooks/ when run from a notebook, else the current folder."""
     here = Path.cwd()
@@ -42,8 +34,7 @@ def project_root():
 
 
 def load_config(path=None):
-    """the constants of the course, read from
-    config/step0.yaml. Lists become tuples, as in the course (AI_KEYWORDS, AI_CPC_CODES are tuples)."""
+    """read from config/step0.yaml. Lists become tuples (AI_KEYWORDS, AI_CPC_CODES are tuples)."""
     path = Path(path) if path else project_root() / "config" / "step0.yaml"
     with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
@@ -53,9 +44,8 @@ def load_config(path=None):
     return cfg
 
 
-# =====================================================================================================
+
 # Conditions
-# =====================================================================================================
 def keyword_condition(terms):
     """OR-condition: any term appears in the title or in the abstract (case-insensitive)."""
     title = func.lower(TLS202_APPLN_TITLE.appln_title)
@@ -90,9 +80,8 @@ def context_keyword_condition(rules):
     ))
 
 
-# =====================================================================================================
+
 # The four blocks of the query
-# =====================================================================================================
 APPLN_COLUMNS = (
     TLS201_APPLN.appln_id,
     TLS201_APPLN.appln_auth,
@@ -154,8 +143,7 @@ def appln_id_column():
 
 
 def blocks(db, cfg):
-    """one query per block, appln_id only (the course downloads the details of
-    each block; we need only the ids, to measure what each block contributes and which block found each patent)."""
+    """one query per block, appln_id only."""
     appln_id = appln_id_column()
     return {
         "keywords":         query_by_keywords(db, cfg["keywords"], appln_id),
@@ -170,9 +158,8 @@ def excluded_query(db, cfg):
     return query_by_cpc(db, cfg["exclude_cpc_codes"], appln_id_column())
 
 
-# =====================================================================================================
+
 # The sector: union of the blocks, minus the exclusions
-# =====================================================================================================
 SECTOR_COLUMNS = (
     *APPLN_COLUMNS,
     TLS201_APPLN.docdb_family_id,            # columns needed for families and dates
@@ -204,14 +191,11 @@ def sector_query(db, cfg, *columns):
 
 
 def sector_family_ids(db, cfg):
-    """same output as the course function, a query of the
-    docdb_family_id of the sector, to be passed to the Step 1 and Step 2 notebooks (`_restrict`)."""
+    """ a query of the docdb_family_id of the sector, to be passed to the Step 1 and Step 2 notebooks (`_restrict`)."""
     return sector_query(db, cfg, TLS201_APPLN.docdb_family_id.label("docdb_family_id"))
 
 
-# =====================================================================================================
 # Helpers to download details of a list of applications
-# =====================================================================================================
 def df_in_chunks(patstat, make_query, ids, chunk=5000):
     """the loop over chunks of 5000 ids,
     written as a reusable function. Runs make_query(list_of_ids) on each chunk and stacks the results."""

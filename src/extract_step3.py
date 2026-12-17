@@ -1,10 +1,8 @@
 """
-Team 39 · Underwater drones · Step 3 · extraction for the present score: the applications of the families (offices,
-kind, grant, publication year), the citations between families, and the citations between publications with their
-origin and category.
+Step 3, extraction for the present score: the applications of the families (offices, kind, grant, publication year), 
+the citations between families, and the citations between publications with their origin and category.
 
-Notebook 40 runs each query on the families of one CPC group (`FAMILIES`). We have the families of Step 0, so each
-query takes a **list of ids** and is run in chunks with `src.extract.df_in_chunks` (as in Step 2).
+We have the families of Step 0, so each query takes a list of ids and is run in chunks with `src.extract.df_in_chunks` (as in Step 2).
 
 """
 from sqlalchemy import func
@@ -20,7 +18,7 @@ from epo.tipdata.patstat.database.models import (
 
 def family_members_query(db, family_ids):
     """all the applications of the families, with office, kind and grant.
-    also earliest_publn_year (the course reads it on the EP applications only: we need it for all offices)."""
+    also earliest_publn_year."""
     return (
         db.query(TLS201_APPLN.appln_id, TLS201_APPLN.docdb_family_id, TLS201_APPLN.appln_auth,
                  TLS201_APPLN.appln_kind, TLS201_APPLN.granted, TLS201_APPLN.earliest_publn_year)

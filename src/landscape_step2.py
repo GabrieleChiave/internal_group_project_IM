@@ -1,13 +1,8 @@
 """
-Team 39 · Underwater drones · Step 2 · competitive landscape (src/landscape_step2.py): applicant names,
+Step 2, competitive landscape (src/landscape_step2.py): applicant names,
 concentration, incumbents and entrants, subfields, shortlist for Step 3; the names are also used by Steps 3-4.
-The "03_landscape.py" of the kick-off structure covers Steps 1-2: Step 1 is in src/landscape_step1.py.
 
-Most functions are those of the course notebook, moved here so that the notebook stays short and the code is tested once.
-
-
-One change applies to all the course functions that used global constants (NAME_METHOD, SPLIT_YEAR...): in a module
-they are parameters, read by the notebook from config/step2.yaml.
+Most functions are those of the course notebook.
 """
 import re
 from math import comb
@@ -17,9 +12,8 @@ import pandas as pd
 from scipy import stats
 
 
-# =====================================================================================================
+
 # 1. Applicant names
-# =====================================================================================================
 LEGAL_FORMS = {
     "INC", "INCORPORATED", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "LIMITED", "LLC", "LP", "PLC",
     "GMBH", "AG", "KG", "MBH", "SE", "SA", "SAS", "SPA", "SRL", "BV", "NV", "AB", "AS", "ASA", "OY", "OYJ",
@@ -61,7 +55,7 @@ def applicant_type(psn_sector):
 
 def consolidated_names(psn_names, method, table=None):
     """
-    Dictionary {PATSTAT name: consolidated name}. table: {PATSTAT name: applicant} made by `harmonise` (3.2) and
+    Dictionary {PATSTAT name: consolidated name}. table: {PATSTAT name: applicant} made by `harmonise` and
     saved by notebook 02 in outputs/tables/step2_applicant_names.csv; a name missing from it keeps its cleaned name."""
     names = sorted(set(psn_names))
     if method == "dictionary":
@@ -78,10 +72,9 @@ def consolidated_names(psn_names, method, table=None):
 
 
 # -----------------------------------------------------------------------------------------------------
-# 1b. Harmonisation without hand-written spelling rules (3.1-3.3)
-# the course asks for a method that puts the names of one organisation together and keeps different organisations
-# apart, measured on a gold standard. Ours has three parts, in this order:
-#   1. ownership: a name that contains the name of a firm owned by another one (WASS -> Fincantieri) goes to the owner.
+# 1b. Harmonisation 
+# Has three parts, in this order:
+#   1. ownership: a name that contains the Hame of a firm owned by another one (WASS -> Fincantieri) goes to the owner.
 #      Who owns whom cannot be read from the names: these are facts, each with its source (config/step2_owners.csv);
 #   2. brand key: the first word of the cleaned name, plus the next words while the word is GENERIC. A word is generic
 #      if (a) it starts many names in all of PATSTAT (SHANGHAI, CHINA, UNIVERSITY), or (b) it appears inside many names
@@ -93,7 +86,7 @@ def consolidated_names(psn_names, method, table=None):
 #      OF HARBIN ENGINEERING UNIVERSITY) joins it, unless the next word is OF / AND / FOR (TIANJIN UNIVERSITY OF
 #      TECHNOLOGY is not TIANJIN UNIVERSITY).
 # Persons (psn_sector INDIVIDUAL) keep their cleaned name. The two thresholds of (a) and (b) are chosen on two
-# hand-made references (3.1).
+# hand-made references.
 # -----------------------------------------------------------------------------------------------------
 # (d) words of the language: function words, and "university" / "institute" in other languages and the points of the
 # compass, which start the names of many different organisations (UNIVERSIDAD DE HUELVA, SOUTHWEST UNIVERSITY)
@@ -208,7 +201,7 @@ def contained_name(clean, others):
 
 
 def harmonise(psn_names, generic, owners=(), max_words=10, contain=True, weights=None, individuals=()):
-    """one applicant for every PATSTAT name (parts 1-3 above). weights: {PATSTAT name: families}, used only to
+    """one applicant for every PATSTAT name. weights: {PATSTAT name: families}, used only to
     name each group: the cleaned name with most families (then the shortest, then alphabetical). individuals: the
     PATSTAT names of persons (psn_sector INDIVIDUAL): they keep their cleaned name, because a surname is not a brand
     (WANG WEI and WANG LEI are two people).
@@ -432,10 +425,8 @@ def precision_recall_f1(gold_groups, predicted_groups):
     return {"groups found": df["pred"].nunique(), "precision": precision, "recall": recall, "F1": f1}
 
 
-# =====================================================================================================
+
 # 2. Concentration
-#    In the course "firms" and "patents"; here applicants and families.
-# =====================================================================================================
 def concentration_ratio(patents_per_firm, k):
     "Share (%) of all patents held by the k largest firms."
     largest_first = np.sort(patents_per_firm)[::-1]
@@ -498,8 +489,7 @@ def six_measures(patents_per_firm):
 
 
 def concentration_over_time(links, year_min, last_complete_year, window):
-    """the course describes "HH, its numbers-equivalent (1/HH) and CR4 on windows
-    of WINDOW consecutive years" but has no code for it. Windows start at year_min and end at last_complete_year."""
+    """Windows start at year_min and end at last_complete_year."""
     rows = []
     starts = range(last_complete_year - window + 1, year_min - 1, -window)          # aligned on the last complete year
     for start in sorted(starts):
@@ -516,8 +506,7 @@ def concentration_over_time(links, year_min, last_complete_year, window):
 
 
 def concentration_trend(over_time, min_families):
-    """compare the last window with the first window that has at least min_families families
-    (the course rule: rising HH and CR4 = consolidation; falling HH = de-concentration)."""
+    """compare the last window with the first window that has at least min_families families."""
     valid = over_time[over_time["families"] >= min_families]
     if len(valid) < 2:                                   # too few large windows: compare all of them
         valid = over_time
@@ -531,9 +520,8 @@ def concentration_trend(over_time, min_families):
     return valid.index[0], first, last, trend
 
 
-# =====================================================================================================
+
 # 3. Incumbents and entrants
-# =====================================================================================================
 def top_applicants_table(links, first_ever, split_year, young_firm_year=None):
     """a firm whose first patent ever is from young_firm_year on is typed "young firm (start-up proxy)"."""
     by_applicant = links.groupby("applicant")
@@ -609,10 +597,7 @@ def watch_list_table(links, top_applicants, watch_list, split_year):
 
 def screen_players(top_applicants, links, family_offices, split_year, types, min_families, min_since_split,
                    restricted_countries=(), client=None, already_acquired=None):
-    """kick-off, Step 2: "screen the players worth scoring". Keeps the applicants of the given types with enough
-    families, still active after split_year, and adds two first signals for Step 3: the share of recent families
-    (momentum) and the share of families filed at two or more offices (international reach). Applicants of the
-    restricted countries are kept and marked "deal feasible for the client: no". The client (regex on the name) is
+    """ Applicants of the restricted countries are kept and marked "deal feasible for the client: no". The client (regex on the name) is
     left out; the companies it has already acquired (regex) are kept and marked "already acquired by the client"."""
     since = f"families since {split_year}"
     names = top_applicants.index.to_series()
@@ -631,9 +616,7 @@ def screen_players(top_applicants, links, family_offices, split_year, types, min
     return keep
 
 
-# =====================================================================================================
 # 4. Subfields
-# =====================================================================================================
 def subfield(cpc):
     "CPC group with the first two digits after the slash: H01M8/1004 -> H01M8/10."
     main_group, subgroup = cpc.split("/")
@@ -653,8 +636,8 @@ def is_tagging_or_indexing(cpc):
 
 
 def subfield_growth(family_cpc, family_year, past, recent, level="main group", prefixes=None, min_recent=0):
-    """families of each subfield in two periods and their growth, as in the course.
-    Changes: the level is a parameter ("subfield" = course rule, "main group", "full" = whole symbol); `prefixes`
+    """families of each subfield in two periods and their growth.
+    The level is a parameter ("subfield" = course rule, "main group", "full" = whole symbol); `prefixes`
     restricts the codes (the course keeps the sector's CPC prefixes); the share of the families of the period
     and its change (pp). The denominator is the universe of families in `family_year` (a Series family -> year)."""
     df = family_cpc[["unit_id", "cpc"]].copy()
@@ -679,9 +662,8 @@ def subfield_growth(family_cpc, family_year, past, recent, level="main group", p
     return out.sort_values(out.columns[1], ascending=False)
 
 
-# =====================================================================================================
-# 4. Trajectories: the Innovation Maturity Matrix                     [lecture "Patent intelligence", WIPO 2024]
-# =====================================================================================================
+
+# 4. Trajectories: the Innovation Maturity Matrix
 MATURITY_QUADRANTS = {(True, True): "current hot topic", (False, True): "emerging interest",
                       (True, False): "mature", (False, False): "modest development"}
 

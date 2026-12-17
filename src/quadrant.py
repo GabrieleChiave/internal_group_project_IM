@@ -1,11 +1,4 @@
-"""Step 5 · Magic Quadrant: where each firm falls, what the course suggests for it, and the drawing.
-
-`draw_quadrant` of the course notebook: medians as cuts, the four names in the corners,
-"acquisition target?" for a Visionary that is not a large group, "partner?" for a Challenger or a large Visionary.
-Our changes, each explained where it is made: firms below the gate of Step 3 drawn in a band under the plot
-(no band when `mq` holds only scored firms, as in the course);
-deal feasibility (Step 2) and few newest families (Step 4) marked; bubble size = families (kick-off, Step 5);
-the x-axis cut at `x_cap` for a far outlier.
+"""Step 5, Magic Quadrant: where each firm falls, what the course suggests for it, and the drawing.
 """
 import numpy as np
 import pandas as pd

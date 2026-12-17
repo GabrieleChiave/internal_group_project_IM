@@ -1,15 +1,12 @@
 """
-Team 39 · Underwater drones · Step 4 · future score: the ingredients, the target and the checks of the course notebook as
-functions.
+Step 4, future score: the ingredients, the target and the checks of the course notebook as functions.
 
 Notebook 50 computes everything inline on global variables (`feat`, `cpc`, `members`...). Here the same code takes
-them as arguments, so that the notebook stays short and every step can be tested. The formulas are the course's
-unless a comment says otherwise.
+them as arguments.
 
 Data used by the functions
     feat      one row per family (index docdb_family_id): priority_year and the ingredients
     tech      one row per (family, CPC code) without indexing and tagging codes: docdb_family_id, group, subclass, section
-
 """
 from itertools import combinations
 
@@ -17,9 +14,8 @@ import numpy as np
 import pandas as pd
 
 
-# =====================================================================================================
+
 # 1. Ingredients
-# =====================================================================================================
 def technology_codes(family_cpc):
     """main group, subclass and section of each CPC code of the families, without
     the indexing codes (main group numbered 2000 and above) and without the Y tagging codes, which
@@ -87,9 +83,8 @@ def recombination(tech, priority_year):
             pd.Series(idx.isin(new[new.far].docdb_family_id).astype(int), index=idx))
 
 
-# =====================================================================================================
+
 # 2. Target
-# =====================================================================================================
 def target(fcit, priority_year, h, last_year, top_share):
     """fwd_t1 = distinct citing families within h years of the priority year (missing if
     the window is not in the data); y = 1 if strictly above the (1 - top_share) quantile of its priority year and > 0."""
@@ -102,9 +97,8 @@ def target(fcit, priority_year, h, last_year, top_share):
     return fwd_t1, y, threshold
 
 
-# =====================================================================================================
+
 # 3. Rule-based score and its checks
-# =====================================================================================================
 def ratio_to_mean(table, weights):
     """each indicator / its mean, weighted mean, 100 = average row."""
     w = pd.Series(weights, dtype=float)
@@ -114,7 +108,7 @@ def ratio_to_mean(table, weights):
 
 
 def family_rule_score(feat, weights, reference):
-    """the recipe of the course applied family by family (the course applies it to firms only): each ingredient
+    """the recipe of the course applied family by family: each ingredient
     divided by its mean over the `reference` families (the families of the same period), weighted mean; originality
     missing (< 2 cited patents) counts as 0, as in the models of the course. Used to test the recipe against the target."""
     w = pd.Series(weights, dtype=float)
@@ -144,9 +138,8 @@ def precision_at_k(y, score, ks=(50, 100, 200)):
     return pd.Series({f"precision@{k}": y.loc[order[:k]].mean() for k in ks})
 
 
-# =====================================================================================================
+
 # 4. From families to firms
-# =====================================================================================================
 def firm_aggregates(score, fam_firm, top, top_decile_of):
     """aggregations of a family score over the families of each firm: count, mean, sum,
     share in the top decile of `top_decile_of`, max, mean of the top three. Firms without families get 0."""

@@ -1,27 +1,10 @@
 """
-Team 39 · Underwater drones · Step 1 · general description of the sector (src/landscape_step1.py).
-The "03_landscape.py" of the kick-off structure covers Steps 1-2: Step 1 is here, Step 2 in src/landscape_step2.py.
+Step 1, general description of the sector (src/landscape_step1.py).
 
-Kick-off, Presentation Deck Step 1 "General description of the sector":
-    - Volume: families per priority year, growth rate over the window
-    - Technology mix: share of families by CPC subclass, and its change over time
-    - Geography: filing offices and applicant countries
-    - Appropriability: compare the sector with other evidence on patents vs secrecy
-
-The code is that of course notebook tutorial_0/02_step1_general_description (sections "Scopes", "Counting functions",
-"Analysis helpers"). In the course notebook `db`, `patstat` and the constants (YEAR_MIN, IPR_TYPE, ...) are
+In the course notebook `db`, `patstat` and the constants (YEAR_MIN, IPR_TYPE, ...) are
 global variables; in a module they become the attributes of one object, `Landscape`, built from
 config/step0.yaml (sector, years, truncation) and config/step1.yaml (Step 1 settings). The SQL and the counting rules are unchanged unless stated.
 
-
-Usage on TIP (from a notebook in notebooks/):
-    from src.extract import load_config
-    from src.landscape_step1 import Landscape
-    cfg = load_config()                                   # config/step0.yaml
-    s1 = yaml.safe_load(open(ROOT / "config" / "step1.yaml", encoding="utf-8"))   # config/step1.yaml
-    ls = Landscape(patstat, db, cfg, s1)
-    sector_ids = ls.sector_ids()                 # Step 0 definition (src.extract.sector_family_ids)
-    scopes = ls.build_scopes(sector_ids)
 """
 from dataclasses import dataclass
 
@@ -58,8 +41,7 @@ class Scope:
 class Landscape:
     """the globals of the course notebook (patstat, db, YEAR_MIN, YEAR_MAX,
     FAMILY_TIME_COLUMN, APPLN_TIME_COLUMN, TRUNCATED_YEARS, IPR_TYPE, IP5_OFFICES, TOP_N, LAST_COMPLETE_YEAR)
-    become attributes, read from config/step0.yaml (`cfg`) and config/step1.yaml (`s1`)
-    (kick-off: "Config, not hard-coding")."""
+    become attributes, read from config/step0.yaml (`cfg`) and config/step1.yaml (`s1`)."""
 
     def __init__(self, patstat, db, cfg, s1):
         self.patstat, self.db, self.cfg, self.s1 = patstat, db, cfg, s1
@@ -74,9 +56,8 @@ class Landscape:
         self.LAST_COMPLETE_YEAR = self.YEAR_MAX - max(self.TRUNCATED_YEARS[self.FAMILY_TIME_COLUMN],
                                                       self.TRUNCATED_YEARS[self.APPLN_TIME_COLUMN])
 
-    # =================================================================================================
+   
     # 2.1 Selecting the sector
-    # =================================================================================================
     def sector_ids(self):
         """the families of the sector are those of
         `src.extract.sector_family_ids` (keywords ∪ keywords in context ∪ IPC ∪ CPC, minus exclusions).
@@ -99,9 +80,7 @@ class Landscape:
             .distinct()
         )
 
-    # =================================================================================================
     # 6.1 Scopes
-    # =================================================================================================
     def _restrict(self, q, family_ids):
         """keep only the families in family_ids (None = all patents).
         family_ids can also be a list of ids (see sector_ids)."""
@@ -147,9 +126,8 @@ class Landscape:
         return [Scope(name, "family", self.family_scope(ids)) for name, ids in named.items()] + \
                [Scope(name, "application", self.application_scope(ids)) for name, ids in named.items()]
 
-    # =================================================================================================
+    
     # 6.2 Counting functions
-    # =================================================================================================
     def _join_applications(self, q, scope):
         """Join the query to the applications of the scope (by family or by application), keeping the IPR type."""
         key = TLS201_APPLN.docdb_family_id if scope.level == "family" else TLS201_APPLN.appln_id
@@ -202,8 +180,7 @@ class Landscape:
         return self._tag(self.patstat.df(q), scope).assign(role=role)
 
     def units_with_country(self, scope, role="applicant"):
-        """number of units with at least one person of known country (course: "unknown countries are
-        excluded from country counts (their number is reported)"): the coverage of the country tables."""
+        """number of units with at least one person of known country: the coverage of the country tables."""
         sq = scope.sq
         seq_nr = TLS207_PERS_APPLN.applt_seq_nr if role == "applicant" else TLS207_PERS_APPLN.invt_seq_nr
         ctry = func.trim(TLS206_PERSON.person_ctry_code)
@@ -274,7 +251,7 @@ class Landscape:
     def scope_profile(self, scope):
         """units, units via PCT, granted units and mean family size (complete years
         only). added: units in a family filed at more than one application (family_size > 1), the
-        simplest signal that protection is sought beyond one market (appropriability comparison, Section 7)."""
+        simplest signal that protection is sought beyond one market."""
         sq = scope.sq
         q = self.db.query(
             func.count().label("n"),
@@ -286,8 +263,7 @@ class Landscape:
         return self._tag(self.patstat.df(q), scope)
 
     def granted_by_cohort(self, scope, last_decided_year=None):
-        """same profile on cohorts old enough to have been decided (kick-off Step 3 "Success": filings
-        old enough to have been decided). Default: up to LAST_COMPLETE_YEAR - 3 (examination takes ~3-5 years)."""
+        """same profile on cohorts old enough to have been decided. Default: up to LAST_COMPLETE_YEAR - 3 (examination takes 3-5 years)."""
         sq = scope.sq
         last = last_decided_year or self.LAST_COMPLETE_YEAR - 3
         q = self.db.query(
@@ -296,9 +272,8 @@ class Landscape:
         ).filter(sq.c.year <= last)
         return self._tag(self.patstat.df(q), scope).assign(last_decided_year=last)
 
-    # =================================================================================================
+    
     # 6.3 Analysis helpers (pandas)
-    # =================================================================================================
     def shade_truncated(self, ax):
         """Shade the incomplete (truncated) years on a time axis."""
         ax.axvspan(self.LAST_COMPLETE_YEAR + 0.5, self.YEAR_MAX + 0.5, color="grey", alpha=0.15, lw=0,

@@ -1,10 +1,8 @@
 """
-Team 39 · Underwater drones · Step 4 · extraction for the future score: the data that exist when a family is
+Step 4, extraction for the future score: the data that exist when a family is
 published (dates of its applications, inventors, citations made) and the citations it receives afterwards (target).
 
-Notebook 50 runs each query on the EP applications of one CPC group (`SAMPLE`, `FAMILIES`). We have the families of
-Step 0 at all offices, so each query takes a **list of ids** and is run in chunks with `src.extract.df_in_chunks`.
-
+We have the families of Step 0 at all offices, so each query takes a list of ids and is run in chunks with `src.extract.df_in_chunks`.
 """
 from sqlalchemy import func
 
@@ -26,8 +24,7 @@ def member_dates_query(db, family_ids):
 
 
 def inventors_query(db, family_ids):
-    """the inventors (invt_seq_nr > 0) of the applications of the families. The course reads
-    applicants and inventors together; our applicants are already in data/step2."""
+    """the inventors (invt_seq_nr > 0) of the applications of the families."""
     return (db.query(TLS201_APPLN.docdb_family_id, TLS207_PERS_APPLN.person_id)
             .join(TLS207_PERS_APPLN, TLS207_PERS_APPLN.appln_id == TLS201_APPLN.appln_id)
             .filter(TLS201_APPLN.docdb_family_id.in_(family_ids))
@@ -36,8 +33,7 @@ def inventors_query(db, family_ids):
 
 
 def family_publications_query(db, family_ids):
-    """the publications of all the applications of the families (the course: of the
-    EP applications only; most of our families have no EP application)."""
+    """the publications of all the applications of the families."""
     return (db.query(TLS211_PAT_PUBLN.pat_publn_id, TLS201_APPLN.docdb_family_id)
             .join(TLS201_APPLN, TLS201_APPLN.appln_id == TLS211_PAT_PUBLN.appln_id)
             .filter(TLS201_APPLN.docdb_family_id.in_(family_ids)))

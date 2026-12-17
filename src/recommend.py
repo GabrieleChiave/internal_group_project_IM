@@ -1,10 +1,5 @@
-"""Step 6 · Strategic analysis: the core competences of the candidates and their fit with the client.
-
-The course gives the questions of this step (kick-off, Step 6) but no code, so all these functions are ours. Each function is one measure named in the
-kick-off, kept as simple as possible:
-- access to many markets: breadth of CPC classes, offices per family (as globalization in the course);
-- hard to imitate: revealed technological advantage (Patel & Pavitt, 1997), citations received, persistence;
-- fit with the client (Teece, 1986): how close and how new the candidate's technologies are to the client's portfolio.
+"""
+Step 6, Strategic analysis: the core competences of the candidates and their fit with the client.
 """
 import re
 
@@ -15,7 +10,7 @@ from src.landscape_step2 import is_tagging_or_indexing
 
 
 def like_to_regex(pattern):
-    "SQL LIKE pattern -> regular expression (as in notebook 02, 5.2b)."
+    "SQL LIKE pattern -> regular expression."
     return "^" + re.escape(pattern).replace("%", ".*") + "$"
 
 
@@ -33,7 +28,7 @@ def profile(codes, families):
 
 
 def rta(firm_profile, n_firm, sector_profile, n_sector):
-    """Revealed technological advantage (Patel & Pavitt, 1997), inside the sector: the firm's share of families in a
+    """Revealed technological advantage, inside the sector: the firm's share of families in a
     code divided by the sector's share. > 1: the firm is specialised in that code compared with the sector."""
     return (firm_profile / n_firm) / (sector_profile.reindex(firm_profile.index) / n_sector)
 
@@ -71,7 +66,7 @@ def citing_firms(fcit, fam_firm, families, firm_names):
     return int(citing.loc[~citing["firm"].isin(firm_names), "firm"].nunique())
 
 
-# --- Step 6 tools of the lecture "Matching the client's needs" (7 Dec 2026): VRIO, AS-IS -> TO-BE, overlap, risks ---
+# Step 6: VRIO, AS-IS -> TO-BE, overlap, risks ---
 
 def firms_active_in(codes, fam_firm, family_year, code_list, years, exclude=()):
     """Firms with at least one family in `years` in EACH of the codes of `code_list` (not
