@@ -1,28 +1,25 @@
-# =====================================================================================================
-# Team 39 · Underwater drones · client: Fincantieri
-# config/step1.yaml · parameters of Step 1, general description of the sector
-# (notebooks/01_step1_general_description.ipynb, src/landscape_step1.py).
-# Same names and values as the configuration cell of the course Step 1 notebook, plus our additions.
-# The window, the family year, the truncation and the IPR type are those of Step 0 (config/step0.yaml),
-# so that Step 0 and Step 1 count the same families.
-# =====================================================================================================
-appln_time_column: appln_filing_year   # APPLN_TIME_COLUMN: application level, the application's own filing year
-ip5_offices: [EP, US, CN, JP, KR]      # IP5_OFFICES
-top_n: 8                               # TOP_N: categories shown in tables and figures; the rest is "Other"
-# first year of the growth comparison (the course uses YEAR_MIN). Our window starts in 1990 with 16 families:
-# a growth rate on such a small base is not informative, so the deck reports growth from 2010 (121 families).
-# Growth from YEAR_MIN is also computed and kept in the appendix table.
+# Pparameters of Step 1, general description of the sector
+
+appln_time_column: appln_filing_year   # application level, the application's own filing year
+ip5_offices: [EP, US, CN, JP, KR]      
+top_n: 8                               # categories shown in tables and figures; the rest is "Other"
+
+# first year of the growth comparison. Our window starts in 1990 with 16 families.
+# Growth from YEAR_MIN is also computed.
+
 growth_start_years: [1990, 2000, 2010]
+
 # materialise the sector family ids once (one run of the Step 0 query) and pass them as a list, instead of
-# re-running the Step 0 UNION of keyword LIKEs inside every Step 1 query (the course _restrict accepts both).
+# re-running the Step 0 UNION of keyword LIKEs inside every Step 1 query.
+
 materialise_sector_ids: true
-# the course asks "Is the field patent-heavy, or does it rely on secrecy? Compare, for instance, with a
-# similar field". Benchmarks selected with CPC codes only (the course sector_family_ids without keywords).
+
+# Benchmarks selected with CPC codes only.
 # Codes to be checked against the CPC scheme before the final run.
 benchmarks:
   Flying drones:                       # neighbouring drone sector of the PW pool
-    - B64U                             # unmanned aerial vehicles (new subclass, 2023)
-    - B64C2201                         # old UAV indexing scheme, still present on older documents
+    - B64U                             # unmanned aerial vehicles 
+    - B64C2201                         # old UAV indexing scheme
   Surface drones:                      # neighbouring sector of the PW pool (client STX France)
     - B63B2035/006                     # unmanned surface vessels, e.g. remotely controlled
     - B63B2035/007                     # unmanned surface vessels, autonomously operating
@@ -30,8 +27,8 @@ benchmarks:
   Ships and marine technology:         # the industry of the client (all of CPC class B63)
     - B63
 # official titles of the CPC subclasses expected in the top of the mix (deck table "top CPC subclasses,
-# with their official definitions"). Source: CPC scheme, https://www.cooperativepatentclassification.org.
-# Subclasses not listed here are shown with an empty definition, to be filled in by hand.
+# with their official definitions").
+
 cpc_subclass_titles:
   B63G: "Offensive or defensive arrangements on vessels; mine-laying; mine-sweeping; submarines; aircraft carriers"
   B63C: "Launching, hauling-out or dry-docking of vessels; life-saving in water; equipment for dwelling or working under water; means for salvaging or searching for underwater objects"

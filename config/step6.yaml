@@ -1,26 +1,22 @@
-# Step 6 · Strategic analysis and recommendation (notebook 06). Reads the tables of Steps 1-5 and the cached extracts
-# of Steps 2 and 4 (data/): no new PATSTAT query.
+# Step 6, Strategic analysis and recommendation
 
 quadrant_file: outputs/tables/step5_quadrant.csv
-growth_start_year: 2010                                    # as in Step 1 (G0): growth from 2010 to the last complete year
+growth_start_year: 2010                                    
 step1_volume_file: outputs/tables/step1_volume_per_year.csv
 step2_key_results_file: outputs/tables/step2_key_results.csv
-family_scores_file: data/step4/family_scores.csv           # written by notebook 04 (family level, not committed)
+family_scores_file: data/step4/family_scores.csv           
 
-# Candidates (kick-off: "justify the pick from its position on the quadrant"): the firms a deal is feasible with,
-# above the median future score of Step 5, with at least min_newest_families newest families (Step 4).
-# The pick is chosen among them in the notebook; the comparison uses all of them.
+# Candidates: the firms a deal is feasible with,
+# above the median future score of Step 5, with at least min_newest_families newest families.
+
 min_newest_families: 3
 
-# The pick: Saipem, a Visionary of the Step 5 quadrant (team decision of 9 Dec 2026), scored like every other firm.
-# Saipem and Subsea 7 are merging into Saipem7 (completion targeted early 2027): context and risk of the deal, not part of
-# the scores (the firms of Steps 2-5 are the organisations that control the patents today). members = the Step 2 names.
+# The pick: Saipem, a Visionary of the Step 5 quadrant, scored like every other firm.
 pick:
   name: SAIPEM
   members: [SAIPEM]
 
-# What has happened to the candidates and to the client since the PATSTAT edition (checked on 9 Dec 2026; sources in
-# docs/appendix_step6.md). Shown next to the quadrant: a firm that is being bought by someone else is no longer a target.
+# What has happened to the candidates and to the client since the PATSTAT edition. Shown next to the quadrant: a firm that is being bought by someone else is no longer a target.
 deal_status:
   SAIPEM: "merging with Subsea 7 into Saipem7 (binding agreement Jul 2025; completion targeted early 2027); MoU with Fincantieri on subsea drones (Mar 2024)"
   SUBSEA 7: "merging with Saipem into Saipem7 (completion targeted early 2027)"
@@ -32,18 +28,17 @@ deal_status:
 # Candidates that are no longer available to the client (left out of the "other partners worth watching")
 unavailable: [EXAIL (ECA IXBLUE)]
 
-# The client's portfolio (Teece, 1986: fit and complementary assets): the families of the names checked in Step 2
-# (5.2b, all of PATSTAT), i.e. Fincantieri with WASS and the four firms it agreed to buy in July 2026.
+# The client's portfolio: the families of the names checked in Step 2
+# i.e. Fincantieri with WASS and the four firms it agreed to buy in July 2026.
 client_portfolio_players: [Fincantieri (with WASS), Next Geosolutions, WSense, Graal Tech, Defcomm]
 
-# Core competences (kick-off, Step 6)
+# Core competences
 cpc_level: subclass                 # breadth, RTA and fit are measured on CPC subclasses (e.g. B63G)
 rta_min_families: 3                 # an RTA is shown only where the firm has at least this many families
 top_subclasses: 12                  # subclasses shown in the RTA table: the largest of the candidates together
 min_client_families: 2              # a subclass is "known to the client" if its portfolio has at least this many families
 
-# Customer value (kick-off: "link patented technologies to product features and segments"): the main CPC groups of
-# the pick, linked by the team to its products (after the PROD runs of 9 and 12 Dec 2026; sources in docs/appendix_step6.md).
+# Customer value: the main CPC groups of the pick, linked by the team to its products.
 # title: the CPC main group; link: the team's reading, not a fact from the patents.
 product_features:
   B63G8: {title: "Underwater vessels, e.g. submarines; equipment specially adapted therefor",
@@ -75,28 +70,27 @@ product_features:
   B60L53: {title: "Charging batteries of electric vehicles; charging stations",
            link: "recharging resident drones at subsea docking stations (Hydrone-R)"}
 
-# Tools of the lecture "Step 6 · Matching the client's needs" (7 Dec 2026) and of the theory slides (Part 2, Strategy)
-# VRIO (3.4): rarity = how many of the other firms of the quadrant are also specialised (RTA > 1) in the pick's subclasses;
+
+# VRIO: rarity = how many of the other firms of the quadrant are also specialised (RTA > 1) in the pick's subclasses;
 # imitability = how many firms of the sector filed, in the last vrio_recent_years complete years, in the same subclasses
 # and in the combination of the pick's largest specialised subclass with its most specialised one (highest RTA).
 # "A few" = at most vrio_few_firms firms.
 vrio_few_firms: 5
 vrio_recent_years: 5
-# Organization (O) is qualitative in the lecture: the team's reading, with sources in docs/appendix_step6.md (C)
-# VRIO rarity (3.4): the subclass of the underwater vehicles themselves, to tell rarity in the vehicle from rarity in the
-# fields where the vehicles are used
+
 vehicle_subclass: B63G
 vrio_organization: >-
   Saipem runs a subsea robotics unit (Sonsub, Marghera and Trieste) that designs, builds and operates the Hydrone drones;
   Hydrone-R works under a ten-year contract with Equinor (2019), and Saipem already sells subsea services to the energy
   majors: it can turn its patents into products and services. It also serves the defence market already: Hydrone-D, a
   mine-countermeasure drone, was selected by the Italian Navy for its new-generation minehunters (Seafuture 2025)
-# AS-IS -> TO-BE map (4.2): y axis = RTA of the client's portfolio, drawn up to this value (larger values on the edge)
+# AS-IS -> TO-BE map: y axis = RTA of the client's portfolio, drawn up to this value (larger values on the edge)
 map_rta_cap: 4
-# Freedom to operate (5): families of other applicants in the pick's main groups, with a member at these offices and a
+
+# Freedom to operate: families of other applicants in the pick's main groups, with a member at these offices and a
 # priority year that keeps them within the 20-year patent term at the time of the deal (fto_as_of), not at the end of
 # the data: a family with priority 2003 expired around 2023
 fto_offices: [EP, US]
 fto_years: 20
-fto_as_of: 2026            # the year of the screen (deal status checked in Dec 2026): priority from 2007
+fto_as_of: 2026           
 fto_top_groups: 3
