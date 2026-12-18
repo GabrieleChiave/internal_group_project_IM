@@ -4,7 +4,7 @@ subtitle: "Innovation Management · A.Y. 2026/27 · Politecnico di Torino · Pro
 ---
 
 **Team 39** · Chiaverina Gabriele (s360701) · Golkar Khouzani Negin (s359010) · Lanzoni Raiteri Maurizio (s353995) · Ulas Zeynep Sude (s364189)\
-**Repository** <https://github.com/GabrieleChiave/internal_group_project_IM> · tag `v1.0-submission`\
+**Repository** <https://github.com/GabrieleChiave/internal_group_project_IM> · tag `v1.0-submission`, commit [hash]\
 **Data** PATSTAT Global on the EPO Technology Intelligence Platform (TIP), environment PROD, runs of 20 December 2026.
 
 This appendix holds what the deck does not show: how the data were built, the formulas and thresholds, why each choice was made, the checks of robustness, and the limits. Every number comes from a notebook of the repository and is saved in `outputs/tables/stepN_key_results.csv`.
