@@ -4,7 +4,7 @@ subtitle: "Innovation Management · A.Y. 2026/27 · Politecnico di Torino · Pro
 ---
 
 **Team 39** · Chiaverina Gabriele (s360701) · Golkar Khouzani Negin (s359010) · Lanzoni Raiteri Maurizio (s353995) · Ulas Zeynep Sude (s364189)\
-**Repository** <https://github.com/GabrieleChiave/internal_group_project_IM> · tag `v1.0-submission`, commit [hash]\
+**Repository** <https://github.com/GabrieleChiave/internal_group_project_IM> · tag `v1.0-submission`\
 **Data** PATSTAT Global on the EPO Technology Intelligence Platform (TIP), environment PROD, runs of 20 December 2026.
 
 This appendix holds what the deck does not show: how the data were built, the formulas and thresholds, why each choice was made, the checks of robustness, and the limits. Every number comes from a notebook of the repository and is saved in `outputs/tables/stepN_key_results.csv`.
@@ -144,7 +144,7 @@ Trend: HHI 79 (1999–2001) → 123 (2020–2022), peak 146 in 2014–2016 when 
 
 Incumbent = first family in the sector before 2015, entrant from 2015. *Young firm* (start-up proxy, ours) = a firm whose first patent ever, in any field, is from 2012 on: PATSTAT has no founding year. Top 20 applicants: 15 Chinese, 13 universities. Entrants: 32.8% of the families of 2018–2022 have an applicant new to the sector; 533 applicants filed their first patent ever there. Universities are kept in the tables as research partners but not scored as deal targets.
 
-**Screen:** Firms and young firms with ≥ 5 families in the sector and ≥ 1 after 2015: **158 firms**. The 40 kept for scoring are the first **by families 2015–2022** (the 40th has 9), so that the list follows recent activity, in line with the client's question on *emerging* players; with all families 1990–2025, 9 firms would change (an earlier run, kept in the history at commit `f6113e0`). Firms of China and Russia stay in the analysis as competitors but are marked *deal feasible: no* (EU sanctions; export controls on dual-use technology): 19 of the 40 are feasible. The client is left out; the firms it agreed to buy in July 2026 are kept and marked.
+**Screen:** Firms and young firms with ≥ 5 families in the sector and ≥ 1 after 2015: **158 firms**. The 40 kept for scoring are the first **by families 2015–2022** (the 40th has 9), so that the list follows recent activity, in line with the client's question on *emerging* players; with all families 1990–2025, 9 firms would change. Firms of China and Russia stay in the analysis as competitors but are marked *deal feasible: no* (EU sanctions; export controls on dual-use technology): 19 of the 40 are feasible. The client is left out; the firms it agreed to buy in July 2026 are kept and marked.
 
 **The client.** Fincantieri (with WASS): 114 families in all of PATSTAT, 1 in the sector; its most frequent groups are torpedoes (F42B19), hull construction (B63B3) and manned submarines (B63G8). The July 2026 targets (Next Geosolutions, WSense, Graal Tech, Defcomm) have 3 families, none in the sector.
 
@@ -164,7 +164,7 @@ Incumbent = first family in the sector before 2015, entrant from 2015. *Young fi
 
 # D. Present score (Step 3)
 
-Window **2010–2018** (grants decided, complete 5-year citation window). Firms: the 40 of the shortlist with **≥ 5 families in the window** (the course uses 10, the Clarivate volume gate scaled to one sector; our sector is small, 1,685 company families in the window, so we use the same minimum as the Step 2 screen): **28 firms scored**. With the gate at 10, 22 firms are scored and Saipem is a Visionary below the gate (commit `04ca25a`): the gate does not change the pick.
+Window **2010–2018** (grants decided, complete 5-year citation window). Firms: the 40 of the shortlist with **≥ 5 families in the window** (the course uses 10, the Clarivate volume gate scaled to one sector; our sector is small, 1,685 company families in the window, so we use the same minimum as the Step 2 screen): **28 firms scored**. With the gate at 10, 22 firms are scored and Saipem is a Visionary below the gate: the gate does not change the pick.
 
 | Indicator | Definition | Departure from the course, and why |
 |---|---|---|
