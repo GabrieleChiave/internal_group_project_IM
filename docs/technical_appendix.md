@@ -60,6 +60,8 @@ Queries in `src/extract.py`, combined with a SQL `UNION` and filtered with `NOT 
 
 (ii) Recall: a pool of 3,900 English-abstract families of neighbouring marine CPC groups (300 a year, 2010–2022, fixed seed) scored by similarity to the 73 core families of the sample; a semantic query of the same size agrees with ours at F1 0.468; its phrases gave the three added keywords. 
 
+A random selection of the same size would agree with ours at about 0.08 (325 of 3,900 families): 0.468 is about six times better than chance. Full agreement is not expected, because the semantic query reads only English abstracts and judges similarity to a sample of 73 families. We use it to find what our query misses, not as a measure of recall.
+
 **Reproducibility of the pool:** we read all ids of each year of the pool, sort them and sample with the fixed seed.
 
 ![Figure 2. Similarity of the hand-labelled families to the description of the sector (Patent SBERT). Core families score higher, but the labels overlap: similarity is a check, not a filter.](../outputs/figures/step0_similarity_by_label.png)
@@ -68,7 +70,7 @@ Queries in `src/extract.py`, combined with a SQL `UNION` and filtered with `NOT 
 
 ## A.4 Data pipeline (all steps)
 
-Every PATSTAT query is a function in `src/` (SQLAlchemy on the TIP PATSTAT client). The extracts are cached as CSV in `data/stepN/` (not committed): a rerun reads the cache and queries PATSTAT only for what is missing. Long lists of ids are sent in chunks of 5,000.
+Every PATSTAT query is a function in `src/` (SQLAlchemy on the TIP PATSTAT client).
 
 | Step | PATSTAT tables read | Extracts saved in `data/` | Main results in `outputs/tables/` |
 |---|---|---|---|
@@ -89,6 +91,8 @@ Each step also writes `stepN_key_results.csv`, the numbers it quotes; the deck a
 | 2010 → 2022, families | Underwater drones | All patents | Ships | Flying drones | Surface drones |
 |---|---|---|---|---|---|
 | CAGR | **+21.3%** | +6.2% | +9.5% | +25.7% | +29.9% |
+
+The comparison fields answer two questions: is the sector growing only because patenting grows (all patents), and is it growing faster than the industry of the client (ships)? Flying and surface drones are the neighbouring drone sectors of the project. Underwater drones grow more than three times faster than patenting as a whole and twice as fast as ships: they are part of a general boom of drone technologies, in which flying and surface drones grow even faster (surface drones from a very small base).
 
 ![Figure 3. Growth since 2010 of the sector against all patents and the comparison fields, families (left) and applications (right).](../outputs/figures/step1_growth_vs_benchmarks.png)
 
@@ -138,13 +142,15 @@ The six measures of the course on families (a family with two applicants counts 
 
 Trend: HHI 79 (1999–2001) → 123 (2020–2022), peak 146 in 2014–2016 when the large Chinese applicants enter; from 2011–2013 the HHI falls slightly while CR4 rises slightly: *consolidating* since 2000, *mixed* (stable) in the last decade. By country: Germany is the most concentrated (CR4 52%, thyssenkrupp/Atlas), the US the least.
 
+No applicant dominates. The field behaves as if 108 applicants of equal size shared it, the four largest hold 16%, and most applicants file only occasionally (Gini 0.61; Lotka slope −1.15). For the client this means that no single competitor controls the technology: a partner must be chosen for the quality of its portfolio, not for its size. The recent rise of the HHI comes from the entry of large Chinese applicants, which are not feasible partners.
+
 ![Figure 4. Concentration on 3-year windows: HHI, CR4 and CR8, number of applicants and numbers-equivalent (1/HH). The dotted line marks the first window with at least 100 families.](../outputs/figures/step2_concentration_over_time.png)
 
 ## C.3 Players, entrants and the shortlist
 
 Incumbent = first family in the sector before 2015, entrant from 2015. *Young firm* (start-up proxy, ours) = a firm whose first patent ever, in any field, is from 2012 on: PATSTAT has no founding year. Top 20 applicants: 15 Chinese, 13 universities. Entrants: 32.8% of the families of 2018–2022 have an applicant new to the sector; 533 applicants filed their first patent ever there. Universities are kept in the tables as research partners but not scored as deal targets.
 
-**Screen:** Firms and young firms with ≥ 5 families in the sector and ≥ 1 after 2015: **158 firms**. The 40 kept for scoring are the first **by families 2015–2022** (the 40th has 9), so that the list follows recent activity, in line with the client's question on *emerging* players; with all families 1990–2025, 9 firms would change. Firms of China and Russia stay in the analysis as competitors but are marked *deal feasible: no* (EU sanctions; export controls on dual-use technology): 19 of the 40 are feasible. The client is left out; the firms it agreed to buy in July 2026 are kept and marked.
+**Screen:** Firms and young firms with ≥ 5 families in the sector and ≥ 1 after 2015: **158 firms**. Five families is the minimum for the indicators of Steps 3–4 (shares, citations, offices) to mean something for a firm (the same gate as Step 3). At least one family after 2015, the year that separates incumbents from entrants, keeps only firms still active. We keep 40 because about half of the most active firms are Chinese or Russian and not feasible: with 40, 19 feasible firms remain, and 28 pass the gate of Step 3, enough to place medians on the quadrant. The 40 kept for scoring are the first **by families 2015–2022** (the 40th has 9), so that the list follows recent activity, in line with the client's question on *emerging* players; with all families 1990–2025, 9 firms would change. Firms of China and Russia stay in the analysis as competitors but are marked *deal feasible: no* (EU sanctions; export controls on dual-use technology): 19 of the 40 are feasible. The client is left out; the firms it agreed to buy in July 2026 are kept and marked.
 
 **The client.** Fincantieri (with WASS): 114 families in all of PATSTAT, 1 in the sector; its most frequent groups are torpedoes (F42B19), hull construction (B63B3) and manned submarines (B63G8). The July 2026 targets (Next Geosolutions, WSense, Graal Tech, Defcomm) have 3 families, none in the sector.
 
@@ -187,6 +193,8 @@ Window **2010–2018** (grants decided, complete 5-year citation window). Firms:
 
 **Target.** A family is *highly cited* if it is in the top 20% of its priority year by citations within 3 years (and > 0). Base rate: 16.7% (train), 18.3% (test).
 
+Both choices follow the course (notebook 50): 3 years, because citations in PATSTAT stop in 2025 and 2022 + 3 = 2025 is the last cohort with a complete window; a threshold for each priority year, because citation habits change over time; 20%, the course value, so that "highly cited" marks a clear minority.
+
 **Groups.** History 1990–2007; **train 2008–2012**; **test 2016–2019**; newest 2020–2022 (scored, no outcome yet). Train stops at 2012 so that its outcome is known at T = 2015 for the frozen-time check.
 
 ![Figure 8. The four groups of families of Step 4 by priority year: history, train (weights), test (check), newest (scored).](../outputs/figures/step4_groups.png)
@@ -195,7 +203,7 @@ Window **2010–2018** (grants decided, complete 5-year citation window). Firms:
 
 **Measures of the test.** Average precision (AP) = mean, over the highly cited families, of the precision of the ranking down to each of them; lift = AP ÷ base rate, so 1 = a random ranking; ROC AUC = probability that a random highly cited family ranks above a random other one; precision@100 = share of highly cited families among the 100 ranked first.
 
-**Weights learned on train.** An ingredient enters if its lift alone (average precision ÷ base rate) is ≥ 1.10; weight ∝ (lift − 1). Result: backward non-patent 0.19, inventors 0.17, backward patent 0.17, applicants 0.16, PCT 0.10, originality 0.10, family size 0.08, subclasses 0.02, groups 0.02. Family score = 100 · Σₖ wₖ · xₖ / x̄ₖ, where x̄ₖ is the mean of the ingredient **among families of the same group and filing route** (only in China / elsewhere): 72% of the families are filed only in China and score lower on office-dependent ingredients (search reports, family size), the same logic as the cohorts of Step 3. This comparison was added after a first run and adopted because the reason comes first and it improves the test (lift 1.32 vs 1.18); both versions are shown.
+**Weights learned on train.** An ingredient enters if its lift alone (average precision ÷ base rate) is ≥ 1.10; weight ∝ (lift − 1). The threshold only removes ingredients that alone rank the train families almost like chance: since the weight is proportional to lift − 1, an ingredient just above 1 would get a weight close to zero anyway (subclasses and groups enter with 0.02). Result: backward non-patent 0.19, inventors 0.17, backward patent 0.17, applicants 0.16, PCT 0.10, originality 0.10, family size 0.08, subclasses 0.02, groups 0.02. Family score = 100 · Σₖ wₖ · xₖ / x̄ₖ, where x̄ₖ is the mean of the ingredient **among families of the same group and filing route** (only in China / elsewhere): 72% of the families are filed only in China and score lower on office-dependent ingredients (search reports, family size), the same logic as the cohorts of Step 3. This comparison was added after a first run and adopted because the reason comes first and it improves the test (lift 1.32 vs 1.18); both versions are shown.
 
 | Test 2016–2019 | Lift (AP ÷ base) | Precision@100 |
 |---|---|---|
@@ -216,7 +224,7 @@ Window **2010–2018** (grants decided, complete 5-year citation window). Firms:
 
 y = present score, x = future score; **cuts at the medians** of the 28 firms scored on both axes (present 70.8, future 79.8); only scored firms are drawn (`.dropna()` as in the course); the 12 below the Step 3 gate are listed under the plot with their future score (all Chinese or Russian except Equinor). Visionary not a large group → *acquisition target?*; Challenger or large Visionary → *partner?*; Leaders and Niche players → no reading. **Large groups** (`large_groups` in the config): too large or too strategic for their state for Fincantieri (revenue €9.2bn, 2025) to buy, with sources. Bubble size = families in the sector; hollow marker = < 3 newest families; grey = not feasible. Present and future agree little (Spearman 0.30): the two axes say different things.
 
-**Stability** *(built on the robustness check of Step 3).* Each firm is redrawn with the 8 weightings of Step 3 × the 2 versions of Step 4 (16 quadrants); stable if it keeps its quadrant in ≥ 75%. **21 of 28 stable; Saipem 88%**. Not stable: Kongsberg Maritime and State Grid (62%, else Visionary), Exail, LIG Nex1, Hangzhou Changdong (50%), Naval Group (38%), CNOOC (31%).
+**Stability** *(built on the robustness check of Step 3).* Each firm is redrawn with the 8 weightings of Step 3 × the 2 versions of Step 4 (16 quadrants); stable if it keeps its quadrant in ≥ 75%. 75% means 12 of the 16 variants: a firm is called stable if three variants out of four agree. The threshold is a team choice; Saipem (88%) stays stable up to 87.5%. **21 of 28 stable; Saipem 88%**. Not stable: Kongsberg Maritime and State Grid (62%, else Visionary), Exail, LIG Nex1, Hangzhou Changdong (50%), Naval Group (38%), CNOOC (31%).
 
 | Quadrant | Feasible | Not feasible |
 |---|---|---|
@@ -256,7 +264,7 @@ Prahalad & Hamel's three tests (1990) with the simplest measure for each: access
 
 ![Figure 11. Revealed technological advantage of the candidates by CPC subclass (blue > 1: specialised). Saipem stands out in F16L (pipes under water) and E21B (wells).](../outputs/figures/step6_rta.png)
 
-**VRIO** with thresholds fixed before the run: V = future score above the median; R = a specialised subclass where at most 5 of the other 39 quadrant firms are specialised; I = at most 5 sector firms filed in 2018–2022 in the combination of the pick's largest and most specialised subclasses (technology fusion); O = qualitative, with sources. Result: V yes; R yes in F16L and E21B (5 firms each; but 28 in B63G, the vehicle); **I no** (11 firms filed in both B63G and F16L, mostly offshore energy); O yes (Sonsub designs, builds and runs the Hydrone drones; Hydrone-R on Equinor's Njord field since 2019, extended to 2034; Hydrone-D selected by the Italian Navy). Reading: a **temporary advantage**, to be accessed through a contract rather than owned.
+**VRIO** with thresholds fixed before the run: V = future score above the median; R = a specialised subclass where at most 5 of the other 39 quadrant firms are specialised; I = at most 5 sector firms filed in 2018–2022 in the combination of the pick's largest and most specialised subclasses (technology fusion); O = qualitative, with sources. "A few" was fixed at 5 before the run: 5 of the 39 other firms of the quadrant (about one in eight) for rarity, and 5 of the several hundred firms of the sector filing in a subclass (321 in B63G) for imitability. It is a team judgement, declared as such. Result: V yes; R yes in F16L and E21B (5 firms each; but 28 in B63G, the vehicle); **I no** (11 firms filed in both B63G and F16L, mostly offshore energy); O yes (Sonsub designs, builds and runs the Hydrone drones; Hydrone-R on Equinor's Njord field since 2019, extended to 2034; Hydrone-D selected by the Italian Navy). Reading: a **temporary advantage**, to be accessed through a contract rather than owned.
 
 ## G.3 Fit with the client
 
@@ -303,19 +311,4 @@ All four members labelled about 25 of the 100 families of the Step 0 validation 
 
 # J. References
 
-**Data and course material.** European Patent Office, *PATSTAT Global*, on the Technology Intelligence Platform, PROD, Nov–Dec 2026. Politecnico di Torino, Innovation Management 2026/27: Project Work kick-off; course notebooks (tutorials 0–5); lectures *Patent intelligence and landscaping*, *Patent valuation*, *Predicting future value*, *Step 6 · Matching the client's needs* (7 Dec 2026).
-
-**Literature.**
-Arundel, A. (2001). The relative effectiveness of patents and secrecy for appropriation. *Research Policy*, 30(4), 611–624.
-Ascione, G. S., & Sterzi, V. (2024). A comparative analysis of embedding models for patent similarity. arXiv:2403.16630.
-Cohen, W. M., & Levinthal, D. A. (1990). Absorptive capacity: A new perspective on learning and innovation. *Administrative Science Quarterly*, 35(1), 128–152.
-Cohen, W. M., Nelson, R. R., & Walsh, J. P. (2000). *Protecting their intellectual assets: Appropriability conditions and why U.S. manufacturing firms patent (or not)* (NBER Working Paper 7552).
-Cormack, G. V., Clarke, C. L. A., & Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. *Proceedings of SIGIR 2009*, 758–759.
-Dang, J., & Motohashi, K. (2015). Patent statistics: A good indicator for innovation in China? *China Economic Review*, 35, 137–155.
-Patel, P., & Pavitt, K. (1997). The technological competencies of the world's largest firms. *Research Policy*, 26(2), 141–156.
-Prahalad, C. K., & Hamel, G. (1990). The core competence of the corporation. *Harvard Business Review*, 68(3), 79–91.
-Teece, D. J. (1986). Profiting from technological innovation. *Research Policy*, 15(6), 285–305.
-Utterback, J. M., & Abernathy, W. J. (1975). A dynamic model of process and product innovation. *Omega*, 3(6), 639–656.
-WIPO. (2024). *Mapping innovations: Patents and the Sustainable Development Goals*. World Intellectual Property Organization.
-
-The other works cited in the notebooks are in `docs/references.md`; the web sources for 2024–2026 facts (deals, policies, markets) are listed with their links in `docs/step2_pest.md` and `docs/appendix_step6.md` (C).
+For references, see the references.md file.
