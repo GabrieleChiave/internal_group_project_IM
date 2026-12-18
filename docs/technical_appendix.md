@@ -7,7 +7,7 @@ subtitle: "Innovation Management · A.Y. 2026/27 · Politecnico di Torino · Pro
 **Repository** <https://github.com/GabrieleChiave/internal_group_project_IM> · tag `v1.0-submission`, commit [hash]\
 **Data** PATSTAT Global on the EPO Technology Intelligence Platform (TIP), environment PROD, runs of 20 December 2026.
 
-This appendix holds what the deck does not show: how the data were built, the formulas and thresholds, why each choice was made, the checks of robustness, and the limits. Every number comes from a notebook of the repository and is saved in `outputs/tables/stepN_key_results.csv`; § refers to the sections of our notebooks.
+This appendix holds what the deck does not show: how the data were built, the formulas and thresholds, why each choice was made, the checks of robustness, and the limits. Every number comes from a notebook of the repository and is saved in `outputs/tables/stepN_key_results.csv`.
 
 | Part of the deck | Appendix section | Notebook |
 |---|---|---|
@@ -60,11 +60,27 @@ Queries in `src/extract.py`, combined with a SQL `UNION` and filtered with `NOT 
 
 (ii) Recall: a pool of 3,900 English-abstract families of neighbouring marine CPC groups (300 a year, 2010–2022, fixed seed) scored by similarity to the 73 core families of the sample; a semantic query of the same size agrees with ours at F1 0.468; its phrases gave the three added keywords. 
 
-**Reproducibility fix:** we read all ids of each year, sort them and sample with the fixed seed.
+**Reproducibility of the pool:** we read all ids of each year of the pool, sort them and sample with the fixed seed.
 
 ![Figure 2. Similarity of the hand-labelled families to the description of the sector (Patent SBERT). Core families score higher, but the labels overlap: similarity is a check, not a filter.](../outputs/figures/step0_similarity_by_label.png)
 
 **Languages.** PATSTAT keeps one title and abstract per application, in English when available. Families with no English text are found only by the codes; we estimate that about 270 families (≈2% of the sector), mostly single-office filings in Germany, Japan and Korea, are missed. Accepted and declared.
+
+## A.4 Data pipeline (all steps)
+
+Every PATSTAT query is a function in `src/` (SQLAlchemy on the TIP PATSTAT client). The extracts are cached as CSV in `data/stepN/` (not committed): a rerun reads the cache and queries PATSTAT only for what is missing. Long lists of ids are sent in chunks of 5,000.
+
+| Step | PATSTAT tables read | Extracts saved in `data/` | Main results in `outputs/tables/` |
+|---|---|---|---|
+| 0 Data | TLS201 applications, TLS202 titles, TLS203 abstracts, TLS209 IPC, TLS224 CPC | `step0/`: `ud_applications`, `ud_families`, `validation_sample_to_label`, `b63g8001_alone_to_label`, `semantic_pool` | `step0_*`: blocks, families per year, validation, semantic check |
+| 1 Sector | TLS201, TLS206 persons, TLS207 person–application links, TLS224, TLS230 and TLS901 WIPO fields | none (aggregate counts only) | `step1_*`: growth, CPC and WIPO mix, offices, countries, appropriability |
+| 2 Competitors | TLS201, TLS206, TLS207, TLS224 | `step2/`: `applicants_raw`, `family_cpc`, `first_patents`, `first_word_counts`, `client_check`, `client_check_cpc` | `step2_*`: applicant names, concentration, top applicants, entry and exit, subfields, shortlist of 40 firms |
+| 3 Present score | TLS201, TLS211 publications, TLS212 citations, TLS215 citation categories, TLS228 family citations | `step3/`: `family_members`, `publications`, `family_citations`, `citations_received`, `citing_publications`, `citing_family_years`, `citation_categories` | `step3_*`: indicators, ranking, robustness |
+| 4 Future score | TLS201, TLS207, TLS211, TLS212, TLS224 | `step4/`: `member_dates`, `inventors`, `family_publications`, `citations_made`, `cited_cpc`, `family_citations_all`, `citing_family_years_all`, `family_scores` | `step4_*`: ingredients, recipe, test, firm scores |
+| 5 Quadrant | none (reads Steps 2–4) | none | `step5_quadrant`, `step5_robustness` |
+| 6 Recommendation | none (reads Steps 1–5 and the extracts of Steps 2 and 4) | none | `step6_*`: candidates, RTA, VRIO, fit, AS-IS → TO-BE, overlap |
+
+Each step also writes `stepN_key_results.csv`, the numbers it quotes; the deck and this appendix take their numbers from those files.
 
 # B. General description (Step 1)
 
@@ -87,7 +103,9 @@ Queries in `src/extract.py`, combined with a SQL `UNION` and filtered with `NOT 
 | … filed outside China | 34.2% | 43.9% | 2.5 | 76.9% |
 | Ships and marine technology | 17.7% | 25.8% | 1.9 | 65.2% |
 
-Inventions are usually granted but protected in few countries, mostly China, where filing subsidies raise counts more than quality (Dang & Motohashi, 2015). Outside China, families are international and granted more often. Several of the best-known makers file little (Kongsberg 14 families in the sector, Saab 13, Leonardo 1, the client 1): the field is **partly secrecy-heavy**, as expected for defence and dual-use products (Cohen, Nelson & Walsh, 2000). Patents show only part of the activity, and appropriability is weak, which matters for the form of the deal (G.5).
+\* decided cohorts only.
+
+Inventions are usually granted but protected in few countries, mostly China, where filing subsidies raise counts more than quality (Dang & Motohashi, 2015). Outside China, families are international and granted more often. Several of the best-known makers file little (families in the sector 1990–2025: Kongsberg 14, Saab 13, Leonardo 1, the client 1): the field is **partly secrecy-heavy**, as expected for defence and dual-use products (Cohen, Nelson & Walsh, 2000). Patents show only part of the activity, and appropriability is weak, which matters for the form of the deal (G.4).
 
 **Country coverage.** Only 33% of the families have an applicant country in PATSTAT, and Chinese records are the most incomplete. The deck therefore uses the country shares of Step 2, where each applicant takes its most frequent country across all its records and, failing that, the country of its single national filing office: 84% of the 2020–2022 families then have a Chinese applicant.
 
@@ -112,7 +130,7 @@ Inventions are usually granted but protected in few countries, mostly China, whe
 
 The six measures of the course on families (a family with two applicants counts for both): CR*k* = share of the *k* largest; HHI = Σ *s*ᵢ² × 10,000 with *s*ᵢ the share of applicant *i*; 1/HH = equivalent number of equal applicants; Gini = 1 − 2 × (area under the Lorenz curve of families per applicant), 0 = all equal, 1 = one applicant holds everything; Lotka = slope *b* of log(number of applicants with *n* families) on log(*n*), the steeper (more negative) the more the field is made of occasional filers. Over time on 3-year windows (described in the course, code ours), read from the first window with ≥ 100 families.
 
-| 1990–2022, 11,250 families | All applicants | Firms only |
+| 1990–2022, 8,961 families | All applicants | Firms only |
 |---|---|---|
 | Applicants | 3,787 | 1,280 |
 | HHI · CR4 · CR8 | 92 · 16.3% · 21.2% | 105 · 14.7% · 20.2% |
@@ -136,7 +154,7 @@ Incumbent = first family in the sector before 2015, entrant from 2015. *Young fi
 
 ![Figure 5. Growth map of the CPC main groups: change of share 2013–2017 → 2018–2022 (y) against size today (x). Above zero: segments gaining share.](../outputs/figures/step2_subfield_growth_map.png)
 
-**Innovation Maturity Matrix**. For each main group, recency R = Σᵢ wᵢ·i / (n·Σᵢ wᵢ) over the 20 complete years 2003–2022 (wᵢ = families of year *i*), divided by R of the whole sector; intensity = families in the window (≥ 50). The sector itself is younger than patenting in general (relative recency 1.26). Youngest groups: neural networks, image analysis, charging, wireless power, underwater communication; mature: manipulators, launch and recovery, salvage, subsea wells. *Mature* means less recent effort, not a technology that is ending: it marks where the field sits in the technology life cycle, from the fluid phase of many competing designs to the specific phase of incremental improvement (Utterback & Abernathy, 1975).
+**Innovation Maturity Matrix** (WIPO, 2024). For each main group, recency R = Σᵢ wᵢ·i / (n·Σᵢ wᵢ) over the 20 complete years 2003–2022 (wᵢ = families of year *i*), divided by R of the whole sector; intensity = families in the window (≥ 50). The sector itself is younger than patenting in general (relative recency 1.26). Youngest groups: neural networks, image processing and recognition, charging of electric vehicles, wireless networks; mature: manipulators, launch and recovery, salvage, subsea wells. *Mature* means less recent effort, not a technology that is ending: it marks where the field sits in the technology life cycle, from the fluid phase of many competing designs to the specific phase of incremental improvement (Utterback & Abernathy, 1975).
 
 ![Figure 6. Innovation Maturity Matrix: relative recency (x, > 1 younger than the sector) and intensity (y). Right: current hot topics and emerging interest; left: mature fields.](../outputs/figures/step2_maturity_matrix.png)
 
@@ -192,7 +210,7 @@ Window **2010–2018** (grants decided, complete 5-year citation window). Firms:
 
 **Frozen-time check (T = 2015).** 10 firms with ≥ 5 families in 2013–2015 and ≥ 3 in 2016–2019. Spearman with the share of highly cited 2016–2019 families: recipe 0.29 (other aggregations 0.23–0.38), families filed −0.20, past impact 0.41. None is significant with 10 firms (critical value ≈ 0.65): the recipe points the right way where counting patents does not; past impact is already in the present score and is not available for new filings. The family-level test is the main evidence.
 
-**Results.** 29 of 40 firms have ≥ 3 newest families. CRRC 613 (CN, outlier), Kongsberg Maritime 240, Raytheon 182 … Saipem 129 (8th). Comparing all families together would move Chinese firms down and some Western firms up (Spearman 0.83), but the feasible candidates of Step 6 stay in the top 14 in both versions.
+**Results.** 29 of 40 firms have ≥ 3 newest families. CRRC 613 (CN, outlier), Kongsberg Maritime 240, Raytheon 182 … Saipem 129 (8th). Comparing all families together would move Chinese firms down and some Western firms up (Spearman 0.83), but 8 of the 9 feasible candidates of Step 6 stay in the top 14 in both versions (Oceaneering 18th → 10th).
 
 # F. Magic Quadrant (Step 5)
 
@@ -225,7 +243,7 @@ No new PATSTAT query: Step 6 reads the tables of Steps 1–5 and the extracts ca
 |---|---|---|
 | Quadrant (stability) | Visionary, *partner?* (88%) | Leader (62%) |
 | Present / future | 70.0 / 129 | 75.0 / 240 |
-| Newest families / families in the sector | 6 / 18 | 4 / 11 |
+| Newest families / families in the sector 1990–2022 | 6 / 18 | 4 / 11 |
 | Growth vs sector · persistence · citing firms | 1.79 · 0.60 · 37 | 0.71 · 0.25 · 13 |
 
 After its April 2026 demerger Kongsberg Maritime is listed with the Norwegian state at about 50% (a large group in Step 5). It is the second partner to watch.
@@ -285,4 +303,19 @@ All four members labelled about 25 of the 100 families of the Step 0 validation 
 
 # J. References
 
-The references used in this project are contained in the reference.md file.
+**Data and course material.** European Patent Office, *PATSTAT Global*, on the Technology Intelligence Platform, PROD, Nov–Dec 2026. Politecnico di Torino, Innovation Management 2026/27: Project Work kick-off; course notebooks (tutorials 0–5); lectures *Patent intelligence and landscaping*, *Patent valuation*, *Predicting future value*, *Step 6 · Matching the client's needs* (7 Dec 2026).
+
+**Literature.**
+Arundel, A. (2001). The relative effectiveness of patents and secrecy for appropriation. *Research Policy*, 30(4), 611–624.
+Ascione, G. S., & Sterzi, V. (2024). A comparative analysis of embedding models for patent similarity. arXiv:2403.16630.
+Cohen, W. M., & Levinthal, D. A. (1990). Absorptive capacity: A new perspective on learning and innovation. *Administrative Science Quarterly*, 35(1), 128–152.
+Cohen, W. M., Nelson, R. R., & Walsh, J. P. (2000). *Protecting their intellectual assets: Appropriability conditions and why U.S. manufacturing firms patent (or not)* (NBER Working Paper 7552).
+Cormack, G. V., Clarke, C. L. A., & Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. *Proceedings of SIGIR 2009*, 758–759.
+Dang, J., & Motohashi, K. (2015). Patent statistics: A good indicator for innovation in China? *China Economic Review*, 35, 137–155.
+Patel, P., & Pavitt, K. (1997). The technological competencies of the world's largest firms. *Research Policy*, 26(2), 141–156.
+Prahalad, C. K., & Hamel, G. (1990). The core competence of the corporation. *Harvard Business Review*, 68(3), 79–91.
+Teece, D. J. (1986). Profiting from technological innovation. *Research Policy*, 15(6), 285–305.
+Utterback, J. M., & Abernathy, W. J. (1975). A dynamic model of process and product innovation. *Omega*, 3(6), 639–656.
+WIPO. (2024). *Mapping innovations: Patents and the Sustainable Development Goals*. World Intellectual Property Organization.
+
+The other works cited in the notebooks are in `docs/references.md`; the web sources for 2024–2026 facts (deals, policies, markets) are listed with their links in `docs/step2_pest.md` and `docs/appendix_step6.md` (C).
