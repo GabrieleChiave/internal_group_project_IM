@@ -1,0 +1,37 @@
+# References
+
+Team 39 · Underwater drones · client: Fincantieri. One list for the whole repository: every work cited in the notebooks, the technical appendices and the README. The web sources for facts of 2024–2026 (deals, policies, markets) are listed where they are used, with their links: `docs/step2_pest.md` (Sources) and `docs/appendix_step6.md` (C), checked on 8–9 December 2026.
+
+## Data
+
+- European Patent Office, *PATSTAT Global*, accessed on the EPO Technology Intelligence Platform (TIP), environment PROD, 27 November – 15 December 2026.
+
+## Course material (Innovation Management, Politecnico di Torino, A.Y. 2026/27)
+
+Course repository: <https://github.com/graziasveva/innovation-management-datascience26>.
+
+- Kick-off of the Project Work (*PW 0 · Kick-off*), with the six steps and the evaluation criteria.
+- Course notebooks used by our code (the notebooks, the comments in `src/` and the technical appendix say "as in the course"):
+  - `tutorial_0/01_patstat_basics.ipynb`: query builders (keywords, IPC, CPC), `UNION` of blocks, Patent SBERT (Step 0);
+  - `tutorial_0/02_step1_general_description.ipynb`: scopes, fractional counting, configuration constants (Steps 0–1);
+  - `tutorial_1/10_patent_attributes.ipynb`: patent attributes, countries of applicants (Steps 1–2);
+  - `tutorial_1/11_competitive_landscape.ipynb`: name harmonisation and gold standard, concentration, incumbents and entrants, subfields (Step 2);
+  - `tutorial_2/21_encoding_patent_text.ipynb`: semantic check of the query, `evaluate_query` (Step 0);
+  - `tutorial_4/40_present_value_score.ipynb`: volume, influence, success, globalization, aggregation and robustness (Step 3);
+  - `tutorial_5/50_predicting_future_value.ipynb`: ingredients, target, recipe, firm aggregation and `draw_quadrant` (Steps 4–5).
+- Lectures: *Patent intelligence and landscaping*; *IPR strategic choices*; *Knowledge spillovers*; *Patent valuation*; *Predicting future value*; *Step 6 · Matching the client's needs* (7 Dec 2026).
+
+## Literature
+
+- Arundel, A. (2001). The relative effectiveness of patents and secrecy for appropriation. *Research Policy*, 30(4), 611–624.
+- Ascione, G. S. & Sterzi, V. (2024). A comparative analysis of embedding models for patent similarity. arXiv:2403.16630.
+- Cohen, W. M. & Levinthal, D. A. (1990). Absorptive capacity: a new perspective on learning and innovation. *Administrative Science Quarterly*, 35(1), 128–152.
+- Cohen, W. M., Nelson, R. R. & Walsh, J. P. (2000). Protecting their intellectual assets: appropriability conditions and why U.S. manufacturing firms patent (or not). NBER Working Paper 7552.
+- Cormack, G. V., Clarke, C. L. A. & Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. *Proceedings of SIGIR 2009*, 758–759.
+- Dang, J. & Motohashi, K. (2015). Patent statistics: a good indicator for innovation in China? Patent subsidy program impacts on patent quality. *China Economic Review*, 35, 137–155.
+- Liston-Heyes, C. & Pilkington, A. (2004). Inventive concentration in the production of green technology: a comparative analysis of fuel cell patents. *Science and Public Policy*, 31(1), 15–25.
+- Patel, P. & Pavitt, K. (1997). The technological competencies of the world's largest firms: complex and path-dependent, but not much variety. *Research Policy*, 26(2), 141–156.
+- Prahalad, C. K. & Hamel, G. (1990). The core competence of the corporation. *Harvard Business Review*, 68(3), 79–91.
+- Teece, D. J. (1986). Profiting from technological innovation: implications for integration, collaboration, licensing and public policy. *Research Policy*, 15(6), 285–305.
+- Utterback, J. M. & Abernathy, W. J. (1975). A dynamic model of process and product innovation. *Omega*, 3(6), 639–656.
+- WIPO (2024). *Mapping Innovations: Patents and the Sustainable Development Goals*. Geneva: World Intellectual Property Organization (Appendix A.4: Innovation Maturity Matrix).
