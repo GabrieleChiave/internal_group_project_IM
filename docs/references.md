@@ -48,7 +48,7 @@ Course repository: <https://github.com/graziasveva/innovation-management-datasci
 
 ## Web sources (Step 6)
 
-Facts after the PATSTAT edition used in Step 6 (deal status, the pick's products, the client), checked on 9 December 2026 (Kongsberg on 14 December 2026).
+Facts after the PATSTAT edition used in Step 6 (deal status, the pick's products, the client).
 
 | Fact | Source |
 |---|---|
