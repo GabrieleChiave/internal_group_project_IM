@@ -1,6 +1,6 @@
 """
 Unit tests of the indicators
-Step 1 has no function of its own to test: its counts are SQL queries run on TIP.
+The counts of Step 1 are SQL queries run on TIP; its growth measures are tested here.
 Each test builds a tiny table whose result can be computed by hand and checks that the function of src/ returns it.
 """
 
@@ -10,6 +10,7 @@ import pytest
 
 from src import clean
 from src import future as F
+from src import landscape_step1 as S1
 from src import landscape_step2 as L
 from src import quadrant as Q
 from src import recommend as R
@@ -48,6 +49,25 @@ def test_families_from_applications():
     assert row["offices"] == "EP US"
     assert row["source"] == "classes and keywords"    # one application by keywords, one by CPC
 
+
+
+# Step 1 · growth (src/landscape_step1.py)
+
+# CAGR = (last / first)^(1 / years) - 1, in %
+def test_cagr():
+    assert S1.cagr(100, 200, 10) == pytest.approx((2 ** 0.1 - 1) * 100)    # doubling in 10 years: +7.18% a year
+    assert S1.cagr(100, 100, 5) == pytest.approx(0.0)
+    assert np.isnan(S1.cagr(0, 50, 10))                                       # no start count: not defined
+
+
+# growth table: total growth and CAGR between a start year and the end year, for each level and scope
+def test_growth_table():
+    totals = pd.DataFrame({("family", "sector"): [100, 400], ("family", "all patents"): [1000, 1100]}, index=[2010, 2020])
+    table = S1.growth_table(totals, starts=[2010], end=2020, levels=("family",)).set_index("scope")
+    assert table.loc["sector", "growth (%)"] == pytest.approx(300.0)
+    assert table.loc["sector", "CAGR (%)"] == pytest.approx((4 ** 0.1 - 1) * 100)
+    assert table.loc["all patents", "growth (%)"] == pytest.approx(10.0)
+    assert table.loc["sector", "period"] == "2010-2020"
 
 
 # Step 2 · applicant names (src/landscape_step2.py, section 1)
@@ -208,6 +228,37 @@ def test_gini():
     assert L.gini([0, 0, 0, 10]) == pytest.approx(0.75)
 
 
+# coefficient of variation = standard deviation (n - 1) / mean
+def test_coefficient_of_variation():
+    assert L.coefficient_of_variation([1, 2, 3]) == pytest.approx(0.5)      # sd 1, mean 2
+    assert L.coefficient_of_variation([4, 4, 4]) == pytest.approx(0.0)
+
+
+# Lorenz curve: cumulative share of applicants (smallest first) against their cumulative share of families
+def test_lorenz_curve():
+    firms, families = L.lorenz_curve([2, 1, 1])
+    assert firms == pytest.approx([0, 1 / 3, 2 / 3, 1])
+    assert families == pytest.approx([0, 0.25, 0.5, 1])
+
+
+# Lotka: slope of log(applicants with n families) on log(n)
+def test_lotka():
+    # 8 applicants with 1 family, 4 with 2, 2 with 4: each doubling of n halves the applicants, slope -1
+    slope, _ = L.lotka([1] * 8 + [2] * 4 + [4] * 2)
+    assert slope == pytest.approx(-1.0)
+    assert np.isnan(L.lotka([1, 1, 2])[0])                                   # fewer than 3 values of n: not defined
+
+
+# the six measures of the course in one row
+def test_six_measures():
+    row = L.six_measures([1, 1, 2])
+    assert row["firms"] == 3 and row["patents (sum over firms)"] == 4
+    assert row["HH"] == pytest.approx(0.25 ** 2 + 0.25 ** 2 + 0.5 ** 2)     # 0.375
+    assert row["1/HH"] == pytest.approx(1 / 0.375)
+    assert row["CR4 (%)"] == pytest.approx(100.0)                            # fewer than 4 applicants hold everything
+    assert row["Gini"] == pytest.approx(L.gini([1, 1, 2]))
+
+
 # trend of concentration over windows: small first windows skipped, course rule on HH and CR4
 def test_concentration_trend():
     over_time = pd.DataFrame({"families": [50, 200, 400], "HH": [0.30, 0.01, 0.02], "CR4 (%)": [60, 10, 20]},
@@ -252,6 +303,18 @@ def test_maturity_matrix():
     assert table.loc["B63G8", "quadrant"] == "emerging interest"
     assert table.loc["A01B1", "quadrant"] == "modest development"
 
+
+
+# growth of the subfields: families of each CPC main group in two periods, share of the period and its change
+def test_subfield_growth():
+    family_cpc = pd.DataFrame({"unit_id": [1, 2, 3, 4, 5, 3],
+                               "cpc": ["B63G8/001", "G05D1/02", "B63G8/00", "G05D1/10", "G05D1/20", "B63G2008/002"]})
+    family_year = pd.Series({1: 2010, 2: 2010, 3: 2020, 4: 2020, 5: 2020})
+    out = L.subfield_growth(family_cpc, family_year, past=(2010, 2010), recent=(2020, 2020))
+    assert list(out.index) == ["G05D1", "B63G8"]                             # 2000-series indexing code left out
+    assert out.loc["G05D1", "growth (%)"] == pytest.approx(100.0)            # 1 -> 2 families
+    assert out.loc["G05D1", "change of share (pp)"] == pytest.approx(200 / 3 - 50)   # 1 of 2 -> 2 of 3 families
+    assert out.loc["B63G8", "change of share (pp)"] == pytest.approx(100 / 3 - 50)
 
 
 # Step 3 · present score (src/score.py)
@@ -313,6 +376,32 @@ def test_combine_and_rank():
 
 
 
+# yearly share of the sector's families held by each firm
+def test_yearly_shares():
+    fam_firm = pd.DataFrame({"docdb_family_id": [1, 3, 4], "firm": ["A", "A", "B"]})
+    families = pd.DataFrame({"docdb_family_id": [1, 2, 3, 4], "priority_year": [2010, 2010, 2011, 2011]})
+    shares = S.yearly_shares(fam_firm, families, top=["A", "B"])
+    assert shares.loc[2010, "A"] == pytest.approx(0.5) and shares.loc[2010, "B"] == pytest.approx(0.0)
+    assert shares.loc[2011, "A"] == pytest.approx(0.5) and shares.loc[2011, "B"] == pytest.approx(0.5)
+
+
+# blocking family: cited as X or I by a number of families in the top share of its cohort, and at least once
+def test_blocking_families():
+    families = pd.DataFrame({"docdb_family_id": [1, 2, 3, 4]})
+    xi, blocking = S.blocking_families(families, {1: 5, 2: 1, 3: 0}, cohort=["c"] * 4, top_share=0.25)
+    # counts 5, 1, 0, 0: the 75th percentile is 2, so only family 1 is blocking
+    assert list(xi) == [5, 1, 0, 0]
+    assert list(blocking) == [1, 0, 0, 0]
+
+
+# quadrilateral family: filed at all of CN, EP, JP and US
+def test_quadrilateral():
+    national = pd.DataFrame({"docdb_family_id": [1, 1, 1, 1, 2, 2],
+                             "appln_auth": ["CN", "EP", "JP", "US", "EP", "US"]})
+    quad = S.quadrilateral(national, ["CN", "EP", "JP", "US"])
+    assert bool(quad.loc[1]) is True and bool(quad.loc[2]) is False
+
+
 # Step 4 · future score (src/future.py)
 
 # originality = 1 - sum of squared shares of the subclasses of the cited patents
@@ -351,6 +440,55 @@ def test_ratio_to_mean():
     t = pd.DataFrame({"a": [1.0, 3.0], "b": [2.0, 2.0]})
     assert F.ratio_to_mean(t, {"a": 1, "b": 1}).tolist() == pytest.approx([75.0, 125.0])
 
+
+
+# backward citations at publication: patents and non-patent documents cited, examination and opposition left out
+def test_backward_citations():
+    cit = pd.DataFrame({"pat_publn_id": [11, 11, 11, 11, 22],
+                        "citn_origin": ["APP", "SEA", "EXA", "SEA", "SEA"],
+                        "cited_pat_publn_id": [100, 101, 102, 100, 0],
+                        "cited_npl_publn_id": ["0", "0", "0", "0", "900"]})
+    pubs = pd.DataFrame({"pat_publn_id": [11, 22], "docdb_family_id": [1, 2]})
+    _, counts = F.backward_citations(cit, pubs)
+    assert counts.loc[1, "backward_pat"] == 2                                # 100 and 101; 102 (EXA) dropped, 100 counted once
+    assert counts.loc[2, "backward_npl"] == 1
+
+
+# precision@k: share of highly cited families among the k ranked first
+def test_precision_at_k():
+    y = pd.Series([1, 0, 1, 0])
+    p = F.precision_at_k(y, [0.9, 0.8, 0.7, 0.1], ks=(1, 2, 3))
+    assert p["precision@1"] == pytest.approx(1.0)
+    assert p["precision@2"] == pytest.approx(0.5)
+    assert p["precision@3"] == pytest.approx(2 / 3)
+
+
+# ranking quality: average precision, ROC AUC and lift (AP / base rate); a random ranking has lift 1
+def test_ranking_quality():
+    y = pd.Series([1, 1, 0, 0])
+    table = F.ranking_quality(y, {"perfect": [4, 3, 2, 1]})
+    assert table.loc["perfect", "average precision"] == pytest.approx(1.0)
+    assert table.loc["perfect", "ROC AUC"] == pytest.approx(1.0)
+    assert table.loc["perfect", "lift (AP / base rate)"] == pytest.approx(2.0)   # base rate 0.5
+    assert table.loc["random ranking", "lift (AP / base rate)"] == pytest.approx(1.0)
+
+
+# family score of the recipe: each ingredient divided by its mean over the reference families, weighted mean x 100
+def test_family_rule_score():
+    feat = pd.DataFrame({"a": [1.0, 3.0], "b": [2.0, 2.0]})
+    score = F.family_rule_score(feat, {"a": 1, "b": 1}, reference=feat.index)
+    assert score.tolist() == pytest.approx([75.0, 125.0])                  # 100 x (0.5 x 1/2 + 0.5 x 1), 100 x (0.5 x 3/2 + 0.5 x 1)
+
+
+# firm aggregates of the family scores: count, mean, sum, top decile, max, mean of the best three
+def test_firm_aggregates():
+    score = pd.Series({1: 10.0, 2: 20.0, 3: 30.0, 4: 40.0})
+    fam_firm = pd.DataFrame({"docdb_family_id": [1, 2, 3, 4], "firm": ["A", "A", "A", "B"]})
+    agg = F.firm_aggregates(score, fam_firm, top=["A", "B", "C"], top_decile_of=score)
+    assert agg.loc["A", "families"] == 3 and agg.loc["A", "sum"] == pytest.approx(60.0)
+    assert agg.loc["A", "top3"] == pytest.approx(20.0) and agg.loc["A", "max"] == pytest.approx(30.0)
+    assert agg.loc["B", "top_decile"] == pytest.approx(1.0)                  # 40 is above the 90th percentile (37)
+    assert agg.loc["C"].sum() == 0                                           # a firm without families gets 0
 
 
 # Step 5 · quadrant (src/quadrant.py)

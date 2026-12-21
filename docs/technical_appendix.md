@@ -132,7 +132,7 @@ Inventions are usually granted but protected in few countries, mostly China, whe
 
 ## C.2 Concentration
 
-The six measures of the course on families (a family with two applicants counts for both): CR*k* = share of the *k* largest; HHI = Σ *s*ᵢ² × 10,000 with *s*ᵢ the share of applicant *i*; 1/HH = equivalent number of equal applicants; Gini = 1 − 2 × (area under the Lorenz curve of families per applicant), 0 = all equal, 1 = one applicant holds everything; Lotka = slope *b* of log(number of applicants with *n* families) on log(*n*), the steeper (more negative) the more the field is made of occasional filers. Over time on 3-year windows (described in the course, code ours), read from the first window with ≥ 100 families.
+The six measures of the course (Liston-Heyes & Pilkington, 2004) on families (a family with two applicants counts for both): CR*k* = share of the *k* largest; HHI = Σ *s*ᵢ² × 10,000 with *s*ᵢ the share of applicant *i*; 1/HH = equivalent number of equal applicants; Gini = 1 − 2 × (area under the Lorenz curve of families per applicant), 0 = all equal, 1 = one applicant holds everything; Lotka = slope *b* of log(number of applicants with *n* families) on log(*n*), the steeper (more negative) the more the field is made of occasional filers. Over time on 3-year windows (described in the course, code ours), read from the first window with ≥ 100 families.
 
 | 1990–2022, 8,961 families | All applicants | Firms only |
 |---|---|---|
@@ -172,12 +172,12 @@ Incumbent = first family in the sector before 2015, entrant from 2015. *Young fi
 
 Window **2010–2018** (grants decided, complete 5-year citation window). Firms: the 40 of the shortlist with **≥ 5 families in the window** (the course uses 10, the Clarivate volume gate scaled to one sector; our sector is small, 1,685 company families in the window, so we use the same minimum as the Step 2 screen): **28 firms scored**. With the gate at 10, 22 firms are scored and Saipem is a Visionary below the gate: the gate does not change the pick.
 
-| Indicator | Definition | Departure from the course, and why |
-|---|---|---|
-| Volume | share of the window's families; change of share 2015–18 vs 2010–14 | – |
-| Influence | 5-year forward family citations ÷ mean of the **CPC subclass × priority year** cohort (year only if the cohort has < 20 families) | course divides by the year mean; our families span many subclasses (kick-off rule) |
-| Success | grant rate **across offices** | EP grant rate as basic in the course; most firms file few EP applications (13 of 28 have ≥ 5) |
-| Globalization | offices per family | EP validated states dropped: few granted EP patents |
+| Indicator | Definition | Source | Departure from the course, and why |
+|---|---|---|---|
+| Volume | share of the window's families; change of share 2015–18 vs 2010–14 | Ernst (1998) | – |
+| Influence | 5-year forward family citations ÷ mean of the **CPC subclass × priority year** cohort (year only if the cohort has < 20 families) | Hall, Jaffe & Trajtenberg (2001, 2005) | course divides by the year mean; our families span many subclasses (kick-off rule) |
+| Success | grant rate **across offices** | Guellec & van Pottelsberghe (2000) | EP grant rate as basic in the course; most firms file few EP applications (13 of 28 have ≥ 5) |
+| Globalization | offices per family | Harhoff, Scherer & Vopel (2003) | EP validated states dropped: few granted EP patents |
 
 **Aggregation:** *reciprocal rank fusion* (Cormack et al., 2009): score = 100 · Σₖ wₖ (c + 1)/(c + rankₖ), with *c* = number of firms, so 100 = first on every indicator. Chosen over the weighted mean of normalised values because volume is very skewed and the mean lets size decide (Spearman between the two: 0.95). **Weights** (team choice): influence 0.30, globalization 0.30, success 0.20, volume 0.20; influence and globalization weigh most because impact and protected markets matter to an exporting client, and volume less because many defence firms keep inventions secret.
 
@@ -191,7 +191,7 @@ Window **2010–2018** (grants decided, complete 5-year citation window). Firms:
 
 **Rule-based recipe** tested like a supervised model: the test shows whether it works.
 
-**Target.** A family is *highly cited* if it is in the top 20% of its priority year by citations within 3 years (and > 0). Base rate: 16.7% (train), 18.3% (test).
+**Target.** A family is *highly cited* if it is in the top 20% of its priority year by citations within 3 years (and > 0); forward citations measure the value of an invention (Hall, Jaffe & Trajtenberg, 2005). Base rate: 16.7% (train), 18.3% (test).
 
 Both choices follow the course (notebook 50): 3 years, because citations in PATSTAT stop in 2025 and 2022 + 3 = 2025 is the last cohort with a complete window; a threshold for each priority year, because citation habits change over time; 20%, the course value, so that "highly cited" marks a clear minority.
 
@@ -199,7 +199,7 @@ Both choices follow the course (notebook 50): 3 years, because citations in PATS
 
 ![Figure 8. The four groups of families of Step 4 by priority year: history, train (weights), test (check), newest (scored).](../outputs/figures/step4_groups.png)
 
-**Ingredients.** The 12 ingredients of the course, all known at publication (no leakage): backward patent and non-patent citations (made by **all** publications of the family, not only EP ones), inventors, applicants, PCT, family size at publication, originality, subclasses, groups, new CPC pairs, academic applicant. Originality = 1 − Σⱼ *s*ⱼ², with *s*ⱼ the share of the cited patents in CPC subclass *j* (each cited patent split over its subclasses; missing with fewer than 2 cited patents). New CPC pair = 1 if the family combines two CPC main groups never combined before in the sector (first seen in its priority year).
+**Ingredients.** The 12 ingredients of the course, all known at publication (no leakage): backward patent and non-patent citations (made by **all** publications of the family, not only EP ones), inventors, applicants, PCT, family size at publication, originality, subclasses, groups, new CPC pairs, academic applicant. Sources: backward patent and non-patent citations, inventors and applicants (Squicciarini, Dernis & Criscuolo, 2013); PCT and family size (Harhoff, Scherer & Vopel, 2003); subclasses and groups, i.e. breadth (Lerner, 1994); originality (Trajtenberg, Henderson & Jaffe, 1997); new CPC pairs (Fleming, 2001; Verhoeven, Bakker & Veugelers, 2016). Originality = 1 − Σⱼ *s*ⱼ², with *s*ⱼ the share of the cited patents in CPC subclass *j* (each cited patent split over its subclasses; missing with fewer than 2 cited patents). New CPC pair = 1 if the family combines two CPC main groups never combined before in the sector (first seen in its priority year).
 
 **Measures of the test.** Average precision (AP) = mean, over the highly cited families, of the precision of the ranking down to each of them; lift = AP ÷ base rate, so 1 = a random ranking; ROC AUC = probability that a random highly cited family ranks above a random other one; precision@100 = share of highly cited families among the 100 ranked first.
 
