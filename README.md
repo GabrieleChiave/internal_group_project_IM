@@ -47,7 +47,7 @@ PATSTAT ──► 0 Data ──► 1 Sector ──► 2 Competitors ──► 3 
   <img src="outputs/figures/step6_quadrant_pick.png" width="640" alt="Magic Quadrant of the scored firms">
 </p>
 
-The full reasoning, the formulas and the checks are in the **[technical appendix](docs/technical_appendix.md)** ([PDF](docs/technical_appendix.pdf)).
+The full reasoning, the formulas and the checks are in the **[technical appendix](docs/technical_appendix.md)**; its PDF is part of the deck.
 
 ## Repository contents
 
@@ -59,7 +59,7 @@ The full reasoning, the formulas and the checks are in the **[technical appendix
 ├── outputs/
 │   ├── figures/      all the figures (stepN_*.png)
 │   └── tables/       all the result tables (stepN_*.csv)
-├── docs/             technical appendix, step notes, PEST, references
+├── docs/             technical appendix, PEST, references
 ├── tests/            unit tests of the indicators
 ├── run_all.py        one command that runs the notebooks 00 to 06 in order
 └── requirements.txt  Python packages with pinned versions
@@ -102,10 +102,9 @@ The full reasoning, the formulas and the checks are in the **[technical appendix
 
 | File | Contents |
 |---|---|
-| `technical_appendix.md` / `.pdf` | the technical appendix of the deck: data construction, methods, checks, limits, team statements, references |
-| `appendix_step0.md` … `appendix_step6.md` | detailed working notes of each step |
+| `technical_appendix.md` | the technical appendix of the deck: data construction, methods, checks, limits, team statements, references |
 | `step2_pest.md` | PEST analysis with its sources |
-| `references.md` | all the works cited |
+| `references.md` | all the works cited, and the web sources of Step 6 |
 
 Each step also writes `outputs/tables/stepN_key_results.csv`, the list of the numbers it quotes.
 
