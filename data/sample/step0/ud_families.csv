@@ -1,0 +1,21 @@
+docdb_family_id,year,n_applications,offices,title,by_keywords,by_context_keywords,by_ipc,by_cpc,source
+50123408,2013,1,CN,Comprehensive information rapid prospecting method for seabed polymetallic sulfide,True,False,False,False,keywords only
+52083531,2014,1,CN,Stochastic resonance detecting device and stochastic resonance detecting method for underwater robot Doppler faults,True,False,False,False,keywords only
+60598829,2017,1,CN,Propelling assembly of underwater robot,True,False,False,False,keywords only
+61182146,2017,1,CN,Underwater robot and multifunctional underwater operation device,True,False,False,False,keywords only
+61776034,2017,1,CN,Wing plate controlling underwater balance,False,False,False,True,classes only
+61896347,2017,1,CN,City river sewage draining exit patrol method and patrol system,True,False,False,True,classes and keywords
+64665416,2017,12,AU CA DK EP IL JP US WO,DEEP-WATER SUBMERSIBLE SYSTEM,False,False,False,True,classes only
+68069029,2018,1,KR,MOVING APPARATUS IN WATER,False,False,False,True,classes only
+73922192,2020,1,CN,Underwater robot navigation obstacle avoidance method based on visual image and laser radar,True,False,False,False,keywords only
+74309893,2020,1,KR,Boat having Launch and Recovery System for Underwater Vehicle,False,True,False,True,classes and keywords
+74954845,2020,1,CN,Fish-tail-imitating device and control method thereof,True,False,False,False,keywords only
+79029065,2021,1,CN,AUV recovery method based on underwater dynamic recovery platform,False,True,False,False,keywords only
+83376260,2022,1,CN,Device and method for positioning underwater robot in shallow water area,True,False,False,False,keywords only
+85296994,2022,1,CN,Submarine pipeline inner wall autonomous inspection underwater vehicle and working method thereof,False,True,False,False,keywords only
+86089906,2021,1,CN,SOC estimation and evaluation method for underwater large-scale energy storage lithium battery pack,True,False,False,False,keywords only
+86435835,2023,1,CN,AUV (Autonomous Underwater Vehicle) multi-state estimation cooperative positioning method based on MEMS (Micro Electro Mechanical System)/underwater acoustic ranging,True,True,False,False,keywords only
+91044001,2024,1,CN,Underwater distance measuring device based on blue-green laser detection,True,False,False,False,keywords only
+94748133,2025,1,CN,Fault prediction method for flexible hand for underwater robot operation,True,False,False,False,keywords only
+95881073,2025,1,CN,Underwater robot online positioning method and device based on multiple sensors,True,False,False,False,keywords only
+96824039,2025,1,CN,Underwater robot cable arrangement node magazine cabin system and dynamic layout method,True,False,False,False,keywords only

@@ -1,0 +1,32 @@
+appln_id,appln_auth,appln_nr,appln_kind,appln_filing_date,docdb_family_id,ipr_type,appln_filing_year,earliest_filing_year,granted,appln_title,by_keywords,by_context_keywords,by_ipc,by_cpc,source
+415338446,CN,201310476262,A ,2013-10-12,50123408,PI,2013,2013,Y,Comprehensive information rapid prospecting method for seabed polymetallic sulfide,True,False,False,False,keywords only
+424775068,CN,201410452832,A ,2014-09-05,52083531,PI,2014,2014,Y,Stochastic resonance detecting device and stochastic resonance detecting method for underwater robot Doppler faults,True,False,False,False,keywords only
+487420646,CN,201710668199,A ,2017-08-07,60598829,PI,2017,2017,Y,Propelling assembly of underwater robot,True,False,False,False,keywords only
+490153600,CN,201711006356,A ,2017-10-25,61182146,PI,2017,2017,Y,Underwater robot and multifunctional underwater operation device,True,False,False,False,keywords only
+492746370,CN,201711226999,A ,2017-11-29,61776034,PI,2017,2017,N,Wing plate controlling underwater balance,False,False,False,True,classes only
+493200730,CN,201711129031,A ,2017-11-15,61896347,PI,2017,2017,Y,City river sewage draining exit patrol method and patrol system,True,False,False,True,classes and keywords
+504625235,WO,2018062906,W ,2018-11-28,64665416,PI,2018,2017,N,DEEP-WATER SUBMERSIBLE SYSTEM,False,False,False,True,classes only
+504882264,EP,18819428,A ,2018-11-28,64665416,PI,2018,2017,Y,DEEP-WATER SUBMERSIBLE SYSTEM,False,False,False,True,classes only
+513931668,US,201715829692,A ,2017-12-01,64665416,PI,2017,2017,Y,Deep-water submersible system,False,False,False,True,classes only
+520146783,KR,20180029766,A ,2018-03-14,68069029,PI,2018,2018,Y,MOVING APPARATUS IN WATER,False,False,False,True,classes only
+532126049,AU,2018375668,A ,2018-11-28,64665416,PI,2018,2017,Y,Deep-water submersible system,False,False,False,True,classes only
+533241402,CA,3083410,A ,2018-11-28,64665416,PI,2018,2017,N,DEEP-WATER SUBMERSIBLE SYSTEM,False,False,False,True,classes only
+539642298,IL,27496620,A ,2020-05-27,64665416,PI,2020,2017,N,Deep-water submersible system,False,False,False,True,classes only
+540626997,EP,20206869,A ,2018-11-28,64665416,PI,2018,2017,Y,DEEP-WATER SUBMERSIBLE SYSTEM,False,False,False,True,classes only
+543668376,CN,202011122378,A ,2020-10-19,73922192,PI,2020,2020,Y,Underwater robot navigation obstacle avoidance method based on visual image and laser radar,True,False,False,False,keywords only
+545198259,KR,20200137312,A ,2020-10-22,74309893,PI,2020,2020,Y,Boat having Launch and Recovery System for Underwater Vehicle,False,True,False,True,classes and keywords
+546024103,JP,2020529639,A ,2018-11-28,64665416,PI,2018,2017,Y,深水潜水システム,False,False,False,True,classes only
+547624880,CN,202011201069,A ,2020-11-02,74954845,PI,2020,2020,N,Fish-tail-imitating device and control method thereof,True,False,False,False,keywords only
+563305565,CN,202111106873,A ,2021-09-22,79029065,PI,2021,2021,Y,AUV recovery method based on underwater dynamic recovery platform,False,True,False,False,keywords only
+570103834,EP,22166815,A ,2018-11-28,64665416,PI,2018,2017,Y,DEEP-WATER SUBMERSIBLE SYSTEM,False,False,False,True,classes only
+572168976,DK,18819428,T ,2018-11-28,64665416,PI,2018,2017,Y,DYBVANDSNEDSÆNKNINGSSYSTEM,False,False,False,True,classes only
+580277809,CN,202210386077,A ,2022-04-13,83376260,PI,2022,2022,N,Device and method for positioning underwater robot in shallow water area,True,False,False,False,keywords only
+588171812,CN,202211458742,A ,2022-11-17,85296994,PI,2022,2022,N,Submarine pipeline inner wall autonomous inspection underwater vehicle and working method thereof,False,True,False,False,keywords only
+591695778,CN,202111240149,A ,2021-10-25,86089906,PI,2021,2021,N,SOC estimation and evaluation method for underwater large-scale energy storage lithium battery pack,True,False,False,False,keywords only
+593250623,CN,202310026424,A ,2023-01-09,86435835,PI,2023,2023,Y,AUV (Autonomous Underwater Vehicle) multi-state estimation cooperative positioning method based on MEMS (Micro Electro Mechanical System)/underwater acoustic ranging,True,True,False,False,keywords only
+594401273,DK,20206869,T ,2018-11-28,64665416,PI,2018,2017,Y,DYBHAVSUNDERVANDSSYSTEM,False,False,False,True,classes only
+611557829,CN,202410088103,A ,2024-01-22,91044001,PI,2024,2024,N,Underwater distance measuring device based on blue-green laser detection,True,False,False,False,keywords only
+620652876,DK,22166815,T ,2018-11-28,64665416,PI,2018,2017,Y,DYBVANDSNEDSÆNKNINGSSYSTEM,False,False,False,True,classes only
+626925601,CN,202510114077,A ,2025-01-24,94748133,PI,2025,2025,Y,Fault prediction method for flexible hand for underwater robot operation,True,False,False,False,keywords only
+632141415,CN,202510257880,A ,2025-03-05,95881073,PI,2025,2025,Y,Underwater robot online positioning method and device based on multiple sensors,True,False,False,False,keywords only
+636489970,CN,202510650202,A ,2025-05-20,96824039,PI,2025,2025,N,Underwater robot cable arrangement node magazine cabin system and dynamic layout method,True,False,False,False,keywords only
