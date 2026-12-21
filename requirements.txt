@@ -1,4 +1,4 @@
-# Team 39 · Underwater drones · Python packages used on TIP (versions of the run of 27 November 2026)
+# Python packages used on TIP 
 # The EPO PATSTAT client (epo.tipdata) is pre-installed on TIP and is not available on PyPI: not listed here.
 pandas==2.3.1
 numpy==2.2.6
