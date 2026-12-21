@@ -62,6 +62,7 @@ The full reasoning, the formulas and the checks are in the **[technical appendix
 ├── docs/             technical appendix, PEST, references
 ├── tests/            unit tests of the indicators
 ├── run_all.py        one command that runs the notebooks 00 to 06 in order
+├── make_sample.py    writes a small sample of every extract to data/sample/
 └── requirements.txt  Python packages with pinned versions
 ```
 
@@ -125,7 +126,7 @@ Each step also writes `outputs/tables/stepN_key_results.csv`, the list of the nu
    python run_all.py              # notebooks 00 to 06, in order, saved with their outputs
    python run_all.py --from 3     # only from Step 3 on, e.g. after changing a weight
    ```
-   or open the notebooks and run them **in order, 00 to 06**, each with *Kernel → Restart Kernel and Run All Cells*. Later steps read the data saved by earlier ones in `data/` (created by the run, not stored in the repository). Notebooks 05 and 06 make no PATSTAT query and run in seconds.
+   or open the notebooks and run them **in order, 00 to 06**, each with *Kernel → Restart Kernel and Run All Cells*. Later steps read the data saved by earlier ones in `data/` (created by the run, not stored in the repository; a small sample of each extract is in `data/sample/`, written by `python make_sample.py`). Notebooks 05 and 06 make no PATSTAT query and run in seconds.
 
 The PATSTAT environment is set in `config/step0.yaml` (`patstat_env: PROD`). All samples use a fixed seed, so a run on the same PATSTAT edition gives the same numbers.
 

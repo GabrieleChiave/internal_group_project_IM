@@ -1,5 +1,6 @@
 # Kick-off: "do not commit bulk PATSTAT extracts; commit the queries"
-data/
+data/*
+!data/sample/
 
 # working folders of the draft notebook (superseded by data/ and config/)
 notebooks/outputs/
