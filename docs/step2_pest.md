@@ -1,8 +1,6 @@
 # Step 2 · PEST analysis · Underwater drones · client: Fincantieri
 
-Team 39 · Innovation Management 2026/27 · sources checked on 8 December 2026
-
-Notebook 11 §5.4: *patent data tell you who invents, what and where; they do not tell you why.* This table gives the "why": the political, economic, social and technological forces outside PATSTAT. Each factor is:
+*patent data tell you who invents, what and where; they do not tell you why.* This table gives the "why": the political, economic, social and technological forces outside PATSTAT. Each factor is:
 
 - linked to the **patent evidence** of `notebooks/02_step2_competitive_landscape.ipynb` (section in brackets) where there is one;
 - rated as an **opportunity (O)** or a **threat (T)** **for Fincantieri**, an Italian state-controlled shipbuilder and defence group that is building an underwater division by acquisition (WASS 2025; Next Geosolutions, WSense, Graal Tech, Defcomm agreed in July 2026).
@@ -13,14 +11,14 @@ Numbers from market reports are estimates of private research firms: they differ
 
 ## Summary table (for the deck)
 
-| | Factor | Patent evidence (notebook) | O / T for Fincantieri |
+| | Factor | Patent evidence | O / T for Fincantieri |
 |---|---|---|---|
 | **P** | NATO 5% of GDP by 2035 (3.5% core defence + 1.5% incl. critical infrastructure); EU SAFE loans up to €150 bn | US Navy, defence groups and navies among the top applicants (5.1, 5.2) | **O**: more defence budgets, European preference in SAFE procurement |
 | **P** | Protection of critical undersea infrastructure (cables, pipelines) after the Baltic incidents: NATO *Baltic Sentry* (Jan 2025) | State Grid, China Three Gorges, CNOOC, Saudi Aramco, Equinor among the applicants (5.1, 5.5): infrastructure owners invest in underwater drones | **O**: new civil-military demand for seabed surveillance, where WSense and Next Geosolutions operate |
 | **P** | Italy: National Underwater Hub (PNS, La Spezia, Dec 2023) and Law 9/2026 on underwater security (agency ASAS, certification of underwater vehicles) | Italian applicants almost absent: Fincantieri 1 family in the sector, Saipem 22 (5.2, 5.2b) | **O**: home market and national-champion role; **T** (minor): new certification rules |
 | **P** | China: state-led development (CAS, Harbin Engineering University, CSSC) and military-civil fusion | 84% of 2020–2022 families have a Chinese applicant; 15 of the top 20 are Chinese, 13 of them universities (5.1, 5.4) | **T**: China sets the pace of invention, and its players cannot be bought or partnered (5.5: *deal feasible: no*) |
 | **P** | Export controls and investment screening: EU dual-use list (cat. 8A001: unmanned submersibles with autonomous navigation or acoustic links); Italian *Golden Power* | – | **T**: licences for exports outside allied markets; screening of foreign targets (and of Fincantieri's own deals) |
-| **E** | Growing market: AUV ≈ $2.4 bn (2024) → $5.9 bn (2030); ROVs still the larger share of unmanned underwater vehicles in 2024, AUVs growing faster | Families grow about ×2.3 from 2013–17 to 2018–22; *unmanned* gains +7.5 pp among vehicle types (6.1) | **O**: demand grows; the AUV segment where Graal Tech is |
+| **E** | Growing market: AUV ≈ 2.4 bn (2024) → 5.9 bn (2030); ROVs still the larger share of unmanned underwater vehicles in 2024, AUVs growing faster | Families grow about ×2.3 from 2013–17 to 2018–22; *unmanned* gains +7.5 pp among vehicle types (6.1) | **O**: demand grows; the AUV segment where Graal Tech is |
 | **E** | Offshore wind: 83 GW installed (end 2024), annual additions 8 GW (2024) → 34 GW (2030) forecast, but the 2025–29 outlook was cut from 157 to 119 GW | Offshore wind and power companies are new applicants (Shengdong Rudong Offshore Wind, Three Gorges, State Grid; 5.5) | **O** with **T**: large civil market for survey and inspection (Next Geosolutions), but volatile |
 | **E** | Fincantieri's capacity: €500 m capital increase (Feb 2026); ≈€600 m for the four deals; underwater revenue €667 m (2025) → >€1.1 bn pro forma (2026) | Client patents 114 families, only 1 in the sector (5.2b) | **O**: money and a platform for further deals; **T**: integration risk, high valuations (Next Geosolutions valued €780 m) |
 | **E** | Fragmented supply | HHI 92, CR4 16%; on average 33% of each year's families have an applicant new to the sector (4.1, 5.3) | **O**: many small, specialised targets; **T**: no dominant partner, crowded field |
@@ -30,7 +28,7 @@ Numbers from market reports are estimates of private research firms: they differ
 | **T** | Communications and energy are the bottlenecks: acoustic links of a few kbps, AUV endurance of 1–2 days, recharging out of the water | H04B13 transmission through water +274% growth; wireless power H02J50; docking stations lose share among coded families (−5.8 pp) (6.1, 6.2) | **O**: WSense (underwater networks) is in this niche; docking and underwater charging are under-patented: a gap to fill |
 | **T** | From tethered ROVs to untethered unmanned vehicles | *Unmanned* +7.5 pp, *remotely controlled* −7.3 pp, *tethered* −4.3 pp among coded families (6.1); manipulators and launch-and-recovery lose share (6.2) | **O**: shift towards AUVs; **T**: Fincantieri's patents are in torpedoes and submarines, not in this shift (5.2b) |
 
-**Reading for Fincantieri.** The political and economic forces are favourable (defence budgets, seabed security, Italian policy, a growing civil market) and the client has the money to act. The threats are on the technology side: invention is driven by China, and Fincantieri's own patents (torpedoes, submarines, hulls) are outside the technologies that are gaining share (autonomy, perception, communication through water). This supports the question for Step 6: which non-Chinese players with patents in autonomy, communications and energy/docking to acquire or partner with, starting from the shortlist of 5.5.
+The political and economic forces are favourable (defence budgets, seabed security, Italian policy, a growing civil market) and the client has the money to act. The threats are on the technology side: invention is driven by China, and Fincantieri's own patents (torpedoes, submarines, hulls) are outside the technologies that are gaining share (autonomy, perception, communication through water). This supports the question for Step 6: which non-Chinese players with patents in autonomy, communications and energy/docking to acquire or partner with, starting from the shortlist of 5.5.
 
 ---
 

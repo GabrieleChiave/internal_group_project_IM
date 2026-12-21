@@ -1,6 +1,6 @@
 # References
 
-Team 39 · Underwater drones · client: Fincantieri. One list for the whole repository: every work cited in the notebooks, the technical appendices and the README. The web sources for facts of 2024–2026 (deals, policies, markets) are listed where they are used, with their links: `docs/step2_pest.md` (Sources) and `docs/appendix_step6.md` (C), checked on 8–9 December 2026.
+Team 39, Underwater drones, client: Fincantieri. One list for the whole repository: every work cited in the notebooks, the technical appendices and the README. The web sources for facts of 2024–2026 (deals, policies, markets) are listed where they are used, with their links in `docs/step2_pest.md` (Sources).
 
 ## Data
 

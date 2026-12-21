@@ -298,16 +298,16 @@ Also: a young, thin base (6 newest families); the merger may absorb Saipem's man
 
 **Contribution statement.**
 
-| Member | Contribution |
+| Member | Main contributions |
 |---|---|
-| Chiaverina Gabriele (s360701) | Step 6 |
-| Golkar Khouzani Negin (s359010) | Step 0-1 |
-| Lanzoni Raiteri Maurizio (s353995) | Step 2 |
-| Ulas Zeynep Sude (s364189) | Step 3-4-5 |
+| Chiaverina Gabriele (s360701) | Magic Quadrant (Step 5) and recommendation (Step 6): candidates, core competences and VRIO, fit with the client, form of the deal and risks |
+| Golkar Khouzani Negin (s359010) | Present score (Step 3) and future score (Step 4): indicators, aggregation, recipe and checks |
+| Lanzoni Raiteri Maurizio (s353995) | Applicant-name harmonisation at group level (brand key, containment, ownership facts with sources) and the screen of the 40 firms (Step 2) |
+| Ulas Zeynep Sude (s364189) | Sector definition (Step 0): scope, keywords and IPC/CPC codes, keywords accepted only in context, and the three-level labels (2 / 1 / 0) of the validation |
 
-All four members labelled about 25 of the 100 families of the Step 0 validation sample.
+**Joint work.** All four members labelled about 25 of the 100 families of the Step 0 validation sample and took part in labelling the 100 merged name pairs of Step 2; the deck and the pitch were prepared together. Every step was discussed and reviewed by the whole team, and the main choices (sector definition, weights, thresholds, pick and form of the deal) were agreed together.
 
-**Use of generative AI.** A generative-AI assistant (Claude, Anthropic) was used to draft code adapted from the course notebooks, to propose first labels for the hand-labelled samples, to collect web sources for the PEST analysis and the deal status, to draft this appendix, the deck and the pitch, and to review the repository for consistency. The team chose the sector definition, the weights, the thresholds, the pick and the form of the deal, reviewed every label (5 of 100 changed in Step 0), checked every source, and every number comes from the code run on TIP.
+**Use of generative AI.** A generative-AI assistant (Claude, Anthropic) was used to draft code adapted from the course notebooks, to propose first labels for the hand-labelled samples, to collect web sources for the PEST analysis and the deal status. The team chose the sector definition, the weights, the thresholds, the pick and the form of the deal, reviewed every label, checked every source, and every number.
 
 # J. References
 
